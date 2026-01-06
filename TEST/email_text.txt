@@ -1,0 +1,240 @@
+Subject: RE: Model parameters in 2009 Am J Physiol paper
+From: "Danilo Scepanovic" <danilos@MIT.EDU>
+To: "'Maltsev; Victor \(NIH/NIA/IRP\) [E]'" <MaltsevVi@mail.nih.gov>
+Date: 2009-04-21 21:14:00+00:00
+
+============================================================
+EMAIL BODY:
+============================================================
+
+Hi Dr. Maltsev,
+
+Thanks for the code! I was able to follow it and fix my implementation.
+
+ 
+
+Below are the inconsistencies that I’d suggest correcting in the online supplement. They’re pretty minor, but the Vup one was what threw me off:
+
+* include the value for Faraday’s constant F in the “parameters” section
+
+* replace Vup with VnSR in the dCai/dt equation
+
+* in the “L-type Ca2+ current (ICaL) section, there are 4 instances of a variable V that should be Vm
+
+ 
+
+I’ve also attached the matlab files if you find them useful. I’ve found that the system is pretty stiff, so you may be able to get significant speedup using a stiff solver like matlab’s ode15s.
+
+ 
+
+Finally, I’ve mentioned your suggestion that we work together to my advisor (Dr. Richard Cohen, cc’d) and we are looking forward to collaborating with you. I’ll actually be in DC for a conference July 13-16, so I could hop over to Bethesda for a few hours and we could meet each other. How does that sound?
+
+ 
+
+Danilo
+
+ 
+
+From: Maltsev, Victor (NIH/NIA/IRP) [E] [mailto:MaltsevVi@mail.nih.gov] 
+Sent: Friday, April 17, 2009 2:45 PM
+To: Danilo Scepanovic
+Cc: Lakatta, Edward (NIH/NIA/IRP) [E]
+Subject: RE: Model parameters in 2009 Am J Physiol paper
+
+ 
+
+Hi, Danilo,
+
+I did it (Please see dpr file attached). 
+
+Also, I want to tell you that I created this model and have been exploring it since 2005 and I know how it behaves in many instances. The model is an integral part of our novel pacemamer theory (see our recent review attached). Please let me know if you have any questions about the model and our theory.
+
+Furthermore, I am also working on the regulation of pacemaker cell function and I have used this model to predict chronotropic responses to stimulation of beta-adrenergic receptors and m-AChRs.
+
+In fact, initially these results were in the paper draft that Ed Lakatta and I prepared for AJP submission in 2008. But later we shortened the paper and sent it in the form that was published. 
+
+So, I plan to submit that regulation part in the nearest future as a separte paper.  However, this paper might be very close to your Ph.D. thesis.
+
+We perhaps should avoid conflict of interests and better collaborate rather than compete. If you wish we can discuss our approaches to study heart rate regulation in order to identify what is common and what  is different. If indeed we have same specific aims, we may wish to discuss what we can do together. 
+
+Best wishes.
+
+I am looking forward to hearing from you.
+
+Victor 
+
+========================
+
+Victor Maltsev, Ph.D.
+Laboratory of Cardiovascular Science 
+Gerontology Research Center
+Intramural Research Program
+National Institute on Aging
+5600 Nathan Shock Drive
+Baltimore, MD 21224-6825
+Phone: (410)-558-8426
+Fax: (410)-558-8150
+
+PS: Below is a short description of the attached dpr file: 
+
+AJP2009H594.dpr is a single file program created
+by Victor Maltsev to simply reproduce in Delphi-7 code the equations and parameters
+listed in the On-line supplement of the paper (pages S1 to S6):
+Maltsev VA, Lakatta EG. Synergism of coupled subsarcolemmal Ca2+ clocks
+and sarcolemmal voltage clocks confers robust and flexible pacemaker function
+in a novel pacemaker cell model. Am J Physiol Heart Circ Physiol. 2009
+Mar;296(3):H594-615
+with the initial conditions shown in Table 1 of the main text of the paper.
+This set of equations and parameters defines "Basal Firing Model" in the paper.
+The small execution part of the program integrates the equation for dVm/dt
+presented in the Online supplement on page S3 (Membrane potential).
+The program writes a text file of 10 s Vm dynamics to a C hard drive
+just to illustrate its functionality. There is an optional procedure
+Set_Initial_Values_steady_state to set the initial conditions to a steady firing.
+The program was created as part of Victor Maltsev's official duties
+as a NIH employee and therefore (as a whole or as a part)
+shall not be commercialized in any way.
+
+Please address all questions about this program to:
+Victor Maltsev, Ph.D.
+Laboratory of Cardiovascular Science
+Gerontology Research Center
+Intramural Research Program
+National Institute on Aging
+5600 Nathan Shock Drive
+Baltimore, MD 21224-6825
+e-mail: 
+MaltsevVi@grc.nia.nih.gov
+Phone: (410)-558-8426
+Fax: (410)-558-8150
+
+ 
+
+  _____  
+
+From: Danilo Scepanovic [mailto:danilos@MIT.EDU] 
+Sent: Tuesday, April 14, 2009 3:24 PM
+To: Maltsev, Victor (NIH/NIA/IRP) [E]
+Cc: Lakatta, Edward (NIH/NIA/IRP) [E]
+Subject: RE: Model parameters in 2009 Am J Physiol paper
+
+Thanks Dr. Maltsev. I will use the code you send to fix my implementation. Once it’s working properly, I can forward that to you in case anybody asks you for a Matlab version. Thanks for helping me out!
+
+Danilo
+
+ 
+
+From: Maltsev, Victor (NIH/NIA/IRP) [E] [mailto:MaltsevVi@mail.nih.gov] 
+Sent: Tuesday, April 14, 2009 3:08 PM
+To: danilos@mit.edu
+Cc: Lakatta, Edward (NIH/NIA/IRP) [E]
+Subject: RE: Model parameters in 2009 Am J Physiol paper
+
+ 
+
+Hi, Danilo.
+
+Ed Lakatta asked me to address your request.
+
+Thank you for your interest in our new model.
+
+I created this model in delphi 7 and I have all code for it.
+
+However, my interface to explore this model is huge and its code is also huge. The interface includes possibility to make parametric analysis, voltage clamp, parameter clamp, initial values management, data analysis, etc.etc.
+
+You probably need just a simple version of what is presented by equations in supplement, i.e. basal firing model.
+
+I don't have it as a separate small program, but I will create it for you and for other scientists with a similar request.
+
+It will need probably a few days to cut this piece out and test.
+
+Best wishes
+
+Victor
+
+==================================
+
+Victor Maltsev, Ph.D.
+Staff Scientist
+Laboratory of Cardiovascular Science 
+Gerontology Research Center
+Intramural Research Program
+National Institute on Aging
+5600 Nathan Shock Drive
+Baltimore, MD 21224-6825
+
+Phone: (410)-558-8426
+Fax: (410)-558-8150
+
+ 
+
+  _____  
+
+From: Lakatta, Edward (NIH/NIA/IRP) [E] 
+Sent: Tuesday, April 14, 2009 1:55 PM
+To: Maltsev, Victor (NIH/NIA/IRP) [E]
+Subject: FW: Model parameters in 2009 Am J Physiol paper
+
+Hi, Victor, 
+
+ 
+
+Could you please address this issue? 
+
+Ed
+
+ 
+
+  _____  
+
+From: Danilo Scepanovic [mailto:danilos@MIT.EDU] 
+Sent: Monday, April 13, 2009 10:47 PM
+To: Lakatta, Edward (NIH/NIA/IRP) [E]
+Subject: Model parameters in 2009 Am J Physiol paper
+
+Dear Dr. Lakatta,
+
+My name is Danilo Scepanovic, and I am a 4th year graduate student in the Harvard-MIT division of Health Sciences and Technology (HST). I am doing my PhD thesis on autonomic nervous system regulation of heart rate, and I would like to build on your most recent mathematical model in my thesis work.
+
+ 
+
+I am referring to the paper titled “Synergism of coupled subsarcolemmal Ca2+ clocks and sarcolemmal voltage clocks confers robust and flexible pacemaker function in a novel pacemaker cell model.” I have implemented the basal state model (as specified in online supplement) in Matlab, and the simulation runs but I fail to get sustained activity. I’ve checked my implementation and am confident that my code reflects the equations and values as published. 
+
+ 
+
+I’m wondering if you are aware of any typographical errors in the paper or online supplement? Otherwise, please let me know if you have any ideas for how I can go about fixing my implementation to make it correct (if you can send me the actual code, that would be great).
+
+ 
+
+Sincerely,
+
+Danilo
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+----------------------------------------------
+
+Danilo Scepanovic
+
+Ph.D. Candidate in EECS,
+
+Medical Engineering/Medical Physics
+
+Harvard-MIT Division of HST
+
+DaniloS@mit.edu
+
+Cell: 443-939-5952
+
+ 
+
