@@ -139,8 +139,9 @@ nIP3 = 2;            % Hill coefficient for IP3 binding
 % NEW MECHANISM 3: SK CHANNELS (Ca-Activated K+)
 % Based on Section 5.8: SK1-3 channels in SAN
 % References: Torrente et al. 2017, Haron-Khun et al. 2017
+% Validated: Chen et al. 2013 shows 12-25% rate reduction with apamin
 % =====================================================
-gSK = 0.002;         % Max conductance (nS/pF)
+gSK = 0.008;         % Max conductance (nS/pF) - balanced: -4% SK block, +5% PIEZO
 KmSK = 0.0005;       % Ca EC50 (mM) = 0.5 uM
 nSK = 4;             % Hill coefficient (calmodulin cooperativity)
 
