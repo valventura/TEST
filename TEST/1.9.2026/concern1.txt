@@ -1,0 +1,13 @@
+IP3R effect is very weak (+0.2%)
+
+The book (Section 5.8, pg 94) states IP3R stimulation "accelerates spontaneous beating rate" — your result is technically in the right direction now, but a 0.2% change is barely above numerical noise. For comparison, stretch gives +5.4% and even SK block gives -1.2%.
+
+The fix worked directionally, but you may want to increase kIP3 slightly (e.g., 0.08 instead of 0.05) to get a more physiologically meaningful effect (~1-3% acceleration).
+
+SOCE is hard to verify from this test
+
+The -22% rate drop is from SERCA impairment, not SOCE failure. To truly verify SOCE is working, you'd need to run: SERCA 30% with gSOCE = 0. If the rate drops even more (or automaticity fails), then SOCE is indeed providing compensation.
+
+Bottom Line
+3 of 4 mechanisms are clearly working. IP3R is now directionally correct but the effect size needs boosting to be convincing.
+

@@ -1,0 +1,376 @@
+================================================================================
+OPTION A IMPLEMENTATION PLAN: FULL IP3→AC1/AC8→cAMP→PKA PATHWAY
+================================================================================
+Date: January 9, 2026
+Complexity: High
+Estimated implementation time: 2-3 days
+================================================================================
+
+OVERVIEW
+--------
+This plan adds a mechanistically accurate IP3 signaling cascade that captures
+how IP3R-mediated Ca release activates adenylyl cyclases (AC1/AC8), increases
+local cAMP, activates PKA, and phosphorylates downstream clock proteins.
+
+Pathway to implement:
+    IP3 → IP3R → Ca release → Ca/CaM → AC1/AC8 → cAMP → PKA → 
+    → Phosphorylation of: PLB, RyR, ICaL, If
+
+================================================================================
+
+PART 1: NEW STATE VARIABLES
+===========================
+Add 2 new state variables (total: 29 → 31)
+
+State Variable 30: cAMP_IP3
+---------------------------
+Description: IP3-pathway induced cAMP concentration
+Units: µM (or arbitrary units normalized to baseline)
+Initial value: 0 (no IP3 stimulation at baseline)
+
+State Variable 31: PKA_act_IP3
+------------------------------
+Description: IP3-pathway induced PKA activity (fraction active)
+Units: dimensionless (0-1)
+Initial value: 0
+
+Note: These are ADDITIONAL to basal cAMP/PKA which maintains baseline 
+automaticity. The IP3 pathway provides modulatory input on top of basal state.
+
+================================================================================
+
+PART 2: NEW PARAMETERS (add to runMaltsev.m)
+============================================
+
+%% IP3-AC1/AC8-cAMP-PKA Pathway Parameters
+% ----------------------------------------
+
+% Calmodulin activation by Ca (intermediate step)
+CaM_tot = 0.006;      % Total calmodulin concentration (mM) = 6 µM
+KmCaM = 0.0003;       % Ca EC50 for CaM activation (mM) = 0.3 µM
+nCaM = 4;             % Hill coefficient (4 Ca binding sites)
+
+% AC1/AC8 activation by Ca/CaM
+kAC = 0.5;            % Max AC activity (µM cAMP/ms)
+KmAC_CaM = 0.3;       % CaM EC50 for AC activation (fraction of CaM_tot)
+nAC = 2;              % Hill coefficient for AC activation
+AC_basal = 0.05;      % Basal AC activity (fraction of max) - already in model
+
+% cAMP dynamics
+kPDE = 0.1;           % PDE degradation rate (1/ms)
+KmPDE = 1.0;          % PDE Km for cAMP (µM)
+
+% PKA activation by cAMP
+kPKA_on = 0.02;       % PKA activation rate (1/ms)
+kPKA_off = 0.01;      % PKA deactivation rate (1/ms)  
+KmPKA_cAMP = 0.5;     % cAMP EC50 for PKA activation (µM)
+nPKA = 2;             % Hill coefficient
+
+% Phosphorylation effects (fold-increase at max PKA activity)
+PLB_phos_max = 2.5;   % Max fold-increase in SERCA rate
+RyR_phos_max = 1.8;   % Max fold-increase in RyR sensitivity
+ICaL_phos_max = 1.5;  % Max fold-increase in ICaL conductance
+If_phos_max = 1.3;    % Max fold-increase in If (via direct cAMP + PKA)
+
+% Time constants for phosphorylation (slower than channel gating)
+tau_phos = 100;       % Phosphorylation time constant (ms)
+
+================================================================================
+
+PART 3: NEW EQUATIONS (add to Maltsev2009ODE.m)
+===============================================
+
+%% =====================================================
+%% IP3 → AC1/AC8 → cAMP → PKA SIGNALING CASCADE
+%% Based on literature: IP3R Ca release activates AC1/AC8
+%% =====================================================
+
+% Get state variables
+cAMP_IP3 = y0(30);
+PKA_act_IP3 = y0(31);
+
+% ----- STEP 1: Ca/Calmodulin activation by IP3R-released Ca -----
+% Use Casub as the relevant Ca pool (subsarcolemmal)
+% Only count "excess" Ca above resting level as IP3-induced
+Casub_rest = 0.00014;  % Resting Casub from y0SS (mM)
+Casub_excess = max(0, Casub - Casub_rest);
+
+% Ca-Calmodulin binding (Hill equation)
+CaM_act = Casub^x.nCaM / (Casub^x.nCaM + x.KmCaM^x.nCaM);
+
+% ----- STEP 2: AC1/AC8 activation by Ca/CaM -----
+% AC activity depends on:
+%   (a) IP3R being active (IP3_act from existing code)
+%   (b) Ca/CaM complex available
+% This couples IP3 signaling to AC activation
+
+% IP3-dependent AC activation (only when IP3R is releasing Ca)
+if x.IP3 > 0
+    IP3_factor = x.IP3^x.nIP3 / (x.IP3^x.nIP3 + x.KdIP3^x.nIP3);
+else
+    IP3_factor = 0;
+end
+
+% Combined AC activation: requires both IP3R activity AND elevated Ca/CaM
+AC_activity = x.kAC * IP3_factor * CaM_act^x.nAC / ...
+              (CaM_act^x.nAC + x.KmAC_CaM^x.nAC);
+
+% ----- STEP 3: cAMP dynamics -----
+% Production by AC, degradation by PDE
+% Michaelis-Menten PDE kinetics
+
+PDE_rate = x.kPDE * cAMP_IP3 / (cAMP_IP3 + x.KmPDE);
+dcAMP_IP3_dt = AC_activity - PDE_rate;
+
+% ----- STEP 4: PKA activation by cAMP -----
+% Sigmoid activation curve
+
+PKA_act_inf = cAMP_IP3^x.nPKA / (cAMP_IP3^x.nPKA + x.KmPKA_cAMP^x.nPKA);
+dPKA_act_IP3_dt = x.kPKA_on * (PKA_act_inf - PKA_act_IP3);
+
+% ----- STEP 5: Phosphorylation of downstream targets -----
+% Each target has a phosphorylation factor (1 = baseline, >1 = enhanced)
+
+% Phospholamban (PLB) → enhances SERCA
+PLB_phos_factor = 1 + (x.PLB_phos_max - 1) * PKA_act_IP3;
+
+% RyR → enhances Ca release sensitivity  
+RyR_phos_factor = 1 + (x.RyR_phos_max - 1) * PKA_act_IP3;
+
+% L-type Ca channel → enhances ICaL
+ICaL_phos_factor = 1 + (x.ICaL_phos_max - 1) * PKA_act_IP3;
+
+% Funny current → enhanced by both cAMP (direct) and PKA
+% If has direct cAMP binding site (shifts activation)
+If_cAMP_shift = 5 * cAMP_IP3;  % mV shift per µM cAMP
+If_phos_factor = 1 + (x.If_phos_max - 1) * PKA_act_IP3;
+
+================================================================================
+
+PART 4: MODIFY EXISTING CURRENTS/FLUXES
+=======================================
+
+4A. SERCA (Ca uptake) - Enhanced by PLB phosphorylation
+-------------------------------------------------------
+FIND this line:
+    jup=x.Pup/(1+x.Kup/Cai);
+
+REPLACE with:
+    % PLB phosphorylation increases SERCA Vmax
+    Pup_enhanced = x.Pup * PLB_phos_factor;
+    jup = Pup_enhanced / (1 + x.Kup/Cai);
+
+
+4B. RyR Ca release - Enhanced sensitivity
+-----------------------------------------
+FIND this line:
+    jSRCarel=x.ks*O*(CajSR-Casub);
+
+REPLACE with:
+    % RyR phosphorylation increases release rate
+    ks_enhanced = x.ks * RyR_phos_factor;
+    jSRCarel = ks_enhanced * O * (CajSR - Casub);
+
+
+4C. L-type Ca current (ICaL) - Enhanced conductance
+---------------------------------------------------
+FIND this line:
+    ICaL=x.Cm*x.gCaL*(Vm-x.ECaL)*dL*fL*fCa;
+
+REPLACE with:
+    % PKA phosphorylation increases ICaL conductance
+    gCaL_enhanced = x.gCaL * ICaL_phos_factor;
+    ICaL = x.Cm * gCaL_enhanced * (Vm - x.ECaL) * dL * fL * fCa;
+
+
+4D. Funny current (If) - Voltage shift + conductance
+----------------------------------------------------
+FIND this line:
+    yInf=1/(1+exp((Vm-x.VIfhalf)/13.5));
+
+REPLACE with:
+    % cAMP shifts If activation to more positive potentials
+    % PKA phosphorylation increases conductance
+    VIfhalf_shifted = x.VIfhalf + If_cAMP_shift;
+    yInf = 1 / (1 + exp((Vm - VIfhalf_shifted) / 13.5));
+
+FIND this line:
+    IfNa=x.Cm*0.3833*x.gIf*(Vm-x.ENa)*y^2;
+    IfK=x.Cm*0.6167*x.gIf*(Vm-x.EK)*y^2;
+
+REPLACE with:
+    gIf_enhanced = x.gIf * If_phos_factor;
+    IfNa = x.Cm * 0.3833 * gIf_enhanced * (Vm - x.ENa) * y^2;
+    IfK = x.Cm * 0.6167 * gIf_enhanced * (Vm - x.EK) * y^2;
+
+================================================================================
+
+PART 5: UPDATE DERIVATIVE VECTOR
+================================
+Change from 29 to 31 state variables:
+
+FIND:
+    dy0dt=zeros(29,1);
+
+REPLACE:
+    dy0dt=zeros(31,1);
+
+ADD at end before final assignment:
+    dy0dt(30) = dcAMP_IP3_dt;
+    dy0dt(31) = dPKA_act_IP3_dt;
+
+================================================================================
+
+PART 6: UPDATE INITIAL CONDITIONS (runMaltsev.m)
+================================================
+Add 2 new initial values:
+
+FIND y0 vector (29 elements) and ADD:
+    y0(30) = 0;       % cAMP_IP3 - no IP3 stimulation initially
+    y0(31) = 0;       % PKA_act_IP3 - no IP3-induced PKA activity
+
+FIND y0SS vector and ADD:
+    y0SS(30) = 0;
+    y0SS(31) = 0;
+
+================================================================================
+
+PART 7: UPDATE PARAMS STRUCT (runMaltsev.m)
+===========================================
+Add all new parameters to the params struct:
+
+params=struct(...
+    ... % existing parameters ...
+    ... % IP3-AC-cAMP-PKA pathway
+    'CaM_tot',CaM_tot,'KmCaM',KmCaM,'nCaM',nCaM,...
+    'kAC',kAC,'KmAC_CaM',KmAC_CaM,'nAC',nAC,...
+    'kPDE',kPDE,'KmPDE',KmPDE,...
+    'kPKA_on',kPKA_on,'kPKA_off',kPKA_off,'KmPKA_cAMP',KmPKA_cAMP,'nPKA',nPKA,...
+    'PLB_phos_max',PLB_phos_max,'RyR_phos_max',RyR_phos_max,...
+    'ICaL_phos_max',ICaL_phos_max,'If_phos_max',If_phos_max,...
+    'tau_phos',tau_phos);
+
+================================================================================
+
+PART 8: TESTING PROTOCOL
+========================
+
+Test 1: Verify baseline unchanged
+---------------------------------
+Run with IP3 = 0, confirm:
+- Firing rate still ~186 bpm
+- cAMP_IP3 and PKA_act_IP3 remain at 0
+- No change to baseline behavior
+
+Test 2: IP3 dose-response
+-------------------------
+Test IP3 = [0.1, 1, 5, 10, 20] µM
+Expected: Graded rate increase, saturating at high [IP3]
+Target: ~15% increase at 10 µM
+
+Test 3: Verify mechanism
+------------------------
+Run IP3 = 10 µM, then block downstream:
+- Set kAC = 0 → should abolish effect (mimics MDL-12,330)
+- Set kPKA_on = 0 → should abolish effect (mimics H89)
+- Confirms pathway is required, matches literature
+
+Test 4: Time course
+-------------------
+Step change IP3: 0 → 10 µM at t=2000ms
+Observe:
+- cAMP_IP3 rise time (~100-500 ms)
+- PKA_act_IP3 rise time (slower, ~500-1000 ms)
+- Rate acceleration should be gradual, not instantaneous
+
+================================================================================
+
+PART 9: PARAMETER TUNING GUIDE
+==============================
+
+If effect too small (<5%):
+- Increase kAC (AC activity)
+- Increase PLB_phos_max, RyR_phos_max
+- Decrease kPDE (slower cAMP degradation)
+
+If effect too large (>25%):
+- Decrease kAC
+- Decrease phos_max values
+- Increase kPDE
+
+If response too fast:
+- Decrease kPKA_on
+- Increase tau_phos
+
+If response too slow:
+- Increase kPKA_on
+- Decrease KmPKA_cAMP
+
+Key constraint: At IP3 = 10 µM, should achieve ~15% rate increase
+to match Kapoor et al. 2015 and phenylephrine data.
+
+================================================================================
+
+PART 10: VALIDATION CHECKLIST
+=============================
+
+[ ] Baseline firing rate unchanged (185-186 bpm)
+[ ] IP3 10 µM produces +10-20% rate increase
+[ ] Effect blocked by AC inhibition (kAC = 0)
+[ ] Effect blocked by PKA inhibition (kPKA_on = 0)
+[ ] cAMP_IP3 reaches steady state within 500-1000 ms
+[ ] PKA_act_IP3 reaches steady state within 1-2 seconds
+[ ] Dose-response curve shows saturation at high [IP3]
+[ ] Combined IP3 + β-AR stimulation is additive/synergistic
+[ ] No numerical instability or oscillations
+
+================================================================================
+
+IMPLEMENTATION ORDER
+====================
+
+Day 1:
+------
+1. Add new parameters to runMaltsev.m
+2. Add new state variables and initial conditions
+3. Add cAMP and PKA ODEs to Maltsev2009ODE.m
+4. Test: Verify baseline unchanged
+
+Day 2:
+------
+5. Modify SERCA (PLB phosphorylation)
+6. Modify RyR (release enhancement)
+7. Test: Verify IP3 produces rate increase
+8. Tune PLB_phos_max and RyR_phos_max
+
+Day 3:
+------
+9. Modify ICaL (conductance enhancement)
+10. Modify If (voltage shift + conductance)
+11. Full testing protocol
+12. Final parameter tuning
+13. Update documentation
+
+================================================================================
+
+FUTURE EXTENSIONS
+=================
+
+1. Separate AC1 vs AC8 contributions
+   - AC1: higher Ca sensitivity, neuronal pattern
+   - AC8: lower Ca sensitivity, sustained activation
+   
+2. Add PDE3/PDE4 compartmentalization
+   - Different PDEs regulate different cAMP pools
+   
+3. Phosphatase activity
+   - PP1/PP2A dephosphorylation of targets
+   - Currently implicit in phos_factor formulation
+
+4. CaMKII pathway
+   - Parallel to PKA, also activated by Ca/CaM
+   - Phosphorylates overlapping targets
+
+================================================================================
+END OF OPTION A IMPLEMENTATION PLAN
+================================================================================

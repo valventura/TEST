@@ -1,0 +1,29 @@
+Hi Val, 
+I gave you MATLAB version of my simple model (common pool 2009 ML model). Does it work?
+As we discussed, here is what we want to explore:
+importance of 4 new players not included in the model: 1) Store-operated channels 2) IP3 receptors 3) Ca-activated K+ channels 4) mechano-sensitive channels (also known as stretch-activated channels), especially PIEZO channels (recent Nobel prize) featuring fast kinetics (likely relevant to beat-to-beat regulation).
+For the first 3 items, please have a look section 5.8 “Emerging Players in the Coupled-Clock System” in the attached book chapter that we published relatively recently. For PIEZO and other mechano-sensitive channels, please make a search and found the respective literature (see below). You will try to introduce the players and test the model, yourself or with AI help. I hope Troyanova lectures on cardiac cell modeling will be also helpful. We can also work together when I have time or you have problems. 
+Good luck.
+Victor
+
+Google prompt: mechano-sensitive channels in SA node 
+Mechano-sensitive channels in the sinoatrial node (SAN) are crucial for heart rate regulation, acting as a 'mechanics oscillator' that responds to mechanical forces (stretch, pressure) by altering ion flow, thereby modulating the pacemaker's electrical activity (automaticity). Key channels involved include Piezo, TREK, BK, and various TRP (Transient Receptor Potential) channels, which integrate mechanical signals with the cell's voltage and calcium clocks, allowing for rapid beat-to-beat adjustments to hemodynamic changes, and also contribute to pacemaker dysfunction in disease. 
+Key Mechanosensitive Channels Identified in the SAN: 
+	Piezo Channels (Piezo1, Piezo2): Directly activated by membrane stretch, playing a significant role in the fast, direct mechanical response.
+	K2P Channels (TREK-1, TRAAK): Potassium channels that are directly mechano-gated, influencing membrane potential.
+	BK Channels (Large Conductance Calcium-Activated K+): Also known as KCa1.1, these have mechano-sensitivity, possibly indirectly through stretch-induced calcium changes, and contribute to heart rate control.
+	TRP Channels (e.g., TRPVs, TRPMs, TRPCs): A diverse family of polymodal channels that are indirectly mechano-responsive, often linked to volume changes and intracellular signaling.
+	Volume-Regulated Anion Channels (VRACs/ClC): Involved in volume sensing and osmotic changes, impacting ion flow.
+	SWELL1/LRRC8 Channels: Another important family of volume-sensitive channels. 
+How They Work in the SAN: 
+	Direct Activation (Fast): Channels like Piezo and TREK open rapidly in response to stretching or pressure, causing immediate ion flux (e.g., K+ efflux, Ca2+ influx).
+	Indirect Activation (Slow): Channels like some TRPs respond to broader cellular changes (like volume shifts or signaling molecules) triggered by mechanical forces, leading to slower adaptations.
+	Integration: These channels work with the SAN's intrinsic "membrane clock" (ion currents) and "calcium clock" (calcium release/uptake) to fine-tune the rate of spontaneous depolarization (funny current 
+ 
+If
+
+, calcium currents). 
+Physiological Importance: 
+	Heart Rate Regulation: Allows the SAN to adjust firing rate rapidly (beat-to-beat) and slowly (minutes) to changes in body position, physical activity, or blood pressure.
+	Redundancy: Provides a vital, redundant system for pacemaking, ensuring stable heart rhythm even if other mechanisms fail.
+	Disease: Dysfunction can lead to pacemaker disorders, arrhythmias, and adverse cardiac remodeling in conditions like heart failure.

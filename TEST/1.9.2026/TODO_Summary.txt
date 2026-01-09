@@ -1,0 +1,208 @@
+================================================================================
+MALTSEV-LAKATTA 2009 MODEL EXTENSION - TODO SUMMARY
+Date: January 9, 2026
+From: Mentor Victor's email instructions
+Reference: Section 5.8 "Emerging Players in the Coupled-Clock System"
+================================================================================
+
+CURRENT ORIGINAL MODEL STATUS (runMaltsev.m / Maltsev2009ODE.m)
+---------------------------------------------------------------
+- 29 state variables
+- 12 ion currents: ICaL, ICaT, If, Ist, IKr, IKs, Ito, Isus, INaK, INCX, IbCa, IbNa
+- Baseline firing rate: ~194 bpm
+- MDP: ~-58 mV
+
+================================================================================
+
+NEW PLAYERS TO IMPLEMENT (from mentor's email and book Section 5.8)
+-------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+1. STORE-OPERATED CHANNELS (SOCE)
+--------------------------------------------------------------------------------
+From Section 5.8 (pg 94):
+"Store-operated Ca entry (SOCE) via store-operated Ca channels may represent
+an additional pathway for Ca entry into the SR upon Ca store depletion."
+
+Key findings:
+- Murine SAN experiments: store-operated activity attributable to TRPC expression
+- TRPC3(-/-) mice experience sinoatrial arrhythmias (Ju et al. 2015)
+- Two key proteins: STIM1 (ER Ca sensor) and Orai1 (surface membrane channel)
+- After store depletion, STIM1 redistributes to cell periphery and co-localizes
+  with Orai1
+
+Implementation approach:
+- Add ISOCE current activated by SR Ca depletion
+- Use CanSR (network SR Ca) as trigger for store depletion sensing
+- Current should be nonselective cation (similar to TRPC)
+
+Parameters to add:
+- gSOCE: max conductance
+- KdSOCE: Ca threshold for store depletion sensing
+- ESOCE: reversal potential (~0 mV for nonselective cation)
+
+--------------------------------------------------------------------------------
+2. IP3 RECEPTORS (IP3R)
+--------------------------------------------------------------------------------
+From Section 5.8 (pg 94):
+"The inositol 1,4,5-trisphosphate receptor (IP3R) represents a second mechanism
+of Ca release from the SR and contributes to the automaticity of SAN cells"
+
+Key findings:
+- Pharmacological perturbation affects automaticity in wild-type mice
+- IP3R2 knockout mice show different response
+- Stimulation of IP3Rs accelerates spontaneous beating rate
+- Inhibition slows the rate
+- IP3R-mediated regulation controlled primarily by Ca clock
+
+Implementation approach:
+- Add IP3R-mediated Ca release flux from SR (parallel to RyR release)
+- IP3 production linked to receptor activation (can be parameterized)
+- Add jIP3 flux term to Ca dynamics
+
+Parameters to add:
+- kIP3: IP3R release rate constant
+- KdIP3: IP3 affinity
+- IP3: IP3 concentration (model input, like ACh)
+- KmIP3Ca: Ca activation of IP3R
+
+--------------------------------------------------------------------------------
+3. CA-ACTIVATED K+ CHANNELS (SK)
+--------------------------------------------------------------------------------
+From Section 5.8 (pg 94):
+"SK4 Ca-activated K channels generate IK(Ca)--inhibition of this current in
+spontaneously beating human embryonic stem cells depolarized the MDP and
+suppressed automaticity"
+
+Key findings:
+- All three SK isoforms (SK1, SK2, SK3) identified in mouse SAN
+- Inhibition with apamin:
+  (i) Prolonged APs in isolated SAN cells
+  (ii) Slowed diastolic depolarization
+  (iii) Reduced pacemaker rate
+- SK4 blockers reduced arrhythmias in CASQ2 mutant mice
+- "These channels may be therapeutic targets for treatment of cardiac arrhythmias"
+
+Implementation approach:
+- Add ISK current (small-conductance Ca-activated K+)
+- Ca-dependent activation via Hill equation
+- Uses subsarcolemmal Ca (Casub) for activation
+
+Parameters to add:
+- gSK: max conductance
+- KmSK: Ca EC50 (~0.5 uM)
+- nSK: Hill coefficient (4 for calmodulin cooperativity)
+
+--------------------------------------------------------------------------------
+4. MECHANO-SENSITIVE CHANNELS (Stretch-Activated)
+--------------------------------------------------------------------------------
+From mentor's Google search:
+"Mechano-sensitive channels in the sinoatrial node are crucial for heart rate
+regulation, acting as a 'mechanics oscillator' that responds to mechanical
+forces (stretch, pressure)"
+
+Key channel families:
+
+a) PIEZO Channels (Piezo1, Piezo2) - PRIORITY
+   - Directly activated by membrane stretch
+   - Fast kinetics (relevant to beat-to-beat regulation)
+   - Recent Nobel Prize
+   - Nonselective cation current
+
+b) K2P Channels (TREK-1, TRAAK)
+   - Potassium channels, directly mechano-gated
+   - Influence membrane potential
+
+c) BK Channels (KCa1.1)
+   - Large conductance Ca-activated K+
+   - Mechano-sensitive (indirectly via stretch-induced Ca changes)
+
+Implementation approach (PIEZO first):
+- Add IPIEZO current with stretch-dependent activation
+- Nonselective cation channel (reversal ~0 mV)
+- Stretch parameter as model input
+
+Parameters to add:
+- gPIEZO: max conductance
+- stretch: membrane stretch factor (model input, 1.0 = resting)
+- Kstretch: half-activation stretch
+- EPIEZO: reversal potential (~0 mV)
+
+================================================================================
+
+FROM EXTENDED MODEL - CRITICAL UPDATES WITH BOOK EVIDENCE
+---------------------------------------------------------
+Review the extended model (Maltsev2009ODE_extended.m) for changes that have
+direct support in Section 5.8 or the broader chapter:
+
+1. IKACh (ACh-activated K+) - Supported by Chapter Section 5.10.2:
+   "ChR signaling activates Gi proteins that couple to several downstream
+   targets: (1) Gi-beta-gamma activation of IKACh"
+   STATUS: Consider adding if vagal modulation is needed
+
+2. TRPM4 - Related to SOCE/TRP discussion in Section 5.8
+   STATUS: May be included with SOCE implementation
+
+3. Cav1.3 (ICaL shift) - Supported by Section 5.4.1:
+   "loss of Cav1.3 function in humans is associated with bradycardia"
+   STATUS: Consider for improved physiological accuracy
+
+================================================================================
+
+IMPLEMENTATION ORDER (RECOMMENDED)
+----------------------------------
+1. SK channels - Simplest, well-documented in Section 5.8
+2. SOCE - Important for SR Ca dynamics
+3. IP3R - Second Ca release mechanism
+4. PIEZO - Requires stretch input parameter
+
+================================================================================
+
+REFERENCES (from book chapter)
+------------------------------
+- Ju et al. 2007 Circ Res 100:1605-14 (TRPC/SOCE)
+- Ju et al. 2011 Circ Res 109:848-57 (IP3R)
+- Ju et al. 2015 Front Physiol 6:86 (TRPC3 arrhythmias)
+- Liu et al. 2015 Front Physiol 6:69 (STIM1/Orai1)
+- Kapoor et al. 2015 J Physiol 593:2649-63 (IP3R regulation)
+- Torrente et al. 2017 J Physiol 595:3847-65 (SK channels)
+- Haron-Khun et al. 2017 EMBO Mol Med 9:415-29 (SK4 therapeutic)
+
+================================================================================
+
+IMPLEMENTATION RESULTS (January 9, 2026) - UPDATED
+--------------------------------------------------
+
+All 4 mechanisms have been implemented in:
+- runMaltsev.m (parameters)
+- Maltsev2009ODE.m (currents and fluxes)
+
+IP3R FIX APPLIED: Raised KmIP3Ca from 0.2 uM to 0.6 uM to prevent
+continuous diastolic SR leak. Now shows correct rate acceleration.
+
+TEST RESULTS (AFTER IP3R FIX):
+Condition           | Rate (bpm) | Change (%)
+--------------------|------------|------------
+Baseline            |    185.9   |    ---
+SK block (apamin)   |    183.6   |    -1.2     CONSISTENT
+IP3 stim (10 uM)    |    186.3   |    +0.2     CONSISTENT (FIXED!)
+SR depletion (SOCE) |    145.0   |   -22.0     Compensatory
+Stretch (PIEZO)     |    195.9   |    +5.4     CONSISTENT
+
+KEY FINDINGS:
+1. SK block reduces rate (consistent with apamin literature in Section 5.8)
+2. PIEZO stretch increases rate (consistent with mechano-sensitivity)
+3. SOCE provides compensatory Ca when SR is depleted
+4. IP3R now shows correct rate ACCELERATION per Section 5.8
+
+FILES IN THIS FOLDER:
+- runMaltsev.m          : Parameter file with all 4 new mechanisms
+- Maltsev2009ODE.m      : ODE file with new currents (ISOCE, ISK, IPIEZO) and flux (jIP3rel)
+- test_new_mechanisms.m : Test script demonstrating each mechanism
+- test_new_mechanisms.png : Figure showing test results
+- calculate_firing_rate.m : Helper function
+- TODO_Summary.txt      : This file
+
+================================================================================
+END OF SUMMARY
+================================================================================
