@@ -1,0 +1,55 @@
+TODO.txt
+========
+
+PHASE 1 (this task): ISO → AC → cAMP → PKA → targets (rabbit SAN, Maltsev-style)
+--------------------------------------------------------------------------------
+[ ] 1. Add ISO parameters to runMaltsev.m and params struct:
+      - ISO_uM, KISO_uM, nISO
+      - kAC_basal, kAC_ISO_max
+      - (recommended) If_shift_max_mV, KIf_cAMP
+
+[ ] 2. Modify Maltsev2009ODE.m signaling block:
+      - compute ISO_act = ISO^n/(ISO^n + KISO^n)
+      - AC_activity_total = kAC_basal + kAC_ISO_max*ISO_act + AC_activity_IP3(existing)
+      - dcAMP/dt = AC_activity_total - PDE(cAMP)
+      - keep PKA ODE as is
+      - keep phosphorylation hooks (PLB/SERCA, RyR, ICaL, If)
+
+[ ] 3. (Recommended) Change If shift from linear to saturating:
+      - If_cAMP_shift = If_shift_max_mV * cAMP/(cAMP + KIf_cAMP)
+
+[ ] 4. Update test_new_mechanisms.m:
+      - add ISO dose-response sweep
+      - print rate/cAMP/PKA at steady state
+      - verify monotonic increase with ISO
+
+[ ] 5. Quick validation toggles:
+      - PLB_phos_max=1 (SERCA not modulated) → ISO effect reduced
+      - ICaL_phos_max=1 → ISO effect reduced
+      - If_shift_max_mV=0 → ISO effect reduced
+
+[ ] 6. Parameter tuning (keep minimal, do NOT overfit yet):
+      - Tune kAC_ISO_max and KISO_uM until:
+          * 1 µM ISO increases rate robustly (qualitative)
+          * no numerical instability in cAMP/PKA
+      - If effect too small:
+          * increase kAC_ISO_max or PLB_phos_max modestly
+          * confirm If shift is actually changing VIfhalf
+      - If effect too large or unstable:
+          * increase kPDE or KmPDE
+          * decrease kAC_ISO_max
+          * slow kPKA_on or increase KmPKA_cAMP
+
+PHASE 1.5 (optional but useful once Phase 1 works)
+--------------------------------------------------
+[ ] Add simple “baseline cAMP/PKA” offset (if needed)
+    - Only if you want basal phosphorylation at rest.
+    - Keep baseline as 0 initially for compatibility.
+
+[ ] Add plotting of cAMP and PKA trajectories in tests.
+
+PHASE 2 (later): cholinergic/M2 and accentuated antagonism
+----------------------------------------------------------
+[ ] Add CCh/M2 → Gi inhibition of AC (reduce AC_activity_total)
+[ ] Add IK,ACh (GIRK) current for fast vagal brake
+[ ] Validate ISO+CCh non-additivity (accentuated antagonism)

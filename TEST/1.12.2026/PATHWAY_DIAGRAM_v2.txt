@@ -1,0 +1,69 @@
+PATHWAY_DIAGRAM.txt
+===================
+
+Goal (Phase 1): Add β-adrenergic (ISO) → AC → cAMP → PKA → phosphorylation targets
+to the existing Maltsev2009ODE.m model, staying close to Maltsev-style ODE coupling.
+
+What already exists in your current model:
+-----------------------------------------
+(1) Core coupled-clock electrophysiology + Ca cycling (Maltsev & Lakatta 2009).
+(2) New “Section 5.8 players”: SOCE, IP3R Ca release, SK, PIEZO.
+(3) An IP3-amplification signaling module already implemented as:
+    Casub → CaM_act → (IP3_act AND CaM_act) → AC_activity → cAMP_IP3 (state 30)
+    cAMP_IP3 → PKA_act_IP3 (state 31)
+    PKA_act_IP3/cAMP_IP3 drive phosphorylation factors that modulate:
+      - SERCA via PLB (Pup_enhanced)
+      - RyR release sensitivity (ks_enhanced)
+      - ICaL conductance (gCaL_enhanced)
+      - If: Vhalf shift + conductance factor (VIfhalf_shifted, gIf_enhanced)
+
+What is missing for ISO:
+------------------------
+No explicit ISO/β-AR term currently drives AC/cAMP/PKA.
+We will extend the existing “AC_activity” equation to include an ISO-dependent
+GPCR/β-AR contribution (Behar & Yaniv style), without adding a full Gs submodule.
+
+Phase 1 wiring (minimal, Maltsev-friendly):
+-------------------------------------------
+ISO (µM) input
+   ↓ (Hill / receptor-occupancy)
+ISO_act = ISO^n / (ISO^n + KISO^n)
+   ↓
+AC_activity_total =
+    kAC_basal                                   (optional; can be 0 to preserve current baseline)
+  + kAC_ISO_max * ISO_act                       (NEW: β-AR/Gs → AC stimulation)
+  + kAC_IP3_max * IP3_act * f(CaM_act)          (existing: IP3R→CaM→AC1/8 amplification)
+
+   ↓
+dcAMP/dt = AC_activity_total - PDE(cAMP)         (existing PDE Michaelis-Menten)
+   ↓
+PKA_act_inf = Hill(cAMP; KmPKA, nPKA)            (existing)
+dPKA/dt = kPKA_on * (PKA_act_inf - PKA_act)      (existing)
+
+   ↓
+Targets (already implemented as factors):
+----------------------------------------
+PLB_phos_factor = 1 + (PLB_phos_max - 1)*PKA_act
+  → Pup_enhanced = Pup * PLB_phos_factor  (SERCA faster)
+
+RyR_phos_factor = 1 + (RyR_phos_max - 1)*PKA_act
+  → ks_enhanced = ks * RyR_phos_factor    (Ca release sensitivity ↑ modestly)
+
+ICaL_phos_factor = 1 + (ICaL_phos_max - 1)*PKA_act
+  → gCaL_enhanced = gCaL * ICaL_phos_factor
+
+If modulation:
+  If_cAMP_shift (mV) = If_shift_max_mV * cAMP/(cAMP + KIf_cAMP)   [recommended]
+  OR keep current linear shortcut: If_cAMP_shift = If_shift_slope * cAMP
+  gIf_enhanced = gIf * (1 + (If_phos_max - 1)*PKA_act)            [optional]
+
+Outcome:
+--------
+ISO ↑ → AC ↑ → cAMP ↑ → PKA ↑ → SERCA faster + ICaL ↑ + If shifts positive (+~5 mV)
+→ diastolic depolarization faster → cycle length shorter → firing rate ↑
+
+Implementation touches:
+-----------------------
+- Maltsev2009ODE.m : extend AC_activity to include ISO_act term; keep ODE indices.
+- runMaltsev.m     : add ISO_uM parameter + ISO-related constants (KISO, nISO, kAC_ISO_max).
+- test_new_mechanisms.m : add ISO dose-response test and sanity checks (rate, cAMP, PKA, If shift).

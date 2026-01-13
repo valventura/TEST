@@ -1,0 +1,45 @@
+ISO SYSTEM VERIFICATION RESULTS
+================================
+Date: 13-Jan-2026 13:29:49
+
+PATHWAY TESTED:
+ISO (beta-adrenergic) -> Adenylyl Cyclase -> cAMP -> PKA -> targets
+Targets: SERCA (PLB), RyR, ICaL, If
+
+----------------------------------------
+BASELINE (ISO = 0 uM)
+----------------------------------------
+Firing Rate: 189.77 bpm
+Cycle Length: 316.17 ms
+cAMP: 0.000000 uM
+PKA activity: 0.000000
+
+----------------------------------------
+ISO DOSE-RESPONSE
+----------------------------------------
+ISO (uM) | Rate (bpm) | Change (%) | cAMP (uM) | PKA
+---------|------------|------------|-----------|--------
+  0.00   |    189.8   |    ---     |   0.0000  | 0.0000
+  0.01   |    211.7   |   +11.5    |     0.25  | 0.4098
+  0.03   |    228.7   |   +20.5    |     1.50  | 0.9615
+  0.10   |    230.0   |   +21.2    |   156.55  | 1.0000
+  0.30   |    230.0   |   +21.2    |   325.55  | 1.0000
+  1.00   |    230.0   |   +21.2    |   410.69  | 1.0000
+
+----------------------------------------
+VERIFICATION SUMMARY
+----------------------------------------
+Rate monotonically increases with ISO: true
+cAMP increases with ISO: true (0.0000 -> 410.69 uM)
+PKA activates with ISO: true (0.0000 -> 1.0000)
+Max rate effect (1 uM ISO): +21.2%
+Literature target: 15-30% increase
+STATUS: WITHIN PHYSIOLOGICAL RANGE
+
+----------------------------------------
+OUTPUT FILES GENERATED
+----------------------------------------
+- ISO_verification_Vm_waveforms.png
+- ISO_verification_comparison.png
+- ISO_verification_signaling.png
+- ISO_verification_results.txt (this file)

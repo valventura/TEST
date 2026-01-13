@@ -1,0 +1,55 @@
+
+
+Goal: Implement Phase 1 only: β-adrenergic (ISO) → AC → cAMP → PKA → phosphorylation targets
+for rabbit SAN, integrated into the existing Maltsev-style coupled-clock model.
+
+Use these instruction files as the single source of truth:
+- IMPLEMENTATION_GUIDE_v2.txt
+- PATHWAY_DIAGRAM_v2.txt
+- TODO_v2.txt
+
+Main files to edit:
+1) Maltsev2009ODE.m
+2) runMaltsev.m
+
+Test mechanism file (must update and run):
+- test_new_mechanisms.m
+Helper used by tests:
+- calculate_firing_rate.m (do not modify unless needed for diagnostics)
+
+IMPORTANT SCOPE LIMITS:
+- Do NOT implement M2/CCh, GIRK (IK,ACh), IBMX, or accentuated antagonism yet.
+- Do NOT add extra new state variables if not required. Reuse y0(30)=cAMP and y0(31)=PKA as the shared cAMP/PKA pool.
+- Keep all existing ODE state indices unchanged.
+
+Implementation requirements (high level):
+- Add ISO parameters to params struct in runMaltsev.m: ISO_uM, KISO_uM, nISO, kAC_basal, kAC_ISO_max
+  and (recommended) If_shift_max_mV, KIf_cAMP.
+- In Maltsev2009ODE.m, extend AC_activity to include ISO_act:
+  ISO_act = ISO^n / (ISO^n + KISO^n)
+  AC_total = kAC_basal + kAC_ISO_max*ISO_act + AC_IP3(existing term)
+  dcAMP/dt = AC_total - PDE(cAMP)
+  PKA dynamics as already implemented.
+- Keep existing phosphorylation factor hooks (PLB/SERCA, RyR, ICaL, If).
+- (Recommended) Replace linear If shift with saturating form:
+  If_cAMP_shift = If_shift_max_mV * cAMP/(cAMP + KIf_cAMP)
+
+Testing requirements:
+- Update /mnt/data/test_new_mechanisms.m to add an ISO dose sweep:
+  ISO_uM = [0, 0.01, 0.03, 0.1, 0.3, 1.0]
+  For each dose: run simulation, compute firing rate using calculate_firing_rate, and print:
+    - rate (bpm)
+    - steady-state mean cAMP (state 30) over final window
+    - steady-state mean PKA (state 31) over final window
+- Baseline reproducibility: ISO=0 should match pre-change baseline behavior.
+- ISO sanity: rate, cAMP, PKA should increase monotonically with ISO.
+
+Deliverables:
+1) Edited Maltsev2009ODE.m and runMaltsev.m implementing Phase 1.
+2) Updated test_new_mechanisms.m with ISO dose-response test.
+3) A short report in plain text describing:
+   - What code sections were changed (file + line context)
+   - The printed results from ISO sweep (rates/cAMP/PKA)
+   - Any parameter tweaks you made (with final values)
+
+Proceed now and implement according to IMPLEMENTATION_GUIDE_v2.txt.

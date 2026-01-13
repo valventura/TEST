@@ -1,0 +1,167 @@
+IMPLEMENTATION_GUIDE.txt
+========================
+
+Scope
+-----
+Implement ONLY Phase 1: β-adrenergic (ISO) → AC → cAMP → PKA → phosphorylation targets,
+for rabbit SAN, compatible with Maltsev-style coupled-clock model.
+
+Literature anchors (for Claude to consult when coding/tuning)
+------------------------------------------------------------
+Primary (SAN-focused signaling implementation):
+- Behar & Yaniv 2016 (computational model of PKA phosphorylation dynamics in pacemaker cells):
+  * provides AC–cAMP–PKA structure and target modulation logic (lumped, GPCR-driven AC term + PDE term).
+- DiFrancesco & Tortora 1991:
+  * provides the key qualitative mechanism for If modulation by cAMP (Vhalf depolarizing shift).
+Secondary (parameter tuning / typical magnitudes):
+- Later “extended SAN” implementations that reuse BY signaling (e.g., Linder et al. style extensions):
+  * useful for reasonable max If Vhalf shift (~5–8 mV) and ICaL enhancement ranges.
+
+Important: Phase 1 does NOT include M2/CCh/GIRK or accentuated antagonism. That’s Phase 2.
+
+FILES TO EDIT
+=============
+
+(1) /mnt/data/Maltsev2009ODE.m
+-----------------------------
+A. Inputs / params
+- Add these to the parameter struct `x` (passed in from runMaltsev.m):
+  x.ISO_uM         (scalar) ISO concentration in µM (0 = baseline)
+  x.KISO_uM        (scalar) half-activation for ISO (µM) (e.g., 0.03–0.1 µM as a starting guess)
+  x.nISO           (scalar) Hill coefficient for ISO receptor/AC activation (e.g., 1–2)
+  x.kAC_basal      (scalar) basal AC production term (µM/ms or normalized units; default 0 to preserve baseline)
+  x.kAC_ISO_max    (scalar) max ISO-driven AC production term (same units as existing AC_activity)
+  (Keep existing IP3-AC params: x.kAC, x.KmAC_CaM, x.nAC, etc.)
+
+B. State variables (KEEP indices)
+- KEEP the existing state indices to avoid breaking everything:
+  y0(30): currently `cAMP_IP3`
+  y0(31): currently `PKA_act_IP3`
+
+Phase 1 recommendation:
+- Treat these as the *shared* cAMP/PKA pool for now (i.e., they become “cAMP_total” and “PKA_total”).
+- You may keep the variable names for compatibility, but update comments so it’s clear these now include ISO.
+
+C. Add ISO → AC term
+Locate the existing signaling block near:
+  "IP3 → AC → cAMP → PKA SIGNALING CASCADE"
+where you currently compute:
+  CaM_act
+  AC_activity = x.kAC * IP3_act * f(CaM_act)
+  PDE_rate
+  dcAMP_dt
+  dPKA_dt
+
+Replace / extend AC_activity with:
+
+  ISO = x.ISO_uM;
+  ISO_act = ISO^x.nISO / (ISO^x.nISO + x.KISO_uM^x.nISO);
+
+  AC_activity_IP3 = x.kAC * IP3_act * (CaM_act^x.nAC / (CaM_act^x.nAC + x.KmAC_CaM^x.nAC));
+  AC_activity_ISO = x.kAC_ISO_max * ISO_act;
+  AC_activity_total = x.kAC_basal + AC_activity_ISO + AC_activity_IP3;
+
+Then:
+  PDE_rate = x.kPDE * cAMP_IP3 / (cAMP_IP3 + x.KmPDE);
+  dcAMP_IP3_dt = AC_activity_total - PDE_rate;
+
+D. If modulation by cAMP (recommended refinement)
+Currently:
+  If_cAMP_shift = 5 * cAMP_IP3;   % mV shift per µM cAMP
+
+Recommended (more robust, saturating; closer to published modeling practice):
+  If_cAMP_shift = x.If_shift_max_mV * (cAMP_IP3 / (cAMP_IP3 + x.KIf_cAMP));
+
+Add new params to x:
+  x.If_shift_max_mV   (e.g., 5.6 mV rabbit starting point; can be 5–8 mV)
+  x.KIf_cAMP          (e.g., 0.3–0.5 in whatever units your cAMP uses)
+
+If you prefer minimal edits now, keep the linear shift and tune kAC_ISO_max instead.
+
+E. Ensure phosphorylation factors use the shared PKA state
+No changes needed if you keep:
+  PLB_phos_factor = 1 + (x.PLB_phos_max - 1)*PKA_act_IP3;
+  etc.
+
+(2) /mnt/data/runMaltsev.m
+--------------------------
+A. Add ISO parameters to the `params` struct.
+Near where you define the IP3/AC/cAMP/PKA parameters, add:
+
+  % β-AR / ISO control (Phase 1)
+  ISO_uM      = 0.0;     % default baseline; overwritten in tests
+  KISO_uM     = 0.05;    % starting guess (tune)
+  nISO        = 1;       % Hill coefficient
+
+  kAC_basal   = 0.0;     % keep baseline unchanged initially
+  kAC_ISO_max = 0.05;    % starting guess (tune so 1 µM ISO gives clear rate increase)
+
+  % If shift saturation (recommended)
+  If_shift_max_mV = 5.6; % rabbit-like max shift (tune 5–8)
+  KIf_cAMP         = 0.3;
+
+Then ensure these are included in `params`:
+  params.ISO_uM = ISO_uM; etc.
+
+B. Initial conditions y0(30), y0(31)
+Keep as 0 initially to preserve the current baseline behavior:
+  state30 cAMP = 0
+  state31 PKA  = 0
+
+(3) /mnt/data/test_new_mechanisms.m
+-----------------------------------
+Add a new test block “β-AR ISO dose response” after baseline.
+
+Suggested ISO doses (µM): [0, 0.01, 0.03, 0.1, 0.3, 1.0]
+For each:
+- set params_test = params; params_test.ISO_uM = dose;
+- simulate (same time window you use elsewhere, e.g., 0–5000 ms or longer if needed)
+- compute firing rate with calculate_firing_rate(t, Vm)
+- print:
+  * rate bpm
+  * steady-state mean cAMP (state 30) over last 1–2 s
+  * steady-state mean PKA (state 31) over last 1–2 s
+  * VIfhalf_shifted at end (optional; can recompute from saved states)
+Expected qualitative behavior:
+- rate increases monotonically with ISO dose
+- cAMP and PKA increase with ISO
+- If shift becomes positive (few mV at high ISO)
+- No numerical instability (Vm remains physiological)
+
+(4) /mnt/data/calculate_firing_rate.m
+-------------------------------------
+No changes required.
+Optional: add helper output of mean cycle length in ms if you want more diagnostics.
+
+TEST / VALIDATION CHECKLIST
+===========================
+
+1) Baseline reproducibility
+- With ISO_uM=0, the model output (rate, Vm shape) should match your current baseline.
+
+2) ISO response (sanity)
+- With ISO_uM=1.0:
+  - firing rate increases vs baseline
+  - cAMP>0, PKA>0
+  - If activation curve shifts positively (via VIfhalf_shifted)
+  - SERCA upregulation visible indirectly: SR load increases, diastolic Ca releases earlier
+
+3) Mechanism isolation tests (optional quick toggles)
+- Set PLB_phos_max=1 → SERCA no longer responds: ISO chronotropy should be reduced.
+- Set ICaL_phos_max=1 → smaller ISO effect.
+- Disable If shift (If_shift_max_mV=0 or If_cAMP_shift=0) → smaller ISO effect.
+
+4) Numerical stability
+- If cAMP grows without bound: increase kPDE or reduce kAC_ISO_max.
+- If PKA saturates too fast: reduce kPKA_on or raise KmPKA_cAMP.
+
+NOTES ON “ACCURATE BUT MINIMAL”
+===============================
+This Phase 1 plan is intentionally “lumped GPCR → AC” (no explicit Gs states),
+which matches common pacemaker modeling practice and is easy to integrate.
+
+Phase 2 (later) will add:
+- M2/CCh → Gi inhibition of AC + GIRK (IK,ACh)
+- accentuated antagonism (non-additivity)
+- optional compartmentation (cAMP microdomains) if needed
+
