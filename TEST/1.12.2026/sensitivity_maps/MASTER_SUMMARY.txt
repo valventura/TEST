@@ -1,0 +1,29 @@
+SENSITIVITY MAP ANALYSIS - MASTER SUMMARY
+=========================================
+Date: 13-Jan-2026 15:11:55
+
+Protocol:
+  - Simulation time: 20 seconds
+  - Transient discarded: 15 seconds
+  - Analysis window: last 5 seconds
+
+Baseline values:
+  - Firing rate: 187.8 bpm
+  - Cycle length: 319.5 ms
+
+Parameters tested:
+  1. ISO (beta-adrenergic): 0-1 uM
+  2. gCaL (L-type Ca): 50-150% baseline
+  3. gIf (funny current): 50-150% baseline
+  4. SERCA (Pup): 30-150% baseline
+  5. SK channel (gSK): 0-200% baseline
+  6. IP3 receptor: 0-10 uM IP3
+  7. NCX (kNCX): 50-150% baseline
+  8. 2D map: ISO vs gCaL
+
+Key findings:
+  - ISO 1 uM: +23.2% rate increase
+  - gCaL 150%: +4.0% rate change
+  - gIf 150%: +1.8% rate change
+  - SERCA 30%: -20.8% rate change
+  - SK block (0%): -3.7% rate change
