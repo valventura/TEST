@@ -156,7 +156,7 @@ print("STEP 2: DBSCAN clustering...")
 print("="*80)
 
 def dbscan_labels_ms_rule(coords, ms):
-    nn = NearestNeighbors(n_neighbors=ms)
+    nn = NearestNeighbors(n_neighbors=ms + 1)
     nn.fit(coords)
     dists, _ = nn.kneighbors(coords)
     eps = 4.0 * np.percentile(dists[:, -1], 5)

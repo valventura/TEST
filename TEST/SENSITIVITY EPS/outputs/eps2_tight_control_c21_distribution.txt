@@ -1,0 +1,50 @@
+# DBSCAN Parameter Sweep Results
+# Cell: control_c6
+# EPS_SCALE: 2.0
+# Actual Epsilon Used: 16.8329
+# Clustering Type: Tight
+# Min Samples: 3
+# Bin Width: 1
+# Total Clusters: 1720
+# Total Clustered Points: 12312
+#
+# ClusterSize	Count
+3	408
+4	284
+5	190
+6	183
+7	135
+8	99
+9	90
+10	57
+11	44
+12	28
+13	35
+14	23
+15	14
+16	21
+17	16
+18	5
+19	11
+20	14
+21	7
+22	9
+23	8
+24	4
+25	5
+26	3
+27	3
+28	4
+29	3
+30	2
+31	5
+32	1
+35	1
+36	1
+39	1
+40	1
+44	1
+54	1
+62	1
+63	1
+65	1

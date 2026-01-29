@@ -61,7 +61,7 @@ print("STEP 1: Loading data and running DBSCAN...")
 print("=" * 80)
 
 def dbscan_ms(coords, ms):
-    nn = NearestNeighbors(n_neighbors=ms)
+    nn = NearestNeighbors(n_neighbors=ms + 1)
     nn.fit(coords)
     dists, _ = nn.kneighbors(coords)
     eps = 4.0 * np.percentile(dists[:, -1], 5)
