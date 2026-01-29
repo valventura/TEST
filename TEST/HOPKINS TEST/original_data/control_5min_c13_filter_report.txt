@@ -1,0 +1,11 @@
+File: control_5min_c13.txt
+Periphery area (µm^2): 386.335666
+Core/Nucleus area (µm^2): 58.472166
+Final area (µm^2): 327.863500
+Original points: 51251
+Final points: 31964
+Total removed: 19287
+Periphery outline file: /home/home/Documents/Val/ALL_DATA/control_5min_c13_periphery_outline.txt
+Periphery outline vertices: 57
+Nucleus outline file: /home/home/Documents/Val/ALL_DATA/control_5min_c13_nucleus_outline.txt
+Nucleus outline vertices: 12

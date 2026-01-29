@@ -1,0 +1,11 @@
+File: control_5min_c23.txt
+Periphery area (µm^2): 262.763316
+Core/Nucleus area (µm^2): 0.000000
+Final area (µm^2): 262.763316
+Original points: 8863
+Final points: 1052
+Total removed: 7811
+Periphery outline file: /home/home/Documents/Val/ALL_DATA/control_5min_c23_periphery_outline.txt
+Periphery outline vertices: 98
+Nucleus outline file: (none)
+Nucleus outline vertices: 0

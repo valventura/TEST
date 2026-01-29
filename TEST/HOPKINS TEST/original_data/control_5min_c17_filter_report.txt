@@ -1,0 +1,11 @@
+File: control_5min_c17.txt
+Periphery area (µm^2): 284.904722
+Core/Nucleus area (µm^2): 30.635643
+Final area (µm^2): 254.269079
+Original points: 26702
+Final points: 19066
+Total removed: 7636
+Periphery outline file: /home/home/Documents/Val/ALL_DATA/control_5min_c17_periphery_outline.txt
+Periphery outline vertices: 77
+Nucleus outline file: /home/home/Documents/Val/ALL_DATA/control_5min_c17_nucleus_outline.txt
+Nucleus outline vertices: 9

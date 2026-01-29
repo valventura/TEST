@@ -1,0 +1,11 @@
+File: iso_5min_c7.txt
+Periphery area (µm^2): 323.710725
+Core/Nucleus area (µm^2): 25.852801
+Final area (µm^2): 297.857924
+Original points: 30243
+Final points: 25593
+Total removed: 4650
+Periphery outline file: /home/home/Documents/Val/ALL_DATA/iso_5min_c7_periphery_outline.txt
+Periphery outline vertices: 109
+Nucleus outline file: /home/home/Documents/Val/ALL_DATA/iso_5min_c7_nucleus_outline.txt
+Nucleus outline vertices: 13
