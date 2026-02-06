@@ -23,11 +23,9 @@ TARGET_CELLS = [
 
 # EPS_SCALE values to sweep (this is the multiplier, NOT the raw eps)
 # The notebook uses EPS_SCALE=4.0 as baseline
-SCALE_VALUES = {
-    'tight': 2.0,     # Tighter clustering
-    'baseline': 4.0,  # Original notebook value
-    'loose': 8.0,     # Looser clustering
-}
+# Already generated: 2.0 (tight), 4.0 (baseline), 8.0 (loose)
+# New values requested:
+SCALE_VALUES = [3.0, 3.5, 4.5, 5.0]
 
 # DBSCAN min_samples (same as notebook: DBSCAN_MIN_SAMPLES = 3)
 MIN_SAMPLES = 3
@@ -127,8 +125,8 @@ for group, time, cell_id, filename in TARGET_CELLS:
     print(f"Processing: {group} {cell_id} ({len(coords)} points)")
     print(f"{'='*60}")
 
-    for clustering_type, eps_scale in SCALE_VALUES.items():
-        print(f"\n  EPS_SCALE = {eps_scale} ({clustering_type} clustering)...")
+    for eps_scale in SCALE_VALUES:
+        print(f"\n  EPS_SCALE = {eps_scale}...")
 
         labels, eps_actual = dbscan_labels_ms_rule(coords, ms=MIN_SAMPLES, eps_scale=eps_scale)
 
@@ -147,11 +145,16 @@ for group, time, cell_id, filename in TARGET_CELLS:
             print(f"    Mean cluster size: {cluster_sizes.mean():.2f}")
             print(f"    Max cluster size: {cluster_sizes.max()}")
 
-        out_filename = f"eps{int(eps_scale)}_{clustering_type}_{group}_{cell_id}_distribution.txt"
+        # Format eps_scale for filename: 3.0->"3", 3.5->"3p5"
+        if eps_scale == int(eps_scale):
+            eps_str = str(int(eps_scale))
+        else:
+            eps_str = str(eps_scale).replace('.', 'p')
+        out_filename = f"eps{eps_str}_sweep_{group}_{cell_id}_distribution.txt"
         out_path = os.path.join(OUTPUT_DIR, out_filename)
 
         save_distribution(out_path, group, cell_id, eps_actual, eps_scale,
-                         clustering_type.capitalize(), bin_centers, counts, cluster_sizes)
+                         "Sweep", bin_centers, counts, cluster_sizes)
 
 print(f"\n{'='*60}")
 print(f"COMPLETE! All distributions saved to: {OUTPUT_DIR}")
