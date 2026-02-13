@@ -1,0 +1,371 @@
+Loading required package: lattice
+Warning message:
+package 'flexmix' was built under R version 4.4.3 
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Warning message:
+package 'dplyr' was built under R version 4.4.3 
+Warning message:
+package 'tidyr' was built under R version 4.4.3 
+Warning message:
+package 'readxl' was built under R version 4.4.3 
+Warning message:
+package 'ggplot2' was built under R version 4.4.3 
+
+Attaching package: 'gridExtra'
+
+The following object is masked from 'package:dplyr':
+
+    combine
+
+Warning message:
+package 'gridExtra' was built under R version 4.4.3 
+=== BIOLOGICAL LABELS (for validation) ===
+
+          Classical   Dormant_Activated          No_Control Permanently_Dormant 
+                389                  17                  24                   7 
+
+ΔHz dataset: 974 observations, 408 cells
+Raw Hz dataset: 1421 observations, 432 cells
+
+--- DATA DIAGNOSTICS ---
+Freq range: 0 3.335187 
+delta_freq range: -3.335187 2.633453 
+Any NA in Freq: 0 
+Any NA in delta_freq: 0 
+Dose levels in df_delta: 0.1 uM 1 uM 10 uM 
+Dose levels in df_raw: Control 0.1 uM 1 uM 10 uM 
+
+Transformed Control_Freq:
+  Was_Firing distribution: 23 385 
+  Log_Control range: -4.60517 1.207523 
+  Rank_Control range: 0.02977413 0.9989733 
+
+
+ ====================================================================== 
+OPTION A: Concomitant Variable
+  Cluster regression: delta_freq ~ Dose
+  Membership predictor: Was_Firing (binary, fixed for convergence)
+  Meaning: 'Cluster on trajectory shape, but let starting
+           state help sort cells into the right cluster.'
+====================================================================== 
+
+--- Searching k = 2:8 ---
+  Fitting k = 2 ... 2 : * * * * *
+BIC = 1357.5
+  Fitting k = 3 ... 3 : * * * * *
+BIC = 1134.4
+  Fitting k = 4 ... 4 : * * * * *
+BIC = 1036.4
+  Fitting k = 5 ... 5 : * * * * *
+BIC = 1014.3
+  Fitting k = 6 ... 6 : * * * * *
+BIC = 1017.0
+  Fitting k = 7 ... 7 : * * * * *
+BIC = 1031.9
+  Fitting k = 8 ... 8 : * * * * *
+BIC = 1054.4
+
+Best k by BIC: 5 (BIC = 1014.3)
+
+--- Model Parameters ---
+                     Comp.1     Comp.2     Comp.3     Comp.4     Comp.5
+coef.(Intercept) -1.6320657 -0.3077625 -0.8784890 -0.6116920  0.7016524
+coef.Dose1 uM    -0.2723307 -0.5464731 -0.9527428 -0.7202076 -0.4340431
+coef.Dose10 uM   -0.5722898 -0.8039232 -1.2765360 -0.9836130 -0.6522161
+sigma             0.4384106  0.2174697  0.2304316  0.2173301  0.5919372
+
+--- Concomitant Model (how Control_Freq predicts membership) ---
+FlexMix concomitant model of type FLXPmultinom 
+
+formula: ~Was_Firing
+
+Regressors:
+  (Intercept)   Was_Firing    
+ Min.   :1    Min.   :0.0000  
+ 1st Qu.:1    1st Qu.:1.0000  
+ Median :1    Median :1.0000  
+ Mean   :1    Mean   :0.9436  
+ 3rd Qu.:1    3rd Qu.:1.0000  
+ Max.   :1    Max.   :1.0000  
+
+
+--- Cluster Summary ---
+# A tibble: 15 × 5
+   Cluster_A Dose   n_cells mean_delta mean_ctrl
+       <int> <fct>    <int>      <dbl>     <dbl>
+ 1         1 0.1 uM      27    -1.74       2.18 
+ 2         1 1 uM        22    -1.92       2.25 
+ 3         1 10 uM       12    -2.22       2.37 
+ 4         2 0.1 uM      82    -0.285      1.31 
+ 5         2 1 uM        79    -0.841      1.32 
+ 6         2 10 uM       50    -1.10       1.35 
+ 7         3 0.1 uM      71    -0.910      2.24 
+ 8         3 1 uM        69    -1.87       2.29 
+ 9         3 10 uM       47    -2.19       2.33 
+10         4 0.1 uM     171    -0.614      1.78 
+11         4 1 uM       158    -1.34       1.79 
+12         4 10 uM      106    -1.60       1.80 
+13         5 0.1 uM      31     0.693      0.189
+14         5 1 uM        30     0.263      0.196
+15         5 10 uM       19     0.0451     0.167
+
+--- Cross-tab: Cluster vs Biological Label ---
+   
+    Classical Dormant_Activated Permanently_Dormant
+  1        27                 0                   0
+  2        87                 0                   0
+  3        78                 0                   0
+  4       184                 0                   0
+  5         9                17                   6
+
+ ====================================================================== 
+OPTION B: Control as Regression Covariate
+  Cluster regression: delta_freq ~ Dose + Log_Control (fixed for convergence)
+  Meaning: 'Within each cluster, cells with higher Control
+           may have different ΔHz. Adjust for that.'
+====================================================================== 
+
+  Fitting k = 2 ... 2 : * * * * *
+BIC = 703.8
+  Fitting k = 3 ... 3 : * * * * *
+BIC = 645.1
+  Fitting k = 4 ... 4 : * * * * *
+BIC = 613.3
+  Fitting k = 5 ... 5 : * * * * *
+BIC = 615.3
+  Fitting k = 6 ... 6 : * * * * *
+BIC = 616.1
+  Fitting k = 7 ... 7 : * * * * *
+BIC = 636.7
+  Fitting k = 8 ... 8 : * * * * *
+BIC = 633.5
+
+Best k by BIC: 4 (BIC = 613.3)
+
+--- Model Parameters ---
+(Note: Control_Freq coefficient shows within-cluster effect of starting state)
+                     Comp.1     Comp.2     Comp.3     Comp.4
+coef.(Intercept)  0.4225538 -0.3138280 -1.6062463 -0.0779093
+coef.Dose1 uM    -0.7575395 -0.7594000  0.1455215 -0.6882322
+coef.Dose10 uM   -1.0401854 -1.0822221 -0.0053332 -0.9265831
+coef.Log_Control -1.8857775 -0.3875210 -0.3725124 -0.9779659
+sigma             0.1704042  0.3899471  0.2545509  0.2075546
+
+--- Cluster Summary ---
+# A tibble: 12 × 5
+   Cluster_B Dose   n_cells mean_delta mean_ctrl
+       <int> <fct>    <int>      <dbl>     <dbl>
+ 1         1 0.1 uM      80     -0.795      1.98
+ 2         1 1 uM        82     -1.60       1.99
+ 3         1 10 uM       60     -1.88       1.97
+ 4         2 0.1 uM      75     -0.173      1.49
+ 5         2 1 uM        62     -0.953      1.53
+ 6         2 10 uM       43     -1.27       1.57
+ 7         3 0.1 uM      29     -1.13       1.20
+ 8         3 1 uM        24     -0.823      1.06
+ 9         3 10 uM       14     -1.04       1.18
+10         4 0.1 uM     198     -0.550      1.67
+11         4 1 uM       190     -1.22       1.66
+12         4 10 uM      117     -1.46       1.69
+
+--- Cross-tab: Cluster vs Biological Label ---
+   
+    Classical Dormant_Activated Permanently_Dormant
+  1        86                 0                   0
+  2        65                11                   0
+  3        18                 6                   6
+  4       216                 0                   0
+
+ ====================================================================== 
+OPTION C: Cluster on Raw Firing Rate
+  Cluster regression: Freq ~ Dose
+  Meaning: 'Cluster on the full trajectory including Control.
+           No subtraction needed — Control is in the data.'
+====================================================================== 
+
+--- Running stepFlexmix k = 1:8 (matching working script approach) ---
+1 : * * * * *
+2 : * * * * *
+3 : * * * * *
+4 : * * * * *
+5 : * * * * *
+6 : * * * * *
+7 : * * * * *
+8 : * * * * *
+
+Best k by BIC: 6 (BIC = 1246.1)
+
+--- Model Parameters ---
+                     Comp.1    Comp.2     Comp.3     Comp.4      Comp.5
+coef.(Intercept)  2.1415212  1.831312  1.7430419  2.3249921  0.44027845
+coef.Dose0.1 uM  -0.9617775 -1.744011 -0.5416300 -0.6739479  0.28384489
+coef.Dose1 uM    -1.7907691 -1.629133 -1.2361429 -1.6608039 -0.07811726
+coef.Dose10 uM   -2.0844659 -1.699033 -1.4958932 -1.9710626 -0.29209384
+sigma             0.1395748  0.231275  0.1740891  0.3272680  0.48716600
+                     Comp.6
+coef.(Intercept)  1.4251626
+coef.Dose0.1 uM  -0.5532120
+coef.Dose1 uM    -1.1373347
+coef.Dose10 uM   -1.3162665
+sigma             0.1942559
+
+--- Cluster Summary ---
+# A tibble: 24 × 4
+   Cluster_C Dose    n_cells mean_freq
+       <int> <fct>     <int>     <dbl>
+ 1         1 Control      39    2.16  
+ 2         1 0.1 uM       33    1.17  
+ 3         1 1 uM         35    0.356 
+ 4         1 10 uM        23    0.0450
+ 5         2 Control      22    1.83  
+ 6         2 0.1 uM       22    0.0618
+ 7         2 1 uM         19    0.193 
+ 8         2 10 uM        10    0.133 
+ 9         3 Control      98    1.75  
+10         3 0.1 uM       96    1.21  
+# ℹ 14 more rows
+
+--- Cross-tab: Cluster vs Biological Label ---
+   
+    Classical Dormant_Activated No_Control Permanently_Dormant
+  1        39                 0          0                   0
+  2        22                 0          2                   0
+  3        98                 0          5                   0
+  4        87                 0          1                   0
+  5        25                17          1                   7
+  6       118                 0         10                   0
+
+ ====================================================================== 
+BIC COMPARISON
+====================================================================== 
+
+--- BIC by k and approach ---
+  k A_Concomitant B_Covariate  C_RawHz
+2 2      1357.512    703.7974 1638.148
+3 3      1134.427    645.0964 1355.007
+4 4      1036.375    613.2810 1294.543
+5 5      1014.292    615.3295 1248.251
+6 6      1016.987    616.0530 1246.078
+7 7      1031.935    636.6954 1246.079
+8 8      1054.447    633.4885 1270.572
+
+Best k: A=5, B=4, C=6
+Saved: FlexMix_BIC_comparison.png
+
+ ====================================================================== 
+GENERATING TRAJECTORY PLOTS
+====================================================================== 
+
+Warning message:
+In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Control_Freq adjusts ΔHz within clusters' in 'mbcsToSbcs': for Δ (U+0394)
+Saved: FlexMix_3approaches_trajectories.png
+
+ ====================================================================== 
+RECOVERY OF DORMANT-ACTIVATED CELLS
+Which approach best separates the 17 reserve cells?
+====================================================================== 
+
+Approach         Cluster       Size DA_found   Purity   Recall
+------------------------------------------------------------ 
+A: Concomitant         5         32       17    53.1%   100.0%
+B: Covariate           2         76       11    14.5%    64.7%
+C: Raw Hz              5         50       17    34.0%   100.0%
+
+Purity = fraction of the DA cluster that is actually DA
+Recall = fraction of all 17 DA cells captured by that cluster
+Ideal: 100% purity AND 100% recall
+
+ ====================================================================== 
+SENSITIVITY ANALYSIS: k=2 (Maltsev framework)
+====================================================================== 
+
+--- Option A: Concomitant, k=2 ---
+2 : * * * * * * * * * * * * * * * * * * * *
+                     Comp.1     Comp.2
+coef.(Intercept)  0.7145416 -0.6822818
+coef.Dose1 uM    -0.4349241 -0.6855393
+coef.Dose10 uM   -0.6769028 -0.9592413
+sigma             0.5895441  0.4429202
+
+Cross-tab:
+   
+    Classical Dormant_Activated Permanently_Dormant
+  1         8                17                   6
+  2       377                 0                   0
+
+--- Option B: Covariate, k=2 ---
+2 : * * * * * * * * * * * * * * * * * * * *
+                     Comp.1       Comp.2
+coef.(Intercept) -0.7183544  0.006920488
+coef.Dose1 uM    -0.5209441 -0.721162413
+coef.Dose10 uM   -0.7959724 -0.978810717
+coef.Log_Control -0.3647676 -1.133369797
+sigma             0.5632601  0.227939626
+
+Cross-tab:
+   
+    Classical Dormant_Activated Permanently_Dormant
+  1        65                17                   6
+  2       320                 0                   0
+
+--- Option C: Raw Hz, k=2 ---
+2 : * * * * * * * * * * * * * * * * * * * *
+                     Comp.1     Comp.2
+coef.(Intercept)  1.0575190  1.9490907
+coef.Dose0.1 uM  -0.3851778 -0.6630848
+coef.Dose1 uM    -0.7542813 -1.4576844
+coef.Dose10 uM   -0.9202144 -1.7255189
+sigma             0.4755140  0.3298397
+
+Cross-tab:
+   
+    Classical Dormant_Activated No_Control Permanently_Dormant
+  1       102                17          6                   7
+  2       287                 0         13                   0
+
+ ====================================================================== 
+SUMMARY
+====================================================================== 
+
+THREE APPROACHES TO HANDLING STARTING STATE IN FLEXMIX:
+
+  A. CONCOMITANT VARIABLE (recommended for paper)
+     - Control_Freq predicts cluster MEMBERSHIP probability
+     - Trajectories (ΔHz ~ Dose) define what clusters look like
+     - Best of both worlds: starting state informs assignment,
+       but clusters are still defined by response shape
+     - Most interpretable for reviewers
+
+  B. REGRESSION COVARIATE
+     - Control_Freq adjusts ΔHz WITHIN each cluster
+     - Harder to interpret: 'given your starting state, how much
+       did you change?' conflates trajectory shape with baseline
+     - More parameters, may overfit with small clusters
+
+  C. RAW Hz (simplest, most independent)
+     - No subtraction. FlexMix sees full trajectories.
+     - Control is in the data as the first timepoint.
+     - A cell at 0→1→0.5→0.2 looks nothing like 1.7→1.1→0.5→0.2
+     - Most independent from biological classification
+     - Best for 'the algorithm found it without any help' argument
+
+  RECOMMENDATION:
+     Use Option C as the primary validation (most independent).
+     Use Option A as sensitivity analysis (shows Control matters).
+     Report Option B only if reviewers ask.
+
+  KEY QUESTION FOR EACH:
+     Does the approach recover all 17 DA cells in one cluster?
+     With what purity (% of cluster that is DA)?
+     With what recall (% of 17 DA cells captured)?
