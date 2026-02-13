@@ -1,0 +1,529 @@
+============================================================
+GLMM ANALYSIS WITH PROPER NESTED RANDOM EFFECTS
+Model: (1 | Rabbit/Cell) = (1 | Rabbit) + (1 | Cell)
+============================================================
+
+DATA STRUCTURE:
+  Total rows: 2185 
+  Unique Rabbits: 31 
+  Unique Cells: 437 
+  Doses per cell: 5 
+  Average cells per rabbit: 14.1 
+
+--- POPULATION COUNTS ---
+# A tibble: 4 × 4
+  Population          n_cells   pct n_rabbits
+  <chr>                 <int> <dbl>     <int>
+1 Classical               389  89          29
+2 Dormant_Activated        17   3.9        11
+3 No_Control               24   5.5        11
+4 Permanently_Dormant       7   1.6         7
+
+Rows for modeling: 1651 
+Cells for modeling: 406 
+Rabbits for modeling: 30 
+
+ ====================================================================== 
+MODEL 1 (NESTED): Freq ~ Dose * Population + (1|Rabbit/Cell)
+====================================================================== 
+
+--- FULL MODEL SUMMARY ---
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: Freq ~ Dose * Population + (1 | Rabbit/Cell)
+   Data: df_dose4
+
+REML criterion at convergence: 1203.2
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.7498 -0.4790  0.0088  0.5194  3.8866 
+
+Random effects:
+ Groups      Name        Variance Std.Dev.
+ Cell:Rabbit (Intercept) 0.05191  0.2278  
+ Rabbit      (Intercept) 0.02406  0.1551  
+ Residual                0.09959  0.3156  
+Number of obs: 1368, groups:  Cell:Rabbit, 406; Rabbit, 30
+
+Fixed effects:
+                                        Estimate Std. Error        df t value
+(Intercept)                              1.76363    0.03625  36.60259   48.65
+Dose0.1 uM                              -0.65460    0.02322 954.30854  -28.18
+Dose1 uM                                -1.33394    0.02370 967.22151  -56.28
+Dose10 uM                               -1.60029    0.02755 999.64110  -58.09
+PopulationDormant_Activated             -1.75558    0.09879 984.39185  -17.77
+Dose0.1 uM:PopulationDormant_Activated   1.68420    0.11071 943.34566   15.21
+Dose1 uM:PopulationDormant_Activated     1.92996    0.11279 950.81149   17.11
+Dose10 uM:PopulationDormant_Activated    1.78263    0.12425 982.70100   14.35
+                                       Pr(>|t|)    
+(Intercept)                              <2e-16 ***
+Dose0.1 uM                               <2e-16 ***
+Dose1 uM                                 <2e-16 ***
+Dose10 uM                                <2e-16 ***
+PopulationDormant_Activated              <2e-16 ***
+Dose0.1 uM:PopulationDormant_Activated   <2e-16 ***
+Dose1 uM:PopulationDormant_Activated     <2e-16 ***
+Dose10 uM:PopulationDormant_Activated    <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+            (Intr) Ds0.1uM Dos1uM Ds10uM PplD_A D0.1uM: D1uM:P
+Dose0.1 uM  -0.303                                            
+Dose1 uM    -0.300  0.465                                     
+Dose10 uM   -0.256  0.408   0.401                             
+PpltnDrmn_A -0.126  0.113   0.110  0.098                      
+D0.1uM:PD_A  0.064 -0.210  -0.098 -0.085 -0.559               
+Ds1uM:PpD_A  0.062 -0.098  -0.210 -0.084 -0.548  0.490        
+Ds10uM:PD_A  0.061 -0.090  -0.089 -0.221 -0.502  0.445   0.434
+
+--- TYPE III ANOVA (F-tests with Satterthwaite df) ---
+Type III Analysis of Variance Table with Satterthwaite's method
+                Sum Sq Mean Sq NumDF  DenDF F value    Pr(>F)    
+Dose            25.007  8.3356     3 964.28  83.695 < 2.2e-16 ***
+Population       3.058  3.0581     1 360.11  30.706 5.809e-08 ***
+Dose:Population 38.422 12.8072     3 965.06 128.593 < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+--- RANDOM EFFECTS VARIANCE ---
+ Groups      Name        Std.Dev.
+ Cell:Rabbit (Intercept) 0.22784 
+ Rabbit      (Intercept) 0.15510 
+ Residual                0.31559 
+
+--- ICC ---
+# Intraclass Correlation Coefficient
+
+    Adjusted ICC: 0.433
+  Unadjusted ICC: 0.137
+
+--- R-squared ---
+           R2m       R2c
+[1,] 0.6834025 0.8203945
+
+ ====================================================================== 
+COMPARISON: Original (1|Rabbit) vs Nested (1|Rabbit/Cell)
+====================================================================== 
+
+--- Original Model (1|Rabbit) ---
+  AIC: 1369.7
+  BIC: 1421.9
+  LogLik: -674.8
+
+--- Nested Model (1|Rabbit/Cell) ---
+  AIC: 1225.2
+  BIC: 1282.6
+  LogLik: -601.6
+
+--- Likelihood Ratio Test (nested vs original) ---
+Data: df_dose4
+Models:
+model1_orig: Freq ~ Dose * Population + (1 | Rabbit)
+model1_nested: Freq ~ Dose * Population + (1 | Rabbit/Cell)
+              npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+model1_orig     10 1337.5 1389.7 -658.73    1317.5                         
+model1_nested   11 1191.5 1248.9 -584.73    1169.5 147.99  1  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Interpretation:
+  The nested model is SIGNIFICANTLY BETTER (p < 0.05)
+  This confirms that cell-level variance matters!
+
+ ====================================================================== 
+ESTIMATED MARGINAL MEANS (Nested Model)
+====================================================================== 
+
+--- Means by Population at each Dose ---
+Dose = Control:
+ Population         emmean     SE    df lower.CL upper.CL
+ Classical         1.76363 0.0363  36.6   1.6901    1.837
+ Dormant_Activated 0.00804 0.1010 743.0  -0.1900    0.206
+
+Dose = 0.1 uM:
+ Population         emmean     SE    df lower.CL upper.CL
+ Classical         1.10903 0.0367  38.2   1.0348    1.183
+ Dormant_Activated 1.03765 0.1010 743.0   0.8397    1.236
+
+Dose = 1 uM:
+ Population         emmean     SE    df lower.CL upper.CL
+ Classical         0.42969 0.0369  39.3   0.3551    0.504
+ Dormant_Activated 0.60406 0.1030 782.0   0.4018    0.806
+
+Dose = 10 uM:
+ Population         emmean     SE    df lower.CL upper.CL
+ Classical         0.16334 0.0395  51.1   0.0840    0.243
+ Dormant_Activated 0.19038 0.1140 984.1  -0.0342    0.415
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+--- Pairwise contrasts at each dose ---
+Dose = Control:
+ contrast                      estimate     SE   df t.ratio p.value
+ Classical - Dormant_Activated   1.7556 0.0988  984  17.770 <0.0001
+
+Dose = 0.1 uM:
+ contrast                      estimate     SE   df t.ratio p.value
+ Classical - Dormant_Activated   0.0714 0.0989  986   0.722  0.4707
+
+Dose = 1 uM:
+ contrast                      estimate     SE   df t.ratio p.value
+ Classical - Dormant_Activated  -0.1744 0.1010 1029  -1.722  0.0854
+
+Dose = 10 uM:
+ contrast                      estimate     SE   df t.ratio p.value
+ Classical - Dormant_Activated  -0.0270 0.1130 1189  -0.238  0.8116
+
+Degrees-of-freedom method: satterthwaite 
+
+--- Effect sizes (Cohen's d) ---
+Dose = Control:
+ contrast                      effect.size    SE   df lower.CL upper.CL
+ Classical - Dormant_Activated      5.5629 0.331 36.6    4.893   6.2334
+
+Dose = 0.1 uM:
+ contrast                      effect.size    SE   df lower.CL upper.CL
+ Classical - Dormant_Activated      0.2262 0.313 38.2   -0.408   0.8606
+
+Dose = 1 uM:
+ contrast                      effect.size    SE   df lower.CL upper.CL
+ Classical - Dormant_Activated     -0.5525 0.321 39.3   -1.202   0.0968
+
+Dose = 10 uM:
+ contrast                      effect.size    SE   df lower.CL upper.CL
+ Classical - Dormant_Activated     -0.0857 0.359 51.1   -0.807   0.6359
+
+sigma used for effect sizes: 0.3156 
+Degrees-of-freedom method: inherited from satterthwaite when re-gridding 
+Confidence level used: 0.95 
+
+ ====================================================================== 
+MODEL 2 (NESTED): delta_freq ~ Dose * Population + (1|Rabbit/Cell)
+====================================================================== 
+
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: delta_freq ~ Dose * Population + (1 | Rabbit/Cell)
+   Data: df_change
+
+REML criterion at convergence: 934.4
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.3311 -0.4170  0.0177  0.4436  3.7075 
+
+Random effects:
+ Groups      Name        Variance Std.Dev.
+ Cell:Rabbit (Intercept) 0.12744  0.3570  
+ Rabbit      (Intercept) 0.02840  0.1685  
+ Residual                0.07565  0.2750  
+Number of obs: 962, groups:  Cell:Rabbit, 402; Rabbit, 30
+
+Fixed effects:
+                                       Estimate Std. Error        df t value
+(Intercept)                            -0.66416    0.04094  31.96776 -16.224
+Dose1 uM                               -0.68529    0.02154 583.07415 -31.815
+Dose10 uM                              -0.95895    0.02493 588.77481 -38.468
+PopulationDormant_Activated             1.68179    0.11507 581.80017  14.615
+Dose1 uM:PopulationDormant_Activated    0.25595    0.09875 562.28076   2.592
+Dose10 uM:PopulationDormant_Activated   0.09287    0.11005 578.19430   0.844
+                                      Pr(>|t|)    
+(Intercept)                             <2e-16 ***
+Dose1 uM                                <2e-16 ***
+Dose10 uM                               <2e-16 ***
+PopulationDormant_Activated             <2e-16 ***
+Dose1 uM:PopulationDormant_Activated    0.0098 ** 
+Dose10 uM:PopulationDormant_Activated   0.3991    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+            (Intr) Dos1uM Ds10uM PplD_A D1uM:P
+Dose1 uM    -0.255                            
+Dose10 uM   -0.211  0.417                     
+PpltnDrmn_A -0.135  0.089  0.077              
+Ds1uM:PpD_A  0.055 -0.218 -0.091 -0.411       
+Ds10uM:PD_A  0.052 -0.094 -0.225 -0.371  0.424
+
+--- ANOVA ---
+Type III Analysis of Variance Table with Satterthwaite's method
+                 Sum Sq Mean Sq NumDF  DenDF  F value  Pr(>F)    
+Dose            22.4577 11.2288     2 573.28 148.4282 < 2e-16 ***
+Population      23.4098 23.4098     1 374.36 309.4430 < 2e-16 ***
+Dose:Population  0.5142  0.2571     2 573.82   3.3982 0.03411 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+--- Estimated mean ΔHz by Population at each Dose ---
+Dose = 0.1 uM:
+ Population        emmean     SE    df lower.CL upper.CL
+ Classical         -0.664 0.0409  32.0  -0.7475   -0.581
+ Dormant_Activated  1.018 0.1170 502.6   0.7882    1.247
+
+Dose = 1 uM:
+ Population        emmean     SE    df lower.CL upper.CL
+ Classical         -1.349 0.0411  32.6  -1.4331   -1.266
+ Dormant_Activated  0.588 0.1180 524.1   0.3556    0.821
+
+Dose = 10 uM:
+ Population        emmean     SE    df lower.CL upper.CL
+ Classical         -1.623 0.0432  39.5  -1.7105   -1.536
+ Dormant_Activated  0.152 0.1270 642.3  -0.0984    0.402
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+--- Contrasts (DA vs Classical) at each dose ---
+Dose = 0.1 uM:
+ contrast                      estimate    SE  df t.ratio p.value
+ Classical - Dormant_Activated    -1.68 0.115 582 -14.615 <0.0001
+
+Dose = 1 uM:
+ contrast                      estimate    SE  df t.ratio p.value
+ Classical - Dormant_Activated    -1.94 0.117 608 -16.579 <0.0001
+
+Dose = 10 uM:
+ contrast                      estimate    SE  df t.ratio p.value
+ Classical - Dormant_Activated    -1.77 0.126 728 -14.054 <0.0001
+
+Degrees-of-freedom method: satterthwaite 
+
+ ====================================================================== 
+MODEL 2b (NESTED): Separate LMMs at each dose
+delta_freq ~ is_DA + (1|Rabbit/Cell)
+====================================================================== 
+
+
+--- 0.1 uM (n=377 observations, 377 cells) ---
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: delta_freq ~ is_DA + (1 | Rabbit)
+   Data: sub
+
+REML criterion at convergence: 534.7
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.2431 -0.4996  0.0602  0.5796  4.2410 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ Rabbit   (Intercept) 0.01515  0.1231  
+ Residual             0.22806  0.4776  
+Number of obs: 377, groups:  Rabbit, 29
+
+Fixed effects:
+             Estimate Std. Error        df t value Pr(>|t|)    
+(Intercept)  -0.64954    0.03591  23.79032  -18.09 2.08e-15 ***
+is_DA         1.68119    0.12137 374.60214   13.85  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+      (Intr)
+is_DA -0.163
+
+  Classical mean ΔHz:     -0.650 Hz
+  Dormant_Activated ΔHz:  +1.032 Hz
+  Difference:             +1.681 Hz
+  95% CI: [+1.443, +1.919]
+  p = 1.62e-35
+
+--- 1 uM (n=353 observations, 353 cells) ---
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: delta_freq ~ is_DA + (1 | Rabbit)
+   Data: sub
+
+REML criterion at convergence: 422.5
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-2.6868 -0.6171 -0.0220  0.6352  4.0023 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ Rabbit   (Intercept) 0.05448  0.2334  
+ Residual             0.16932  0.4115  
+Number of obs: 353, groups:  Rabbit, 30
+
+Fixed effects:
+             Estimate Std. Error        df t value Pr(>|t|)    
+(Intercept)  -1.34535    0.05079  27.43697  -26.49   <2e-16 ***
+is_DA         1.91932    0.11041 344.29070   17.38   <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+      (Intr)
+is_DA -0.115
+
+  Classical mean ΔHz:     -1.345 Hz
+  Dormant_Activated ΔHz:  +0.574 Hz
+  Difference:             +1.919 Hz
+  95% CI: [+1.703, +2.136]
+  p = 4.96e-49
+
+--- 10 uM (n=232 observations, 232 cells) ---
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: delta_freq ~ is_DA + (1 | Rabbit)
+   Data: sub
+
+REML criterion at convergence: 290.6
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.2245 -0.5837 -0.0576  0.5323  3.3728 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ Rabbit   (Intercept) 0.07292  0.2700  
+ Residual             0.17262  0.4155  
+Number of obs: 232, groups:  Rabbit, 22
+
+Fixed effects:
+            Estimate Std. Error       df t value Pr(>|t|)    
+(Intercept)  -1.6203     0.0652  19.9149  -24.85   <2e-16 ***
+is_DA         1.8131     0.1279 215.0785   14.18   <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+      (Intr)
+is_DA -0.093
+
+  Classical mean ΔHz:     -1.620 Hz
+  Dormant_Activated ΔHz:  +0.193 Hz
+  Difference:             +1.813 Hz
+  95% CI: [+1.562, +2.064]
+  p = 1.20e-32
+
+ ====================================================================== 
+MODEL 3 (NESTED): Freq ~ Dose_rank * Population + (1|Rabbit/Cell)
+====================================================================== 
+
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: Freq ~ Dose_rank * Population + (1 | Rabbit/Cell)
+   Data: df_dose4
+
+REML criterion at convergence: 1402.3
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.2868 -0.5551 -0.0319  0.5308  5.0783 
+
+Random effects:
+ Groups      Name        Variance Std.Dev.
+ Cell:Rabbit (Intercept) 0.04501  0.2121  
+ Rabbit      (Intercept) 0.02466  0.1570  
+ Residual                0.12339  0.3513  
+Number of obs: 1368, groups:  Cell:Rabbit, 406; Rabbit, 30
+
+Fixed effects:
+                                        Estimate Std. Error         df t value
+(Intercept)                            1.707e+00  3.604e-02  3.439e+01   47.36
+Dose_rank                             -5.687e-01  9.319e-03  1.004e+03  -61.02
+PopulationDormant_Activated           -1.293e+00  9.321e-02  8.465e+02  -13.88
+Dose_rank:PopulationDormant_Activated  6.165e-01  4.276e-02  9.820e+02   14.42
+                                      Pr(>|t|)    
+(Intercept)                             <2e-16 ***
+Dose_rank                               <2e-16 ***
+PopulationDormant_Activated             <2e-16 ***
+Dose_rank:PopulationDormant_Activated   <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+            (Intr) Ds_rnk PplD_A
+Dose_rank   -0.326              
+PpltnDrmn_A -0.125  0.129       
+Ds_rnk:PD_A  0.075 -0.217 -0.623
+
+Interpretation:
+  Classical slope: -0.569 Hz per dose step
+  Dormant_Activated slope: 0.048 Hz per dose step
+  Interaction: 0.616 (p = 6.77e-43)
+
+ ====================================================================== 
+PERMUTATION TEST: 10,000 within-rabbit label shuffles
+====================================================================== 
+
+
+  0.1 uM:
+    Dormant_Activated: +1.030 Hz
+    Classical:         -0.655 Hz
+    Observed diff:     +1.685 Hz
+    Null 95% CI: [-0.126, 0.588]
+    p = 0.0000 ***
+
+  1 uM:
+    Dormant_Activated: +0.597 Hz
+    Classical:         -1.338 Hz
+    Observed diff:     +1.935 Hz
+    Null 95% CI: [-0.042, 0.717]
+    p = 0.0000 ***
+
+  10 uM:
+    Dormant_Activated: +0.211 Hz
+    Classical:         -1.616 Hz
+    Observed diff:     +1.828 Hz
+    Null 95% CI: [-0.227, 0.603]
+    p = 0.0000 ***
+
+ ====================================================================== 
+MODEL DIAGNOSTICS
+====================================================================== 
+
+null device 
+          1 
+Diagnostic plots saved to outputs_GLMM_nested 
+
+ ====================================================================== 
+FINAL COMPARISON: Original vs Nested Models
+====================================================================== 
+
+--- P-values for Dose:Population Interaction ---
+
+  Original (1|Rabbit):      p = 6.12e-51
+  Nested (1|Rabbit/Cell):   p = 4.47e-70
+
+--- Random Effects Variance Components ---
+
+Original model:
+ Groups   Name        Std.Dev.
+ Rabbit   (Intercept) 0.15782 
+ Residual             0.38446 
+
+Nested model:
+ Groups      Name        Std.Dev.
+ Cell:Rabbit (Intercept) 0.22784 
+ Rabbit      (Intercept) 0.15510 
+ Residual                0.31559 
+
+ ====================================================================== 
+GENERATING PUBLICATION FIGURE
+====================================================================== 
+
+Figure saved to outputs_GLMM_nested 
+
+ ====================================================================== 
+SUMMARY
+====================================================================== 
+
+POPULATIONS:
+  Classical:           389  cells
+  Dormant_Activated:   17  cells
+  Permanently_Dormant: 7  cells (excluded)
+  No_Control:          24  cells (excluded)
+
+KEY FINDING:
+  With proper nested random effects (1|Rabbit/Cell), the Dose x Population
+  interaction remains significant, confirming that the two populations
+  have statistically different trajectories.
+
+  This is NOT an artifact of pseudoreplication.

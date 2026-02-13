@@ -1,0 +1,223 @@
+
+
+#title: Read in Ethan's Calcium Data
+#output: word_document
+
+#I am leaving in these library statements. The onl;y one needed to read this data is readxl.
+
+library(readxl)
+library(tidyverse)
+library(broom)
+library(mosaic)
+library(lmerTest)
+library(emmeans)
+library(car)
+library(flexmix)
+library(multcomp)
+library(emmeans)
+library(ggplot2)
+library(dplyr)
+
+
+#Read Data and Plot
+
+
+#df <- read_xlsx("C:\\Users\\eisenberges\\Desktop\\MOST UPDATED CODE OUTPUT Feb 6'26!\\REMOVED WASHOUT Test Long Format (TESTING).xlsx", sheet = "calcium_analysis_long_format R")
+
+df <- read_xlsx("C:\\Users\\eisenberges\\Desktop\\MOST UPDATED CODE OUTPUT Feb 6'26!\\EXCEL FILE SA_node_CCh_long_form_percent_change.xlsx", sheet = "SA_node_CCh_long_form_percent_c")
+
+df <- df %>% mutate(
+  `% Change from Control` = as.numeric(as.character(`% Change from Control`))
+)
+
+
+df
+df <- df %>% arrange(`Rabbit Number`, `Cell Name`) %>% mutate(Dose = fct_relevel(Dose, "Control", "0.1 uM", "1 uM", "10 uM"))
+df
+temp <- df %>% filter(!is.na(`% Change from Control`))
+#temp <- df %>% filter(!is.na(`Average (Hz)`))
+temp
+ggplot(temp) + aes(x = Dose, y = `% Change from Control`) + geom_point() + geom_line(aes(group = interaction(`Rabbit Number`, `Cell Name`))) + theme_bw()
+
+#Sets Random Seed to arbitrary 100 to ensure reproducible results 
+set.seed(100)
+#Linear Model
+linear_model = stepFlexmix(`% Change from Control` ~ Dose  | `Cell Name`, data = temp, k = 1:40, nrep = 50, verbose = TRUE, 
+                           control = list(verbose = 0))
+
+
+plot(AIC(linear_model), type = 'b', main = "AIC Vs. Number of Clusters")
+plot(BIC(linear_model), type = 'b', main = "BIC Vs. Number of Clusters")
+plot(ICL(linear_model), type = 'b', main = "ICL Vs. Number of Clusters")
+#Generate Table of AIC and BIC Values; uses log likelihood to evaluate within each k and use BIC and AIC to compare across k's
+#After running the below code, SELECT THE OPTIMAL MODEL/Number of Populations Based on AIC and BIC values! 
+linear_model
+
+# For example, if BIC is minimized at k=3
+k_best <-9#REPLACE BASED ON LOWEST BIC AND AIC!
+final_model <- getModel(linear_model, which = k_best)
+
+
+
+parameters(final_model) #<- get the parameters for each component; can also validate plot by calculating predicted frequency at each concentration using parameters
+
+summary(final_model)#<- get prior probabilities
+
+
+#REFIT MODEL AND GET CONFIDENCE INTERVAL
+
+#Discuss using emmeans, refit. 
+
+
+
+
+
+
+
+#Get Posterior probabilities (probability of each cell belonging to a specific of the 7 populations). Then use excel to generate histograms. 
+
+# Get posteriors - this gives one row per OBSERVATION
+post_probs_obs <- posterior(final_model)
+cat("Observation-level posteriors:", dim(post_probs_obs), "\n")
+
+# The key insight: all observations within the same cell have the SAME posterior
+# because we grouped by Cell Name. So we just need to get unique values.
+
+# Create a data frame with posteriors + cell identifiers
+temp_with_post <- data.frame(
+  Rabbit_Number = temp$`Rabbit Number`,
+  Cell_Name = temp$`Cell Name`,
+  post_probs_obs
+)
+
+# Now get ONE row per cell (they should all be identical within each cell)
+posterior_df <- temp_with_post %>%
+  group_by(Rabbit_Number, Cell_Name) %>%
+  slice(1) %>%  # Take first row for each cell
+  ungroup()
+
+# Rename the population columns
+pop_cols <- paste0("X", 1:k_best)  # R auto-names matrix columns X1, X2, etc.
+names(posterior_df)[3:(2+k_best)] <- paste0("Population_", 1:k_best)
+
+# Add assignment and max posterior
+post_matrix <- as.matrix(posterior_df[, paste0("Population_", 1:k_best)])
+posterior_df$Assigned_Population <- apply(post_matrix, 1, which.max)
+posterior_df$Max_Posterior <- apply(post_matrix, 1, max)
+
+# Check dimensions
+cat("\nCell-level posteriors:", nrow(posterior_df), "cells\n")
+cat("Number of populations:", k_best, "\n")
+
+# Verify the posteriors sum to 1
+row_sums <- rowSums(post_matrix)
+cat("\nRow sums (should all be 1.0):\n")
+print(summary(row_sums))
+
+# Show first few rows
+head(posterior_df)
+
+# Save for Excel
+write.csv(posterior_df, "posteriors_for_excel.csv", row.names = FALSE) # USE EXCEL FOR HISTOGRAMS OF POSTERIOR PROBABILITIES
+
+
+#MUST FIRST RUN AN ANOVA AND THEN POST HOC TUKEY TEST!
+
+# Perform Tukey's test for pairwise comparisons of coefficients
+# The refit() step is important to get the variance-covariance matrix of the parameters
+refitted_model <- refit(final_model)
+comparisons <- flxglht(refitted_model, "tukey")
+
+# Print the summary of the comparisons
+cat("\n--- Pairwise Population Comparison Results (Tukey's Test) ---\n")
+summary(comparisons)
+
+#-------------------------
+
+#Use Excel to generate Boxplot of Posterior Probabilities
+
+
+# -------------------------------------------------------------------
+#  FINAL VISUALIZATION: PLOT MODEL-FITTED TRAJECTORIES
+# -------------------------------------------------------------------
+fitted_values <- fitted(final_model)
+cat("Class:", class(fitted_values), "\n")
+cat("Dimensions:", dim(fitted_values), "\n")
+
+
+# Simpler conversion (if fitted_values is already a matrix)
+predictions_df <- as.data.frame(fitted_values)
+colnames(predictions_df) <- paste0("Prediction_Class_", 1:k_best)
+plotting_df <- cbind(temp, predictions_df)
+
+
+
+
+
+trajectory_summary <- plotting_df %>%
+  tidyr::pivot_longer(
+    cols = starts_with("Prediction_Class_"),
+    names_to = "predicted_class_name",
+    values_to = "predicted_pct_change"
+  ) %>%
+  dplyr::mutate(cluster = as.numeric(gsub("Prediction_Class_", "", predicted_class_name))) %>%
+  dplyr::group_by(cluster, Dose) %>%  # ✓ Capital Dose
+  dplyr::summarise(mean_predicted_pct_change = mean(predicted_pct_change), .groups = 'drop')
+
+print(
+  ggplot(trajectory_summary, 
+         aes(x = Dose, y = mean_predicted_pct_change,
+             group = cluster, color = factor(cluster))) +
+    geom_line(linewidth = 1.2) +
+    geom_point(size = 3) +
+    labs(title = "Model-Fitted Response Trajectories by Cell Population",
+         x = "Carbachol Concentration", 
+         y = "% Change from Control", 
+         color = "Population") +
+    theme_bw() +
+    theme(
+      plot.title = element_text(hjust = 0.5), 
+      legend.position = "top",
+      axis.text.x = element_text(angle = 45, hjust = 1)  # Angle labels for readability
+    )
+)
+
+# -------------------------------------------------------------------
+#  POST-HOC: PER-RABBIT ANALYSIS
+# -------------------------------------------------------------------
+cell_clusters <- data.frame(
+  Cell_Name = final_model@group, 
+  cluster = clusters(final_model)
+) %>% dplyr::distinct()
+
+rabbit_mapping <- temp %>% 
+  dplyr::select(`Cell Name`, `Rabbit Number`) %>%  # ✓ Use backticks for spaces
+  dplyr::distinct() %>%
+  dplyr::rename(Cell_Name = `Cell Name`, Rabbit_Number = `Rabbit Number`)  # Rename for easier joining
+
+per_rabbit_analysis_df <- dplyr::left_join(
+  cell_clusters, 
+  rabbit_mapping, 
+  by = "Cell_Name"  # Match on renamed column
+)
+
+contingency_table <- table(
+  per_rabbit_analysis_df$cluster, 
+  per_rabbit_analysis_df$Rabbit_Number
+)
+cat("\n--- Contingency Table: Cluster vs. Rabbit ---\n")
+print(contingency_table)
+
+cat("\n--- Chi-squared Test for Association ---\n")
+print(chisq.test(contingency_table))
+
+print(
+  ggplot(per_rabbit_analysis_df, 
+         aes(x = factor(Rabbit_Number), fill = factor(cluster))) +
+    geom_bar(position = "fill") +
+    labs(title = "Proportion of Cell Populations within Each Rabbit",
+         x = "Rabbit Number", 
+         y = "Proportion of Cells", 
+         fill = "Population") +
+    theme_bw())
+

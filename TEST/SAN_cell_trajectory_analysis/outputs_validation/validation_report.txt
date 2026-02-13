@@ -1,0 +1,157 @@
+============================================================
+VALIDATION: FlexMix vs GLMM Results Comparison
+============================================================
+Date: 2026-02-13 13:31:04 
+
+--- LOADING DATA ---
+
+GLMM Biological Classification:
+
+          Classical   Dormant_Activated          No_Control Permanently_Dormant 
+                389                  17                  24                   7 
+
+FlexMix Population Assignments:
+
+   1    2    3    4    5 <NA> 
+  96  178   31   27   76   29 
+
+============================================================
+CROSS-TABULATION: GLMM Class vs FlexMix Population
+============================================================
+
+Contingency Table:
+                   
+                      1   2   3   4   5
+  Classical          95 178   9  27  76
+  Dormant_Activated   0   0  17   0   0
+
+Row Percentages (what % of each GLMM class is in each FlexMix cluster):
+                   
+                        1     2     3     4     5
+  Classical          24.7  46.2   2.3   7.0  19.7
+  Dormant_Activated   0.0   0.0 100.0   0.0   0.0
+
+Chi-squared Test of Association:
+
+	Pearson's Chi-squared test
+
+data:  cross_tab
+X-squared = 256.7, df = 4, p-value < 2.2e-16
+
+
+============================================================
+FLEXMIX CLUSTER COMPOSITION ANALYSIS
+============================================================
+
+FlexMix Cluster Composition:
+  Assigned_Population n_cells n_dormant_activated n_classical
+1                   3      26                  17           9
+2                   1      95                   0          95
+3                   2     178                   0         178
+4                   4      27                   0          27
+5                   5      76                   0          76
+  pct_dormant_activated mean_control_hz
+1                  65.4           0.226
+2                   0.0           1.328
+3                   0.0           1.777
+4                   0.0           2.179
+5                   0.0           2.240
+
+FlexMix Cluster 3 has the highest concentration of Dormant-Activated cells (65.4%)
+
+============================================================
+TRAJECTORY STATISTICS BY CLASSIFICATION
+============================================================
+
+Mean Firing Rate by GLMM Classification:
+         GLMM_Class    Dose   n mean_hz sd_hz mean_delta
+1         Classical  0.1 uM 389   1.110 0.478     -0.655
+2         Classical    1 uM 389   0.441 0.272     -1.338
+3         Classical   10 uM 389   0.200 0.235     -1.616
+4         Classical Control 389   1.761 0.505      0.000
+5 Dormant_Activated  0.1 uM  17   1.030 0.856      1.030
+6 Dormant_Activated    1 uM  17   0.597 0.370      0.597
+7 Dormant_Activated   10 uM  17   0.211 0.252      0.211
+8 Dormant_Activated Control  17   0.000 0.000      0.000
+
+Mean Firing Rate: FlexMix Cluster 3 vs Others:
+    FlexMix_Group    Dose   n mean_hz sd_hz mean_delta
+1    Cluster_3_DA  0.1 uM  26   1.052 0.744      0.826
+2    Cluster_3_DA    1 uM  26   0.550 0.372      0.315
+3    Cluster_3_DA   10 uM  26   0.237 0.384      0.050
+4    Cluster_3_DA Control  26   0.226 0.401      0.000
+5  Other_Clusters  0.1 uM 376   1.110 0.478     -0.683
+6  Other_Clusters    1 uM 376   0.440 0.269     -1.370
+7  Other_Clusters   10 uM 376   0.197 0.220     -1.646
+8  Other_Clusters Control 376   1.786 0.474      0.000
+9            <NA>  0.1 uM   4     NaN    NA        NaN
+10           <NA>    1 uM   4     NaN    NA        NaN
+11           <NA>   10 uM   4     NaN    NA        NaN
+12           <NA> Control   4   1.880 0.726      0.000
+
+============================================================
+CLASSIFICATION AGREEMENT METRICS
+============================================================
+
+Confusion Matrix (Is Dormant-Activated?):
+                    FlexMix
+                FALSE    TRUE
+       FlexMix
+GLMM    FALSE TRUE
+  FALSE   376    9
+  TRUE      0   17
+
+Agreement Metrics:
+  Accuracy:    97.8% (393/402 cells classified same way)
+  Sensitivity: 100.0% (of GLMM DA cells, 100% also in FlexMix DA cluster)
+  Specificity: 97.7% (of GLMM Classical, 98% NOT in FlexMix DA cluster)
+  Precision:   65.4% (of FlexMix DA cluster, 65% are GLMM DA)
+  Cohen's Kappa: 0.779
+
+  Kappa interpretation: Substantial agreement
+
+============================================================
+EFFECT SIZE COMPARISON
+============================================================
+
+At 1 uM (peak activation):
+
+GLMM Classification:
+  Classical mean ΔHz:        -1.338
+  Dormant_Activated mean ΔHz: +0.597
+  Difference: 1.935 Hz (p = 1.66e-13)
+
+FlexMix Classification:
+  Other clusters mean ΔHz:   -1.370
+  Cluster 3 (DA) mean ΔHz:   +0.315
+  Difference: 1.685 Hz (p = 3.41e-15)
+
+
+============================================================
+SUMMARY TABLE: Method Comparison
+============================================================
+
+                                    Metric                         Value
+                      Total cells analyzed                           402
+            Dormant-Activated cells (GLMM)                            17
+ Dormant-Activated cells (FlexMix cluster)                            26
+                  Classification agreement                         97.8%
+                             Cohen's Kappa 0.779 (Substantial agreement)
+              Effect at 1µM: Classical ΔHz                     -1.338 Hz
+              Effect at 1µM: DA ΔHz (GLMM)                     +0.597 Hz
+           Effect at 1µM: DA ΔHz (FlexMix)                     +0.315 Hz
+            GLMM p-value (DA vs Classical)                      1.66e-13
+       FlexMix p-value (Cluster vs Others)                      3.41e-15
+
+============================================================
+CONCLUSION
+============================================================
+
+VALIDATION PASSED: FlexMix and GLMM methods show substantial agreement.
+Both methods identify the same biological phenomenon:
+  - Dormant-activated cells respond in the OPPOSITE direction from classical cells
+  - Classical cells DECREASE firing with carbachol
+  - Dormant-activated cells INCREASE firing with carbachol
+
+
+All validation outputs saved to: outputs_validation 

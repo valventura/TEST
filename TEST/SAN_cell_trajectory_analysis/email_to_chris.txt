@@ -1,0 +1,59 @@
+Subject: Statistical approach review - circularity concern in SAN cell trajectory analysis
+
+Hi Chris,
+
+I'm working on an analysis comparing two populations of SAN (sinoatrial node) cells and their response to carbachol, and I've run into a circularity issue I'd like your input on.
+
+THE SETUP:
+- We have ~400 cells measured at 4 doses: Control, 0.1 uM, 1 uM, 10 uM carbachol
+- We classified cells into two populations based on their CONTROL firing rate:
+  - "Classical": Control >= 0.1 Hz (n=389)
+  - "Dormant_Activated": Control < 0.1 Hz AND fires at some treatment dose (n=17)
+
+THE PROBLEM:
+Our original GLMM and mixed ANOVA showed a highly significant Population x Dose interaction (p < 2e-16). But I realized much of this signal comes from a circular comparison:
+
+We defined Dormant_Activated as cells with Control ~ 0, then tested whether they differ from Classical cells at Control. Of course they do - that's how we classified them. The p-value at Control (p ~ 10^-116) is meaningless; it's just confirming our classification rule.
+
+It's like sorting people into "tall" and "short" groups by height, then running a t-test asking "do tall and short people differ in height?"
+
+PROPOSED NON-CIRCULAR APPROACH:
+
+1. WITHIN-GROUP TEST (valid): Do Dormant_Activated cells fire under carbachol?
+   - Paired t-test: Control vs 0.1 uM within the 17 dormant cells
+   - Result: Mean change = +1.03 Hz, p = 0.0001
+   - This tests ACTIVATION, not classification
+
+2. EXCLUDE CONTROL from the model (valid):
+   - Model: Freq ~ Dose * Population + (1|Rabbit/Cell), but only at 0.1, 1, 10 uM
+   - Result: Population main effect p = 0.62 (not significant!)
+   - Dose:Population interaction p = 0.05 (borderline)
+
+3. ANALYZE CHANGE SCORES (valid):
+   - Model: delta_freq ~ Dose * Population + (1|Rabbit/Cell)
+   - Population effect on delta: p < 2e-16 (groups change in opposite directions)
+   - This is valid because both groups start at delta = 0 by definition
+
+4. DIRECT COMPARISONS at treatment doses only:
+   - 0.1 uM: Classical 1.11 Hz vs Dormant 1.03 Hz, p = 0.71 (NS)
+   - 1 uM: Classical 0.44 Hz vs Dormant 0.60 Hz, p = 0.12 (NS)
+   - 10 uM: Classical 0.20 Hz vs Dormant 0.21 Hz, p = 0.88 (NS)
+
+THE CONCLUSION:
+The two populations CONVERGE under carbachol - they end up at similar firing rates. The valid finding is:
+- Dormant cells become active (within-group, p < 0.001)
+- Classical cells slow down
+- They meet in the middle
+
+The "different trajectories" finding is real in that one goes up and one goes down, but they're not different at the endpoint.
+
+QUESTIONS FOR YOU:
+1. Is this circularity concern valid, or am I overthinking it?
+2. Is the change-score (delta) analysis the right approach here?
+3. Any other tests you'd recommend to avoid the circularity?
+4. Given the small n (17 dormant cells), should we be using non-parametric tests throughout?
+
+Happy to jump on a call if easier to discuss.
+
+Thanks,
+Valeria

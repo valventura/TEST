@@ -1,0 +1,190 @@
+============================================================
+MIXED ANOVA ANALYSIS
+Between-subjects: Population (Classical vs Dormant_Activated)
+Within-subjects: Dose (Control, 0.1uM, 1uM, 10uM)
+============================================================
+
+DATA SUMMARY:
+  Total observations: 1368 
+  Unique cells: 406 
+  Unique rabbits: 30 
+
+--- Cell counts by Population ---
+# A tibble: 2 × 2
+  Population            n
+  <fct>             <int>
+1 Classical           389
+2 Dormant_Activated    17
+
+--- Observations per Dose x Population ---
+                   
+                    Control 0.1 uM 1 uM 10 uM
+  Classical             389    360  337   220
+  Dormant_Activated      17     17   16    12
+
+
+============================================================
+CHECKING DATA COMPLETENESS
+============================================================
+
+Cells with complete data (all 4 doses): 209 
+  Classical: 198 
+  Dormant_Activated: 11 
+
+Using 836 observations from 209 cells
+
+
+============================================================
+METHOD 1: Base R aov() with Error() term
+============================================================
+
+--- ANOVA Summary ---
+
+Error: Cell
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+Population   1   7.74   7.745    24.2 1.77e-06 ***
+Residuals  207  66.25   0.320                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Error: Cell:Dose
+                 Df Sum Sq Mean Sq F value Pr(>F)    
+Dose              3 294.96   98.32 1041.35 <2e-16 ***
+Population:Dose   3  27.65    9.22   97.61 <2e-16 ***
+Residuals       621  58.63    0.09                   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+afex package not installed. Skipping Method 2.
+Install with: install.packages('afex')
+
+
+rstatix package not installed. Skipping Method 3.
+Install with: install.packages('rstatix')
+
+
+============================================================
+POST-HOC: Population effect at each Dose
+============================================================
+
+
+--- Control ---
+  Classical:          1.826 +/- 0.035 Hz (n=198)
+  Dormant_Activated:  0.000 +/- 0.000 Hz (n=11)
+  Difference:         1.826 Hz
+  Welch t-test:       t = %.3f, df = %.1f, p = %.2e
+ 51.49509 197 3.09825e-116  Significant after Bonferroni correction (p < 0.0125)
+
+--- 0.1 uM ---
+  Classical:          1.180 +/- 0.032 Hz (n=198)
+  Dormant_Activated:  1.051 +/- 0.263 Hz (n=11)
+  Difference:         0.129 Hz
+  Welch t-test:       t = %.3f, df = %.1f, p = %.2e
+ 0.4881328 10.29908 0.6356812
+--- 1 uM ---
+  Classical:          0.477 +/- 0.020 Hz (n=198)
+  Dormant_Activated:  0.685 +/- 0.119 Hz (n=11)
+  Difference:         -0.209 Hz
+  Welch t-test:       t = %.3f, df = %.1f, p = %.2e
+ -1.728506 10.57167 0.1129465
+--- 10 uM ---
+  Classical:          0.208 +/- 0.016 Hz (n=198)
+  Dormant_Activated:  0.231 +/- 0.077 Hz (n=11)
+  Difference:         -0.023 Hz
+  Welch t-test:       t = %.3f, df = %.1f, p = %.2e
+ -0.2911967 10.9306 0.7763523
+
+============================================================
+SIMPLE EFFECTS: Dose effect within each Population
+============================================================
+
+
+--- Classical (n=198 cells) ---
+
+Error: Cell
+           Df Sum Sq Mean Sq F value Pr(>F)
+Residuals 197  62.62  0.3179               
+
+Error: Cell:Dose
+           Df Sum Sq Mean Sq F value Pr(>F)    
+Dose        3 315.34  105.11    1184 <2e-16 ***
+Residuals 591  52.46    0.09                   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+  Dose means:
+     Dose      mean        sd
+1 Control 1.8263254 0.4990510
+2  0.1 uM 1.1801698 0.4505456
+3    1 uM 0.4768796 0.2811416
+4   10 uM 0.2078264 0.2304627
+
+--- Dormant_Activated (n=11 cells) ---
+
+Error: Cell
+          Df Sum Sq Mean Sq F value Pr(>F)
+Residuals 10  3.632  0.3632               
+
+Error: Cell:Dose
+          Df Sum Sq Mean Sq F value   Pr(>F)    
+Dose       3  7.262  2.4207   11.78 2.88e-05 ***
+Residuals 30  6.167  0.2056                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+  Dose means:
+     Dose      mean        sd
+1 Control 0.0000000 0.0000000
+2  0.1 uM 1.0509618 0.8714589
+3    1 uM 0.6853894 0.3945588
+4   10 uM 0.2306762 0.2545193
+
+
+============================================================
+NON-PARAMETRIC: Friedman + Mann-Whitney at each dose
+============================================================
+
+--- Mann-Whitney U tests at each dose ---
+  Control: W = 2178, p = 0.0000 ***
+  0.1 uM: W = 1019, p = 0.7218 
+  1 uM: W = 716, p = 0.0560 
+  10 uM: W = 1027, p = 0.7443 
+
+
+============================================================
+EFFECT SIZES: Cohen's d at each dose
+============================================================
+
+  Control: d = 3.75 (large)
+  0.1 uM: d = 0.27 (small)
+  1 uM: d = -0.72 (medium)
+  10 uM: d = -0.10
+
+
+============================================================
+GENERATING FIGURES
+============================================================
+
+Figures saved to outputs_mixed_ANOVA 
+
+
+============================================================
+SUMMARY
+============================================================
+
+MIXED ANOVA DESIGN:
+  - Between-subjects factor: Population (2 levels)
+  - Within-subjects factor: Dose (4 levels)
+  - Subject: Cell
+  - N =  209  cells with complete data
+
+KEY QUESTION: Is there a Population x Dose interaction?
+  - If YES: The two populations respond differently to carbachol
+  - The interaction is the key test for 'different trajectories'
+
+INTERPRETATION GUIDE:
+  - Main effect of Population: Overall Hz differs between groups
+  - Main effect of Dose: Hz changes across doses (averaged across groups)
+  - Interaction: The PATTERN of dose response differs between groups
+    (This is what you care about!)

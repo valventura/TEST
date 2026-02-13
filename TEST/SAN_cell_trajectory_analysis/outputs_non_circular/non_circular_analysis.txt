@@ -1,0 +1,280 @@
+============================================================
+NON-CIRCULAR ANALYSIS
+============================================================
+
+THE CIRCULARITY PROBLEM:
+  - Dormant_Activated defined as: Control < 0.1 Hz
+  - Classical defined as: Control >= 0.1 Hz
+  - Testing 'are they different at Control?' is a TAUTOLOGY
+  - We need tests that don't depend on the classification rule
+
+
+############################################################
+TEST 1: WITHIN DORMANT_ACTIVATED CELLS ONLY
+Question: Do cells that were silent at Control fire under carbachol?
+This is NOT circular - it's testing activation, not classification
+############################################################
+
+N = 17 Dormant_Activated cells
+
+--- Firing rates in Dormant_Activated cells ---
+     Dose  n   mean_Hz        sd         se  median_Hz pct_firing
+1 Control 17 0.0000000 0.0000000 0.00000000 0.00000000    0.00000
+2  0.1 uM 17 1.0296076 0.8561527 0.20764753 1.19241344   70.58824
+3    1 uM 16 0.5969057 0.3704188 0.09260471 0.54511827   87.50000
+4   10 uM 12 0.2114532 0.2516451 0.07264368 0.07107932   50.00000
+5 Washout 13 0.3000338 0.6080849 0.16865241 0.00000000   23.07692
+
+--- One-sample t-tests: Is firing rate > 0? ---
+
+  0.1 uM (n=17):
+    Mean: 1.030 Hz, 95% CI: [0.667, Inf]
+    t = 4.96, p = 0.0001 *
+    Wilcoxon: p = 0.0013
+
+  1 uM (n=16):
+    Mean: 0.597 Hz, 95% CI: [0.435, Inf]
+    t = 6.45, p = 0.0000 *
+    Wilcoxon: p = 0.0005
+
+  10 uM (n=12):
+    Mean: 0.211 Hz, 95% CI: [0.081, Inf]
+    t = 2.91, p = 0.0071 *
+    Wilcoxon: p = 0.0180
+
+--- Paired tests: Change from Control (within-cell) ---
+
+  Control -> 0.1 uM (n=17 paired):
+    Mean change: +1.030 Hz
+    t = 4.96, p = 0.0001 *
+
+  Control -> 1 uM (n=16 paired):
+    Mean change: +0.597 Hz
+    t = 6.45, p = 0.0000 *
+
+  Control -> 10 uM (n=12 paired):
+    Mean change: +0.211 Hz
+    t = 2.91, p = 0.0071 *
+
+
+############################################################
+TEST 2: EXCLUDE CONTROL FROM MODEL
+Question: At treatment doses (0.1, 1, 10 uM), do populations
+respond differently? This removes the circular baseline.
+############################################################
+
+Observations: 962 
+Cells: 402 
+
+--- Model: Freq ~ Dose * Population + (1|Rabbit/Cell) ---
+--- (Control dose EXCLUDED) ---
+
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: Freq ~ Dose * Population + (1 | Rabbit/Cell)
+   Data: df_treatment
+
+REML criterion at convergence: 698.8
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.2959 -0.4023 -0.0125  0.4406  3.9893 
+
+Random effects:
+ Groups      Name        Variance Std.Dev.
+ Cell:Rabbit (Intercept) 0.05076  0.2253  
+ Rabbit      (Intercept) 0.01488  0.1220  
+ Residual                0.07798  0.2793  
+Number of obs: 962, groups:  Cell:Rabbit, 402; Rabbit, 30
+
+Fixed effects:
+                                       Estimate Std. Error        df t value
+(Intercept)                             1.10629    0.03077  36.59642  35.952
+Dose1 uM                               -0.67670    0.02167 574.23423 -31.232
+Dose10 uM                              -0.94067    0.02500 592.06954 -37.625
+PopulationDormant_Activated            -0.07300    0.09119 725.26886  -0.801
+Dose1 uM:PopulationDormant_Activated    0.24383    0.10007 543.94981   2.436
+Dose10 uM:PopulationDormant_Activated   0.08500    0.11080 574.84868   0.767
+                                      Pr(>|t|)    
+(Intercept)                             <2e-16 ***
+Dose1 uM                                <2e-16 ***
+Dose10 uM                               <2e-16 ***
+PopulationDormant_Activated             0.4237    
+Dose1 uM:PopulationDormant_Activated    0.0152 *  
+Dose10 uM:PopulationDormant_Activated   0.4433    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+            (Intr) Dos1uM Ds10uM PplD_A D1uM:P
+Dose1 uM    -0.343                            
+Dose10 uM   -0.287  0.418                     
+PpltnDrmn_A -0.143  0.114  0.100              
+Ds1uM:PpD_A  0.074 -0.217 -0.091 -0.527       
+Ds10uM:PD_A  0.070 -0.094 -0.224 -0.480  0.430
+
+--- ANOVA (Type III) ---
+Type III Analysis of Variance Table with Satterthwaite's method
+                 Sum Sq Mean Sq NumDF  DenDF  F value  Pr(>F)    
+Dose            22.0911 11.0455     2 565.18 141.6422 < 2e-16 ***
+Population       0.0193  0.0193     1 337.24   0.2474 0.61922    
+Dose:Population  0.4704  0.2352     2 566.15   3.0162 0.04978 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+############################################################
+TEST 3: ANALYZE CHANGE FROM BASELINE
+Question: Is the MAGNITUDE of change different between groups?
+############################################################
+
+--- Mean change from Control by Population and Dose ---
+         Population   Dose   n mean_delta         se
+1         Classical 0.1 uM 360 -0.6551941 0.02474716
+2         Classical   1 uM 337 -1.3384028 0.02582965
+3         Classical  10 uM 220 -1.6161195 0.03322774
+4 Dormant_Activated 0.1 uM  17  1.0296076 0.20764753
+5 Dormant_Activated   1 uM  16  0.5969057 0.09260471
+6 Dormant_Activated  10 uM  12  0.2114532 0.07264368
+
+--- Model: delta ~ Dose * Population + (1|Rabbit/Cell) ---
+
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: delta ~ Dose * Population + (1 | Rabbit/Cell)
+   Data: df_delta
+
+REML criterion at convergence: 934.4
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.3311 -0.4170  0.0177  0.4436  3.7075 
+
+Random effects:
+ Groups      Name        Variance Std.Dev.
+ Cell:Rabbit (Intercept) 0.12744  0.3570  
+ Rabbit      (Intercept) 0.02840  0.1685  
+ Residual                0.07565  0.2750  
+Number of obs: 962, groups:  Cell:Rabbit, 402; Rabbit, 30
+
+Fixed effects:
+                                       Estimate Std. Error        df t value
+(Intercept)                            -0.66416    0.04094  31.96776 -16.224
+Dose1 uM                               -0.68529    0.02154 583.07415 -31.815
+Dose10 uM                              -0.95895    0.02493 588.77481 -38.468
+PopulationDormant_Activated             1.68179    0.11507 581.80017  14.615
+Dose1 uM:PopulationDormant_Activated    0.25595    0.09875 562.28076   2.592
+Dose10 uM:PopulationDormant_Activated   0.09287    0.11005 578.19430   0.844
+                                      Pr(>|t|)    
+(Intercept)                             <2e-16 ***
+Dose1 uM                                <2e-16 ***
+Dose10 uM                               <2e-16 ***
+PopulationDormant_Activated             <2e-16 ***
+Dose1 uM:PopulationDormant_Activated    0.0098 ** 
+Dose10 uM:PopulationDormant_Activated   0.3991    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+            (Intr) Dos1uM Ds10uM PplD_A D1uM:P
+Dose1 uM    -0.255                            
+Dose10 uM   -0.211  0.417                     
+PpltnDrmn_A -0.135  0.089  0.077              
+Ds1uM:PpD_A  0.055 -0.218 -0.091 -0.411       
+Ds10uM:PD_A  0.052 -0.094 -0.225 -0.371  0.424
+
+--- ANOVA (Type III) ---
+Type III Analysis of Variance Table with Satterthwaite's method
+                 Sum Sq Mean Sq NumDF  DenDF  F value  Pr(>F)    
+Dose            22.4577 11.2288     2 573.28 148.4282 < 2e-16 ***
+Population      23.4098 23.4098     1 374.36 309.4430 < 2e-16 ***
+Dose:Population  0.5142  0.2571     2 573.82   3.3982 0.03411 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+--- KEY INTERPRETATION ---
+Population main effect: Do groups differ in AVERAGE change?
+  Classical: decreases (negative delta)
+  Dormant_Activated: increases (positive delta)
+Dose:Population interaction: Does the PATTERN of change differ?
+
+
+############################################################
+TEST 4: SIMPLE COMPARISONS AT EACH TREATMENT DOSE
+Question: At 0.1, 1, 10 uM, are the populations different?
+(NOT at Control - that's circular)
+############################################################
+
+
+--- 0.1 uM ---
+  Classical (n=360): 1.110 +/- 0.025 Hz
+  Dormant_Activated (n=17): 1.030 +/- 0.208 Hz
+  Welch t-test: t = 0.38, p = 0.7059
+  Mann-Whitney: p = 0.8110
+  Cohen's d = 0.16
+
+--- 1 uM ---
+  Classical (n=337): 0.441 +/- 0.015 Hz
+  Dormant_Activated (n=16): 0.597 +/- 0.093 Hz
+  Welch t-test: t = -1.66, p = 0.1160
+  Mann-Whitney: p = 0.0610
+  Cohen's d = -0.56
+
+--- 10 uM ---
+  Classical (n=220): 0.200 +/- 0.016 Hz
+  Dormant_Activated (n=12): 0.211 +/- 0.073 Hz
+  Welch t-test: t = -0.16, p = 0.8780
+  Mann-Whitney: p = 0.8698
+  Cohen's d = -0.05
+
+
+############################################################
+TEST 5: ACTIVATION PROBABILITY
+Question: Among cells silent at Control, what % become active?
+This is a purely descriptive/binomial question
+############################################################
+
+Dormant_Activated cells: 17 
+
+0.1 uM: 12/17 active (71%), 95% CI: [44%, 90%]
+1 uM: 14/16 active (88%), 95% CI: [62%, 98%]
+10 uM: 6/12 active (50%), 95% CI: [21%, 79%]
+Washout: 3/13 active (23%), 95% CI: [5%, 54%]
+
+
+############################################################
+GENERATING NON-CIRCULAR FIGURES
+############################################################
+
+Figures saved to outputs_non_circular 
+
+
+############################################################
+SUMMARY: WHAT CAN WE ACTUALLY CONCLUDE?
+############################################################
+
+CIRCULAR (INVALID):
+  - 'Dormant cells have lower Hz at Control than Classical cells'
+    (This is how we DEFINED them - tautology)
+
+NON-CIRCULAR (VALID):
+  1. Dormant cells DO become active under carbachol
+     - Mean firing at 0.1 uM: ~1 Hz (from 0 at Control)
+     - This is a WITHIN-GROUP finding, not between-group
+
+  2. The CHANGE from baseline differs between groups
+     - Classical: DECREASES ~0.6-1.6 Hz
+     - Dormant_Activated: INCREASES ~0.2-1.0 Hz
+     - Population effect on delta: p = [see above]
+
+  3. At TREATMENT doses, populations are similar
+     - 0.1 uM: both ~1 Hz, not significantly different
+     - 1 uM: both ~0.5 Hz, not significantly different
+     - 10 uM: both ~0.2 Hz, not significantly different
+
+THE REAL FINDING:
+  The two populations START at different places (by definition)
+  and CONVERGE to similar firing rates under carbachol.
+
+  Classical cells DECREASE, Dormant cells INCREASE,
+  meeting in the middle.
