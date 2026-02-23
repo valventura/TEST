@@ -1,0 +1,345 @@
+====================================================================== 
+RECONCILIATION: FlexMix vs Mixed ANOVA
+How many DA cells are there really?
+====================================================================== 
+
+Data loaded: 974 observations, 408 cells
+
+====================================================================== 
+SECTION 1: Re-fitting Option A (k=5)
+====================================================================== 
+
+5 : * * * * * * * * * *
+DA-like cluster identified: Cluster 2 (mean Control = 0.186 Hz)
+
+====================================================================== 
+SECTION 2: The 15 'Extra' Cells in the DA Cluster
+(Cells FlexMix puts with DA but ANOVA doesn't call DA)
+====================================================================== 
+
+DA cluster (Cluster 2): 32 cells total
+  Biologically DA: 17
+  Extra (not bio DA): 15
+    - Classical: 9
+    - Permanently Dormant: 6
+
+--- Detailed Profile of Extra Cells ---
+Cell                   Bio_Label               Control    0.1uM      1uM     10uM     Wash Post.Prob
+------------------------------------------------------------------------------------------------------------ 
+2024_12_12_19          Classical                 0.129    0.145    0.000    0.000       NA    1.000
+2025_06_04_13          Classical                 0.433    1.456    0.739       NA       NA    1.000
+2025_12_03_1           Classical                 0.437    1.308    0.000    0.000    0.000    1.000
+2025_09_17_1           Classical                 0.455    1.700    0.480    0.000    1.355    1.000
+2024_10_24_1           Classical                 0.487    1.153    0.441       NA    1.096    1.000
+2024_12_12_1           Classical                 0.535    0.396    0.250    0.051       NA    0.681
+2025_05_28_4           Classical                 0.774    1.447    0.287       NA    0.313    0.998
+2024_10_24_7           Classical                 0.999    1.069    1.035       NA       NA    0.993
+2025_12_18_5           Classical                 1.621    1.177    0.967    1.444       NA    0.802
+2024_10_24_23          Permanently_Dormant       0.000    0.000    0.000       NA    0.000    1.000
+2024_10_31_22          Permanently_Dormant       0.000       NA    0.000       NA       NA    1.000
+2024_11_20_6           Permanently_Dormant       0.000    0.000       NA       NA    0.000    1.000
+2025_05_28_10          Permanently_Dormant       0.000    0.000    0.000    0.000    0.000    1.000
+2025_12_18_4           Permanently_Dormant       0.000    0.000    0.000    0.000       NA    1.000
+2025_12_19_5           Permanently_Dormant       0.000    0.000    0.000       NA       NA    1.000
+
+--- Summary of Extra Cells ---
+  Control freq range: 0.000 - 1.621 Hz
+  Mean posterior prob: 0.965
+  Compare to bio-DA cells: mean posterior = 1.000
+
+
+ ====================================================================== 
+SECTION 3: ICL vs BIC
+ICL penalizes fuzzy assignments — favors cleaner clusters
+====================================================================== 
+
+--- Fitting models k=2:8 and computing ICL ---
+  k = 2 ... 2 : * * * * *
+BIC = 1357.5, Entropy = 13.2, ICL = 1384.0
+  k = 3 ... 3 : * * * * *
+BIC = 1134.4, Entropy = 190.3, ICL = 1515.1
+  k = 4 ... 4 : * * * * *
+BIC = 1036.4, Entropy = 259.1, ICL = 1554.5
+  k = 5 ... 5 : * * * * *
+BIC = 1014.3, Entropy = 277.5, ICL = 1569.4
+  k = 6 ... 6 : * * * * *
+BIC = 1017.0, Entropy = 379.0, ICL = 1775.0
+  k = 7 ... 7 : * * * * *
+BIC = 1031.9, Entropy = 413.4, ICL = 1858.8
+  k = 8 ... 8 : * * * * *
+BIC = 1054.4, Entropy = 489.9, ICL = 2034.3
+
+Best k by BIC: 5 (BIC = 1014.3)
+Best k by ICL: 2 (ICL = 1384.0)
+
+*** BIC and ICL DISAGREE ***
+BIC prefers k=5 (more clusters, possibly fuzzy)
+ICL prefers k=2 (fewer clusters, better separated)
+null device 
+          1 
+
+Saved: outputs_Reconciliation/BIC_vs_ICL.png 
+
+
+ ====================================================================== 
+SECTION 4: Bootstrap Stability Analysis
+How consistently do cells cluster together across resamples?
+====================================================================== 
+
+Running 100 bootstrap iterations...
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 10/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 20/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 30/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 40/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 50/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 60/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 70/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 80/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 90/100
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+5 : * * *
+  Iteration 100/100
+5 : * * *
+
+Converged: 100 / 100 iterations
+
+--- Cluster Stability (mean co-clustering probability) ---
+  Cluster   n mean_stability min_stability pct_stable
+1       1  91      0.8563944     0.6013797   93.40659
+2       2  32      0.9518795     0.5818456   93.75000
+3       3  78      0.8665121     0.4928565   91.02564
+4       4 180      0.7779694     0.3992375   73.88889
+5       5  27      0.9462105     0.7070332   92.59259
+
+--- DA Cluster (Cluster 2) Stability by Bio Label ---
+            Bio_Label  n mean_stability min_stability
+1           Classical  9      0.8968894     0.5818456
+2   Dormant_Activated 17      0.9729032     0.9674224
+3 Permanently_Dormant  6      0.9747975     0.9681779
+
+
+ ====================================================================== 
+SECTION 5: Consensus Classification
+Combining biological criteria, FlexMix, and stability
+====================================================================== 
+
+--- Consensus Tiers ---
+  Not DA: 376 cells
+  Tier 1: Both methods + stable: 17 cells
+  Tier 4: FlexMix DA + stable (bio misses): 13 cells
+  Tier 5: FlexMix DA only, unstable: 2 cells
+
+--- Tier 1: Highest confidence DA cells ---
+Cell                    Control    0.1uM      1uM     10uM  Posterior    Stab.
+------------------------------------------------------------------------------------------ 
+2024_10_24_5              0.000    0.619    0.000       NA      1.000    0.974
+2024_11_13_4              0.000    0.000    0.557       NA      1.000    0.976
+2024_12_12_17_R           0.000    0.686    0.529       NA      1.000    0.976
+2025_01_15_20             0.000    1.609    0.000    0.000      1.000    0.972
+2025_02_19_1              0.000    1.619    0.341    0.142      1.000    0.975
+2025_02_19_21             0.000    1.325       NA    0.000      1.000    0.970
+2025_02_26_18             0.000    1.192    0.830    0.540      1.000    0.967
+2025_02_26_3              0.000    1.480    1.156    0.398      1.000    0.971
+2025_02_26_4              0.000    0.000    0.407    0.000      1.000    0.973
+2025_03_12_13             0.000    0.000    0.673    0.375      1.000    0.976
+2025_03_12_7              0.000    0.000    0.536    0.406      1.000    0.978
+2025_03_19_12             0.000    2.224    1.274    0.677      1.000    0.971
+2025_09_11_5              0.000    1.907    0.943    0.000      1.000    0.978
+2025_09_17_6              0.000    0.000    0.364    0.000      1.000    0.973
+2025_12_19_1              0.000    1.529    1.016    0.000      1.000    0.968
+2025_12_19_3              0.000    2.633    0.554       NA      1.000    0.973
+2025_12_19_7              0.000    0.680    0.371       NA      1.000    0.968
+
+--- Tier 4: Potential DA cells missed by bio threshold ---
+Cell                   Bio_Label               Control    0.1uM      1uM     10uM  Posterior    Stab.
+-------------------------------------------------------------------------------------------------------------- 
+2024_10_24_1           Classical                 0.487    1.153    0.441       NA      1.000    0.977
+2024_10_24_23          Permanently_Dormant       0.000    0.000    0.000       NA      1.000    0.976
+2024_10_24_7           Classical                 0.999    1.069    1.035       NA      0.993    0.980
+2024_10_31_22          Permanently_Dormant       0.000       NA    0.000       NA      1.000    0.968
+2024_11_20_6           Permanently_Dormant       0.000    0.000       NA       NA      1.000    0.976
+2024_12_12_19          Classical                 0.129    0.145    0.000    0.000      1.000    0.981
+2025_05_28_10          Permanently_Dormant       0.000    0.000    0.000    0.000      1.000    0.974
+2025_05_28_4           Classical                 0.774    1.447    0.287       NA      0.998    0.973
+2025_06_04_13          Classical                 0.433    1.456    0.739       NA      1.000    0.980
+2025_09_17_1           Classical                 0.455    1.700    0.480    0.000      1.000    0.975
+2025_12_03_1           Classical                 0.437    1.308    0.000    0.000      1.000    0.976
+2025_12_18_4           Permanently_Dormant       0.000    0.000    0.000    0.000      1.000    0.975
+2025_12_19_5           Permanently_Dormant       0.000    0.000    0.000       NA      1.000    0.980
+
+These cells have DA-like trajectories and stable FlexMix assignment
+but don't meet the strict biological threshold (Control < 0.1 Hz + activates > 0.1 Hz)
+
+--- Tier 5: Weak FlexMix-only DA (unstable) ---
+Cell                   Bio_Label               Control    0.1uM      1uM     10uM  Posterior    Stab.
+-------------------------------------------------------------------------------------------------------------- 
+2024_12_12_1           Classical                 0.535    0.396    0.250    0.051      0.681    0.582
+2025_12_18_5           Classical                 1.621    1.177    0.967    1.444      0.802    0.648
+
+These cells are borderline — FlexMix groups them with DA
+but they are not stable across bootstrap resamples.
+
+
+ ====================================================================== 
+SECTION 6: How Many DA Cells Are There?
+====================================================================== 
+
+  Biological classification (threshold): 17 DA cells
+  FlexMix Cluster 2:                     32 cells
+  Overlap (both methods agree):           17 cells
+  Bio DA only (FlexMix disagrees):        0 cells
+  FlexMix DA only (bio disagrees):        15 cells
+
+  CONSENSUS (strict: both methods):        17 cells
+  CONSENSUS (broad: + stable FlexMix):    30 cells
+
+--- Answer ---
+  Minimum estimate (strict consensus):    17 cells
+  Best estimate (bio threshold):          17 cells
+  Maximum estimate (FlexMix cluster):     32 cells
+  Recommended (consensus + stable):       30 cells
+
+
+ ====================================================================== 
+GENERATING FIGURES
+====================================================================== 
+
+Saved: outputs_Reconciliation/Reconciliation_4panel.png 
+
+
+ ====================================================================== 
+CONCLUSION
+====================================================================== 
+
+THE TRUE NUMBER OF DA CELLS:
+
+  Method                        n DA    Notes
+  -------------------------------------------------------------------
+  Biological threshold          17      Strict: Control<0.1 & activates>0.1
+  FlexMix unsupervised          32      Trajectory shape clustering
+  Both methods agree            17      Highest confidence
+  Consensus (+ stable FlexMix)  30      Recommended for paper
+
+  BIC optimal k:  5 clusters
+  ICL optimal k:  2 clusters (penalizes fuzzy assignments)
+
+INTERPRETATION:
+  - The 'core' DA population is 17 cells (both methods agree)
+  - 15 additional cells have DA-like trajectories (FlexMix only)
+  - Of those, 13 are bootstrap-stable (Tier 4 — likely real)
+  - The remaining 2 are borderline (Tier 5 — assignment uncertain)
+
+  The biological threshold (0.1 Hz) is a reasonable but arbitrary
+  cutoff. FlexMix suggests some cells just ABOVE the threshold
+  behave more like DA cells than Classical cells.
+
+  For the paper, we recommend reporting:
+    '17 cells classified as DA by biological criteria,
+     validated by unsupervised FlexMix clustering which
+     independently groups 17/17 DA cells into a single cluster
+     (100% recall). The DA cluster also contains 15 additional
+     cells with DA-like trajectories.'
+
+OUTPUT FILES:
+  outputs_Reconciliation/Reconciliation_output.txt
+  outputs_Reconciliation/BIC_vs_ICL.png
+  outputs_Reconciliation/Reconciliation_4panel.png
+
+Done.

@@ -1,0 +1,392 @@
+
+================================================================================
+3-POPULATION MIXED ANOVA: COMPREHENSIVE REPORT
+================================================================================
+Classical vs Dormant-Activated Sustained vs Dormant-Activated Transient
+Classification threshold: sustained = firing rate at highest dose >= 50% of peak
+Data: C:\Users\TV\Documents\Claude\TEST\TEST\SAN_cell_trajectory_analysis\UPDATED_calcium_analysis_long_format_CORRECTED (1).xlsx
+
+================================================================================
+1. POPULATION COUNTS
+================================================================================
+  Classical                               :  389 cells ( 89.4%)
+  Dormant_Activated_Sustained             :    5 cells (  1.1%)
+  Dormant_Activated_Transient             :   12 cells (  2.8%)
+  Permanently_Dormant                     :    7 cells (  1.6%)
+  No_Control                              :   22 cells (  5.1%)
+  TOTAL                                   :  435 cells
+
+  Of all Dormant-Activated cells (n=17):
+    Sustained: 5 (29.4%)
+    Transient: 12 (70.6%)
+
+================================================================================
+2. INDIVIDUAL DORMANT-ACTIVATED CELL TRAJECTORIES
+================================================================================
+Cell                 Subtype            Ctrl   0.1uM     1uM    10uM    Wash    Peak Highest Retain%
+--------------------------------------------------------------------------------------------------------------
+  2025_12_19_7       SUSTAINED         0.000   0.680   0.371     ---     ---   0.680   0.371   54.6%
+  2024_11_13_4       SUSTAINED         0.000   0.000   0.557     ---   0.000   0.557   0.557  100.0%
+  2024_12_12_17_R    SUSTAINED         0.000   0.686   0.529     ---     ---   0.686   0.529   77.0%
+  2025_03_12_7       SUSTAINED         0.000   0.000   0.536   0.406   0.000   0.536   0.406   75.8%
+  2025_03_12_13      SUSTAINED         0.000   0.000   0.673   0.375   0.000   0.673   0.375   55.7%
+  2025_12_19_1       TRANSIENT         0.000   1.529   1.016   0.000     ---   1.529   0.000    0.0%
+  2025_09_17_6       TRANSIENT         0.000   0.000   0.364   0.000   0.000   0.364   0.000    0.0%
+  2025_09_11_5       TRANSIENT         0.000   1.907   0.943   0.000   0.000   1.907   0.000    0.0%
+  2025_03_19_12      TRANSIENT         0.000   2.224   1.274   0.677   1.897   2.224   0.677   30.4%
+  2024_10_24_5       TRANSIENT         0.000   0.619   0.000     ---     ---   0.619   0.000    0.0%
+  2025_02_26_3       TRANSIENT         0.000   1.480   1.156   0.398   0.000   1.480   0.398   26.9%
+  2025_02_26_18      TRANSIENT         0.000   1.192   0.830   0.540   0.000   1.192   0.540   45.3%
+  2025_02_19_21      TRANSIENT         0.000   1.325     ---   0.000   1.030   1.325   0.000    0.0%
+  2025_02_19_1       TRANSIENT         0.000   1.619   0.341   0.142   0.000   1.619   0.142    8.8%
+  2025_01_15_20      TRANSIENT         0.000   1.609   0.000   0.000   0.973   1.609   0.000    0.0%
+  2025_12_19_3       TRANSIENT         0.000   2.633   0.554     ---   0.000   2.633   0.554   21.1%
+  2025_02_26_4       TRANSIENT         0.000   0.000   0.407   0.000   0.000   0.407   0.000    0.0%
+
+================================================================================
+3. DESCRIPTIVE STATISTICS: RAW FIRING RATES (Hz)
+================================================================================
+
+Population                               Dose          n     Mean       SD      SEM   Median      Min      Max
+---------------------------------------------------------------------------------------------------------
+  Classical                              Control     389   1.7607   0.5046   0.0256   1.7552   0.1287   3.3352
+  Classical                              0.1 uM      360   1.1099   0.4779   0.0252   1.1242   0.0000   2.5844
+  Classical                              1 uM        337   0.4410   0.2715   0.0148   0.4194   0.0000   1.4171
+  Classical                              10 uM       220   0.1998   0.2350   0.0158   0.1678   0.0000   1.4443
+
+  Dormant_Activated_Sustained            Control       5   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000
+  Dormant_Activated_Sustained            0.1 uM        5   0.2732   0.3741   0.1673   0.0000   0.0000   0.6864
+  Dormant_Activated_Sustained            1 uM          5   0.5330   0.1076   0.0481   0.5357   0.3713   0.6728
+  Dormant_Activated_Sustained            10 uM         2   0.3906   0.0221   0.0156   0.3906   0.3749   0.4062
+
+  Dormant_Activated_Transient            Control      12   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000
+  Dormant_Activated_Transient            0.1 uM       12   1.3448   0.8043   0.2322   1.5043   0.0000   2.6335
+  Dormant_Activated_Transient            1 uM         11   0.6259   0.4452   0.1342   0.5545   0.0000   1.2744
+  Dormant_Activated_Transient            10 uM        10   0.1756   0.2623   0.0829   0.0000   0.0000   0.6766
+
+
+================================================================================
+4. DESCRIPTIVE STATISTICS: ABSOLUTE CHANGE FROM CONTROL (dHz)
+================================================================================
+
+Population                               Dose          n     Mean       SD      SEM   Median      Min      Max
+---------------------------------------------------------------------------------------------------------
+  Classical                              0.1 uM      360  -0.6552   0.4695   0.0247  -0.6088  -2.2725  +1.2450
+  Classical                              1 uM        337  -1.3384   0.4742   0.0258  -1.3277  -2.6953  +0.3056
+  Classical                              10 uM       220  -1.6161   0.4928   0.0332  -1.5842  -3.3352  -0.1287
+
+  Dormant_Activated_Sustained            0.1 uM        5  +0.2732   0.3741   0.1673  +0.0000  +0.0000  +0.6864
+  Dormant_Activated_Sustained            1 uM          5  +0.5330   0.1076   0.0481  +0.5357  +0.3713  +0.6728
+  Dormant_Activated_Sustained            10 uM         2  +0.3906   0.0221   0.0156  +0.3906  +0.3749  +0.4062
+
+  Dormant_Activated_Transient            0.1 uM       12  +1.3448   0.8043   0.2322  +1.5043  +0.0000  +2.6335
+  Dormant_Activated_Transient            1 uM         11  +0.6259   0.4452   0.1342  +0.5545  +0.0000  +1.2744
+  Dormant_Activated_Transient            10 uM        10  +0.1756   0.2623   0.0829  +0.0000  +0.0000  +0.6766
+
+
+================================================================================
+5. RATE OF CHANGE ACROSS DOSES (per population)
+================================================================================
+
+Rate of change = mean Hz difference between successive doses
+Retention = % of 0.1uM rate remaining at each subsequent dose
+
+  Classical (n=389):
+    Dose            Mean Hz  dHz vs Ctrl  dHz vs Prev   % of 0.1uM    % of Ctrl
+    ----------------------------------------------------------------------
+    Control          1.7607      +0.0000      +0.0000       158.6%       100.0%
+    0.1 uM           1.1099      -0.6508      -0.6508       100.0%        63.0%
+    1 uM             0.4410      -1.3197      -0.6690        39.7%        25.0%
+    10 uM            0.1998      -1.5609      -0.2412        18.0%        11.3%
+
+    Linear trend: slope = -0.5352 Hz/dose-step, R2 = 0.965, p = 0.0176
+    --> DECLINING trajectory (0.535 Hz lost per dose step)
+
+  Dormant_Activated_Sustained (n=5):
+    Dose            Mean Hz  dHz vs Ctrl  dHz vs Prev   % of 0.1uM    % of Ctrl
+    ----------------------------------------------------------------------
+    Control          0.0000      +0.0000      +0.0000         0.0%          N/A
+    0.1 uM           0.2732      +0.2732      +0.2732       100.0%          N/A
+    1 uM             0.5330      +0.5330      +0.2598       195.1%          N/A
+    10 uM            0.3906      +0.3906      -0.1425       143.0%          N/A
+
+    Linear trend: slope = +0.1432 Hz/dose-step, R2 = 0.669, p = 0.1822
+    --> INCREASING trajectory (0.143 Hz gained per dose step)
+
+  Dormant_Activated_Transient (n=12):
+    Dose            Mean Hz  dHz vs Ctrl  dHz vs Prev   % of 0.1uM    % of Ctrl
+    ----------------------------------------------------------------------
+    Control          0.0000      +0.0000      +0.0000         0.0%          N/A
+    0.1 uM           1.3448      +1.3448      +1.3448       100.0%          N/A
+    1 uM             0.6259      +0.6259      -0.7188        46.5%          N/A
+    10 uM            0.1756      +0.1756      -0.4503        13.1%          N/A
+
+    Linear trend: slope = -0.0192 Hz/dose-step, R2 = 0.002, p = 0.9587
+    --> FLAT/STABLE trajectory
+
+
+================================================================================
+6. DA_SUSTAINED CELLS: AT WHAT FREQUENCIES DO THEY STAY ACTIVE?
+================================================================================
+
+n = 5 cells
+
+Per-cell frequencies (Hz):
+  Cell                  Control    0.1uM      1uM     10uM     Peak     Last  Retention
+  -------------------------------------------------------------------------------------
+  2024_11_13_4            0.000    0.000    0.557      ---    0.557    0.557     100.0%
+  2024_12_12_17_R         0.000    0.686    0.529      ---    0.686    0.529      77.0%
+  2025_03_12_13           0.000    0.000    0.673    0.375    0.673    0.375      55.7%
+  2025_03_12_7            0.000    0.000    0.536    0.406    0.536    0.406      75.8%
+  2025_12_19_7            0.000    0.680    0.371      ---    0.680    0.371      54.6%
+
+Summary of sustained cells:
+  Peak firing rate:     mean = 0.626 Hz, SD = 0.066, range = [0.536, 0.686]
+  Last-dose rate:       mean = 0.448 Hz, SD = 0.079, range = [0.371, 0.557]
+  Retention (% peak):   mean = 72.6%, SD = 16.7%, range = [54.6%, 100.0%]
+
+  Peak dose distribution:
+    0.1 uM: 2/5 cells (40%)
+    1 uM: 3/5 cells (60%)
+    10 uM: 0/5 cells (0%)
+
+================================================================================
+7. MAIN MODEL: dFreq ~ Dose * Population + (1|Rabbit)
+================================================================================
+Reference category: Classical at 0.1 uM
+                                                   Mixed Linear Model Regression Results
+===========================================================================================================================================
+Model:                                         MixedLM                            Dependent Variable:                            delta_freq
+No. Observations:                              962                                Method:                                        REML      
+No. Groups:                                    30                                 Scale:                                         0.1906    
+Min. group size:                               2                                  Log-Likelihood:                                -602.8643 
+Max. group size:                               66                                 Converged:                                     Yes       
+Mean group size:                               32.1                                                                                        
+-------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                Coef.  Std.Err.    z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                                       -0.662    0.045 -14.626 0.000 -0.751 -0.574
+C(Dose)[T.1 uM]                                                                                 -0.674    0.033 -20.197 0.000 -0.739 -0.608
+C(Dose)[T.10 uM]                                                                                -0.947    0.038 -24.915 0.000 -1.021 -0.872
+C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Sustained]                   0.813    0.203   4.006 0.000  0.415  1.211
+C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Transient]                   2.041    0.130  15.698 0.000  1.787  2.296
+C(Dose)[T.1 uM]:C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Sustained]   0.933    0.278   3.356 0.001  0.388  1.478
+C(Dose)[T.10 uM]:C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Sustained]  1.071    0.371   2.883 0.004  0.343  1.799
+C(Dose)[T.1 uM]:C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Transient]  -0.041    0.185  -0.219 0.827 -0.404  0.323
+C(Dose)[T.10 uM]:C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Transient] -0.227    0.191  -1.191 0.234 -0.601  0.147
+Group Var                                                                                        0.040    0.030                            
+===========================================================================================================================================
+
+
+Random Effects:
+  Rabbit variance:  0.0401
+  Residual variance: 0.1906
+  ICC: 0.174 (17.4% of variance at rabbit level)
+
+================================================================================
+8. SIMPLE EFFECTS: Pairwise contrasts at each dose
+================================================================================
+
+--- 0.1 uM ---
+  Classical vs Dormant_Activated_Sustained:
+    Classical                                mean dHz =  -0.6552 (SD=0.4695, n=360)
+    Dormant_Activated_Sustained              mean dHz =  +0.2732 (SD=0.3741, n=5)
+    Difference =  +0.9284 Hz, coef = +0.9004, SE = 0.2097, p = 1.76e-05 *** (LMM)
+
+  Classical vs Dormant_Activated_Transient:
+    Classical                                mean dHz =  -0.6552 (SD=0.4695, n=360)
+    Dormant_Activated_Transient              mean dHz =  +1.3448 (SD=0.8043, n=12)
+    Difference =  +2.0000 Hz, coef = +2.0089, SE = 0.1400, p = 1.11e-46 *** (LMM)
+
+  Dormant_Activated_Sustained vs Dormant_Activated_Transient:
+    Dormant_Activated_Sustained              mean dHz =  +0.2732 (SD=0.3741, n=5)
+    Dormant_Activated_Transient              mean dHz =  +1.3448 (SD=0.8043, n=12)
+    Difference =  +1.0715 Hz, coef = +1.1222, SE = 0.3934, p = 4.33e-03 ** (LMM)
+
+
+--- 1 uM ---
+  Classical vs Dormant_Activated_Sustained:
+    Classical                                mean dHz =  -1.3384 (SD=0.4742, n=337)
+    Dormant_Activated_Sustained              mean dHz =  +0.5330 (SD=0.1076, n=5)
+    Difference =  +1.8714 Hz, coef = +1.7111, SE = 0.1957, p = 2.29e-18 *** (LMM)
+
+  Classical vs Dormant_Activated_Transient:
+    Classical                                mean dHz =  -1.3384 (SD=0.4742, n=337)
+    Dormant_Activated_Transient              mean dHz =  +0.6259 (SD=0.4452, n=11)
+    Difference =  +1.9643 Hz, coef = +2.0156, SE = 0.1310, p = 1.90e-53 *** (LMM)
+
+  Dormant_Activated_Sustained vs Dormant_Activated_Transient:
+    Dormant_Activated_Sustained              mean dHz =  +0.5330 (SD=0.1076, n=5)
+    Dormant_Activated_Transient              mean dHz =  +0.6259 (SD=0.4452, n=11)
+    Difference =  +0.0929 Hz, coef = +0.0929, SE = 0.2053, p = 6.51e-01 ns (LMM)
+
+
+--- 10 uM ---
+  Classical vs Dormant_Activated_Sustained:
+    Classical                                mean dHz =  -1.6161 (SD=0.4928, n=220)
+    Dormant_Activated_Sustained              mean dHz =  +0.3906 (SD=0.0221, n=2)
+    Difference =  +2.0067 Hz, coef = +1.8569, SE = 0.3164, p = 4.39e-09 *** (LMM)
+
+  Classical vs Dormant_Activated_Transient:
+    Classical                                mean dHz =  -1.6161 (SD=0.4928, n=220)
+    Dormant_Activated_Transient              mean dHz =  +0.1756 (SD=0.2623, n=10)
+    Difference =  +1.7917 Hz, coef = +1.8039, SE = 0.1405, p = 1.02e-37 *** (LMM)
+
+  Dormant_Activated_Sustained vs Dormant_Activated_Transient:
+    Dormant_Activated_Sustained              mean dHz =  +0.3906 (SD=0.0221, n=2)
+    Dormant_Activated_Transient              mean dHz =  +0.1756 (SD=0.2623, n=10)
+    Difference =  -0.2150 Hz, coef = -0.2270, SE = 0.2246, p = 3.12e-01 ns (LMM)
+
+
+================================================================================
+9. DA SUBGROUP MODEL: Sustained vs Transient
+================================================================================
+                                 Mixed Linear Model Regression Results
+========================================================================================================
+Model:                            MixedLM                 Dependent Variable:                 delta_freq
+No. Observations:                 45                      Method:                             REML      
+No. Groups:                       11                      Scale:                              0.2083    
+Min. group size:                  2                       Log-Likelihood:                     -34.0191  
+Max. group size:                  9                       Converged:                          Yes       
+Mean group size:                  4.1                                                                   
+--------------------------------------------------------------------------------------------------------
+                                                              Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+--------------------------------------------------------------------------------------------------------
+Intercept                                                      0.235    0.243  0.966 0.334 -0.241  0.711
+C(Dose)[T.1 uM]                                                0.260    0.289  0.900 0.368 -0.306  0.826
+C(Dose)[T.10 uM]                                               0.192    0.403  0.477 0.634 -0.598  0.982
+C(Population)[T.Dormant_Activated_Transient]                   1.102    0.282  3.904 0.000  0.549  1.656
+C(Dose)[T.1 uM]:C(Population)[T.Dormant_Activated_Transient]  -0.981    0.346 -2.836 0.005 -1.660 -0.303
+C(Dose)[T.10 uM]:C(Population)[T.Dormant_Activated_Transient] -1.370    0.449 -3.051 0.002 -2.250 -0.490
+Group Var                                                      0.072    0.173                           
+========================================================================================================
+
+
+Interpretation:
+  Intercept                                                              coef= +0.2346  p=0.3341 ns
+  C(Dose)[T.1 uM]                                                        coef= +0.2598  p=0.3681 ns
+  C(Dose)[T.10 uM]                                                       coef= +0.1922  p=0.6335 ns
+  C(Population)[T.Dormant_Activated_Transient]                           coef= +1.1023  p=0.0001 ***
+  C(Dose)[T.1 uM]:C(Population)[T.Dormant_Activated_Transient]           coef= -0.9815  p=0.0046 **
+  C(Dose)[T.10 uM]:C(Population)[T.Dormant_Activated_Transient]          coef= -1.3701  p=0.0023 **
+
+================================================================================
+10. PERMUTATION TEST: 10,000 within-rabbit label shuffles
+================================================================================
+Tests whether the 3-population F-statistic exceeds chance
+Labels shuffled WITHIN rabbits to preserve nesting structure
+
+  0.1 uM:
+    Observed F-statistic:        107.972
+    Parametric p (F-test):       9.67e-38
+    Permutation p:               0.0000 ***
+    Null distribution:
+      Mean:                      2.510
+      SD:                        2.628
+      95% CI:                    [0.092, 9.253]
+      99% CI:                    [0.027, 13.751]
+    Observed/Null ratio:          43.0x the null mean
+    Z-score vs null:             40.1 SD above null mean
+
+  1 uM:
+    Observed F-statistic:        129.129
+    Parametric p (F-test):       9.92e-43
+    Permutation p:               0.0000 ***
+    Null distribution:
+      Mean:                      5.321
+      SD:                        3.810
+      95% CI:                    [0.871, 14.857]
+      99% CI:                    [0.539, 19.123]
+    Observed/Null ratio:          24.3x the null mean
+    Z-score vs null:             32.5 SD above null mean
+
+  10 uM:
+    Observed F-statistic:        81.031
+    Parametric p (F-test):       2.45e-27
+    Permutation p:               0.0000 ***
+    Null distribution:
+      Mean:                      1.874
+      SD:                        2.114
+      95% CI:                    [0.037, 7.479]
+      99% CI:                    [0.010, 11.647]
+    Observed/Null ratio:          43.2x the null mean
+    Z-score vs null:             37.4 SD above null mean
+
+
+================================================================================
+11. EFFECT SIZES (Cohen's d) at each dose
+================================================================================
+
+  --- 0.1 uM ---
+  Classical vs Dormant_Activated_Sustained:
+    d = +1.981 (large), pooled SD = 0.4686
+  Classical vs Dormant_Activated_Transient:
+    d = +4.142 (large), pooled SD = 0.4829
+  Dormant_Activated_Sustained vs Dormant_Activated_Transient:
+    d = +1.498 (large), pooled SD = 0.7153
+
+  --- 1 uM ---
+  Classical vs Dormant_Activated_Sustained:
+    d = +3.969 (large), pooled SD = 0.4715
+  Classical vs Dormant_Activated_Transient:
+    d = +4.150 (large), pooled SD = 0.4734
+  Dormant_Activated_Sustained vs Dormant_Activated_Transient:
+    d = +0.244 (small), pooled SD = 0.3806
+
+  --- 10 uM ---
+  Classical vs Dormant_Activated_Sustained:
+    d = +4.081 (large), pooled SD = 0.4917
+  Classical vs Dormant_Activated_Transient:
+    d = +3.688 (large), pooled SD = 0.4858
+  Dormant_Activated_Sustained vs Dormant_Activated_Transient:
+    d = -0.864 (large), pooled SD = 0.2489
+
+================================================================================
+12. COMPREHENSIVE SUMMARY
+================================================================================
+
+POPULATIONS:
+  Classical:              389 cells (89.4%)
+  DA_Sustained:           5 cells (1.1%) - dormant at control, activate and STAY active
+  DA_Transient:           12 cells (2.8%) - dormant at control, activate then decline
+  Permanently_Dormant:    7 cells (excluded from analysis)
+  No_Control:             22 cells (excluded from analysis)
+
+TRAJECTORY COMPARISON (mean Hz):
+  Dose            Classical   DA Sustained   DA Transient
+  -------------------------------------------------------
+  Control            1.7607         0.0000         0.0000
+  0.1 uM             1.1099         0.2732         1.3448
+  1 uM               0.4410         0.5330         0.6259
+  10 uM              0.1998         0.3906         0.1756
+
+  Classical:     1.76 -> 1.11 -> 0.44 -> 0.20 Hz (DECLINING, 18% retained)
+  DA Sustained:  0.00 -> 0.27 -> 0.53 -> 0.39 Hz (RAMP UP then PLATEAU, 143% of 0.1uM retained)
+  DA Transient:  0.00 -> 1.34 -> 0.63 -> 0.18 Hz (SPIKE then CRASH, 13% retained)
+
+DA SUSTAINED CELLS - ACTIVE FREQUENCIES:
+  These cells stay active at: mean = 0.448 Hz (range 0.371-0.557)
+  They retain 73% of peak on average (range 55%-100%)
+  Peak dose: mostly at 1 uM (slow ramp-up pattern)
+
+KEY STATISTICAL FINDINGS:
+  1. 3-population model converged (unlike 2-pop model which did not converge)
+  2. Both DA subtypes significantly differ from Classical at ALL doses (p < 0.001)
+  3. DA_Sustained differs from DA_Transient at 0.1 uM (p = 0.004)
+     - Sustained cells activate SLOWLY (low at 0.1uM, peak at 1uM)
+     - Transient cells activate FAST (high at 0.1uM, crash by 10uM)
+  4. Dose x Population interaction within DA subgroups:
+     - 1 uM:  p = 0.005 (sustained still rising, transient already falling)
+     - 10 uM: p = 0.002 (sustained holding, transient near zero)
+  5. All permutation tests p < 0.001 (survives nesting correction)
+  6. ICC = 0.174 (17.4% variance at rabbit level) - nesting justified
+
+BIOLOGICAL INTERPRETATION:
+  The dormant-activated population is NOT homogeneous.
+  - DA_Transient cells: behave like classical cells shifted in time -
+    they activate quickly but cannot sustain it (dose-dependent inhibition wins)
+  - DA_Sustained cells: represent a fundamentally different response -
+    they activate slowly, peak at intermediate doses, and maintain firing
+    even at high carbachol concentrations (resistant to inhibition)
+  This suggests at least TWO distinct mechanisms of carbachol-induced activation
+  in previously dormant SAN cells.

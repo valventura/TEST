@@ -1,0 +1,363 @@
+====================================================================== 
+FLEXMIX OPTION A: CONCOMITANT MEMBERSHIP MODEL
+Was_Firing (binary) predicts cluster membership
+Cluster regression: delta_freq ~ Dose | Cell_Name
+====================================================================== 
+
+=== BIOLOGICAL LABELS (for validation — NOT fed to FlexMix) ===
+
+          Classical   Dormant_Activated          No_Control Permanently_Dormant 
+                389                  17                  24                   7 
+
+dHz dataset: 962 observations, 402 cells
+
+--- DATA DIAGNOSTICS ---
+delta_freq range: -3.335187 2.633453 
+Any NA in delta_freq: 0 
+Dose levels: 0.1 uM 1 uM 10 uM 
+Was_Firing distribution: 17 385 
+
+====================================================================== 
+MODEL SELECTION: stepFlexmix k = 2:8
+  Cluster regression: delta_freq ~ Dose | Cell_Name
+  Membership predictor: FLXPmultinom(~ Was_Firing)
+====================================================================== 
+
+  Fitting k = 2 ... 2 : * * * * *
+BIC = 1337.3
+  Fitting k = 3 ... 3 : * * * * *
+BIC = 1116.4
+  Fitting k = 4 ... 4 : * * * * *
+BIC = 1016.8
+  Fitting k = 5 ... 5 : * * * * *
+BIC = 994.4
+  Fitting k = 6 ... 6 : * * * * *
+BIC = 996.1
+  Fitting k = 7 ... 7 : * * * * *
+BIC = 1010.9
+  Fitting k = 8 ... 8 : * * * * *
+BIC = 1033.2
+
+--- BIC Summary ---
+  k       BIC
+1 2 1337.2778
+2 3 1116.3681
+3 4 1016.8311
+4 5  994.4328
+5 6  996.0613
+6 7 1010.8548
+7 8 1033.1617
+
+Best k by BIC: 5 (BIC = 994.4)
+null device 
+          1 
+
+Saved: outputs_FlexMix_OptionA/FlexMix_OptionA_BIC.png 
+
+ ====================================================================== 
+BEST MODEL: k = 5
+====================================================================== 
+
+--- Model Parameters (cluster-specific regression coefficients) ---
+                     Comp.1     Comp.2     Comp.3     Comp.4     Comp.5
+coef.(Intercept) -0.3075559 -1.6314738 -0.8782386  0.8781846 -0.6116392
+coef.Dose1 uM    -0.5437078 -0.2727203 -0.9526742 -0.5262769 -0.7197924
+coef.Dose10 uM   -0.7930699 -0.5726280 -1.2763932 -0.8005878 -0.9828106
+sigma             0.2244907  0.4385322  0.2305022  0.5879843  0.2170233
+
+--- Concomitant Model (how Was_Firing predicts membership) ---
+FlexMix concomitant model of type FLXPmultinom 
+
+formula: ~Was_Firing
+
+Regressors:
+  (Intercept)   Was_Firing    
+ Min.   :1    Min.   :0.0000  
+ 1st Qu.:1    1st Qu.:1.0000  
+ Median :1    Median :1.0000  
+ Mean   :1    Mean   :0.9577  
+ 3rd Qu.:1    3rd Qu.:1.0000  
+ Max.   :1    Max.   :1.0000  
+
+
+--- Cluster Sizes ---
+
+  1   2   3   4   5 
+ 90  27  78  24 183 
+
+--- Cluster Summary (dHz by Dose) ---
+   Cluster   Dose n_cells mean_delta  sd_delta  mean_ctrl
+1        1 0.1 uM      85 -0.2900631 0.1932080 1.31115166
+2        1   1 uM      82 -0.8347440 0.2124367 1.31254999
+3        1  10 uM      53 -1.0720705 0.2572015 1.34535630
+4        2 0.1 uM      27 -1.7359656 0.2989907 2.17941847
+5        2   1 uM      22 -1.9183464 0.5117018 2.24934688
+6        2  10 uM      12 -2.2184604 0.5521565 2.37314293
+7        3 0.1 uM      71 -0.9104336 0.2355033 2.24470909
+8        3   1 uM      69 -1.8664991 0.1886120 2.28510710
+9        3  10 uM      47 -2.1850987 0.2021549 2.32751831
+10       4 0.1 uM      24  0.9195064 0.7722325 0.15475486
+11       4   1 uM      23  0.3833979 0.4728935 0.16148333
+12       4  10 uM      15  0.1011133 0.3267144 0.06804929
+13       5 0.1 uM     170 -0.6133382 0.2277881 1.77684062
+14       5   1 uM     157 -1.3431105 0.1861233 1.79070508
+15       5  10 uM     105 -1.6036633 0.2032725 1.80291245
+
+--- Cluster Summary (Raw Hz by Dose) ---
+   Cluster    Dose n_cells   mean_Hz     sd_Hz
+1        1 Control      90 1.2906037 0.3307411
+2        1  0.1 uM      90 1.0210885 0.3751205
+3        1    1 uM      90 0.4778059 0.2663793
+4        1   10 uM      90 0.2732858 0.2695235
+5        2 Control      27 2.1794185 0.5294569
+6        2  0.1 uM      27 0.4434529 0.6247536
+7        2    1 uM      27 0.3310005 0.2350697
+8        2   10 uM      27 0.1546826 0.2239627
+9        3 Control      78 2.2335205 0.3232013
+10       3  0.1 uM      78 1.3342755 0.4536174
+11       3    1 uM      78 0.4186080 0.2736185
+12       3   10 uM      78 0.1424196 0.2068113
+13       4 Control      24 0.1547549 0.2845302
+14       4  0.1 uM      24 1.0742613 0.7622667
+15       4    1 uM      24 0.5448812 0.3726327
+16       4   10 uM      24 0.1691626 0.2396259
+17       5 Control     183 1.7730250 0.3226757
+18       5  0.1 uM     183 1.1635024 0.4020686
+19       5    1 uM     183 0.4475946 0.2715146
+20       5   10 uM     183 0.1992492 0.2238165
+
+ ====================================================================== 
+VALIDATION: Cluster vs Biological Label
+====================================================================== 
+
+--- Cross-tabulation ---
+   
+    Classical Dormant_Activated
+  1        90                 0
+  2        27                 0
+  3        78                 0
+  4         7                17
+  5       183                 0
+
+--- DA Recovery ---
+  Best DA cluster: 4
+  Cells in cluster: 24
+  DA cells found: 17 / 17
+  Purity: 70.8% (fraction of cluster that is DA)
+  Recall: 100.0% (fraction of all DA cells captured)
+
+ ====================================================================== 
+GENERATING FIGURES
+====================================================================== 
+
+Saved: outputs_FlexMix_OptionA/FlexMix_OptionA_3panel.png 
+
+ ====================================================================== 
+SENSITIVITY ANALYSIS: Force k=2
+Does the concomitant model recover Classical vs Reserve at k=2?
+====================================================================== 
+
+2 : * * * * * * * * * * * * * * * * * * * *
+--- k=2 Model Parameters ---
+                     Comp.1     Comp.2
+coef.(Intercept) -0.6804400  0.8977033
+coef.Dose1 uM    -0.6842838 -0.5266406
+coef.Dose10 uM   -0.9571835 -0.8277728
+sigma             0.4453658  0.5837490
+
+--- k=2 Concomitant Model ---
+FlexMix concomitant model of type FLXPmultinom 
+
+formula: ~Was_Firing
+
+Regressors:
+  (Intercept)   Was_Firing    
+ Min.   :1    Min.   :0.0000  
+ 1st Qu.:1    1st Qu.:1.0000  
+ Median :1    Median :1.0000  
+ Mean   :1    Mean   :0.9577  
+ 3rd Qu.:1    3rd Qu.:1.0000  
+ Max.   :1    Max.   :1.0000  
+
+
+--- Cross-tab: k=2 Cluster vs Biological Label ---
+   
+    Classical Dormant_Activated
+  1       378                 0
+  2         7                17
+
+Saved: outputs_FlexMix_OptionA/FlexMix_OptionA_k2_sensitivity.png 
+
+k=2 DA Recovery:
+  DA cluster: 2 (24 cells total)
+  DA found: 17 / 17
+  Purity: 70.8%
+  Recall: 100.0%
+
+ ====================================================================== 
+POSTERIOR PROBABILITY ANALYSIS
+====================================================================== 
+
+--- Assignment Confidence by Cluster ---
+  Cluster   n mean_confidence min_confidence pct_above_90
+1       1  90       0.8744854      0.5060231     63.33333
+2       2  27       0.9247304      0.5045339     77.77778
+3       3  78       0.8302887      0.4570802     47.43590
+4       4  24       0.9988694      0.9774731    100.00000
+5       5 183       0.8489929      0.4355886     50.27322
+
+--- Borderline Cells (posterior < 0.80): 117 cells ---
+                   Cell Cluster mean_max_post Bio_Label
+1         2024_10_24_18       5     0.4355886 Classical
+2          2024_06_12_3       3     0.4570802 Classical
+3         2025_01_29_23       3     0.4782093 Classical
+4         2024_06_12_7L       5     0.4805832 Classical
+5         2025_12_18_17       5     0.4871075 Classical
+6          2025_02_19_5       2     0.5045339 Classical
+7         2025_02_26_21       5     0.5056698 Classical
+8         2024_10_24_10       1     0.5060231 Classical
+9          2025_01_29_5       1     0.5067437 Classical
+10         2025_12_18_3       5     0.5068680 Classical
+11        2025_02_19_10       5     0.5098537 Classical
+12         2025_03_12_6       5     0.5103157 Classical
+13         2025_02_26_1       3     0.5122685 Classical
+14        2024_10_24_25       3     0.5141443 Classical
+15   2025_08_13_9_Right       3     0.5145054 Classical
+16         2025_02_14_8       5     0.5168133 Classical
+17        2024_12_04_15       5     0.5177087 Classical
+18        2024_10_24_13       1     0.5186722 Classical
+19         2025_12_03_2       3     0.5232637 Classical
+20        2025_01_22_11       1     0.5253615 Classical
+21         2025_02_19_6       5     0.5288640 Classical
+22        2025_03_12_18       5     0.5373658 Classical
+23        2024_10_24_27       1     0.5387504 Classical
+24        2025_02_14_16       2     0.5416177 Classical
+25         2025_04_02_8       3     0.5548838 Classical
+26        2025_01_29_16       5     0.5575132 Classical
+27        2025_01_22_19       5     0.5597362 Classical
+28         2025_02_14_9       3     0.5652088 Classical
+29         2025_09_11_4       5     0.5682442 Classical
+30         2025_02_14_1       3     0.5698042 Classical
+31        2024_10_24_28       5     0.5736696 Classical
+32        2024_10_24_26       3     0.5773803 Classical
+33       2025_02_19_13R       5     0.5864404 Classical
+34         2025_09_17_3       1     0.5888999 Classical
+35         2025_01_22_9       5     0.5898448 Classical
+36         2025_12_18_5       1     0.5929130 Classical
+37         2025_01_29_3       1     0.5938460 Classical
+38        2025_03_26_15       5     0.6020414 Classical
+39         2025_01_15_1       5     0.6093690 Classical
+40        2025_02_14_17       5     0.6112815 Classical
+41        2025_03_26_11       3     0.6185079 Classical
+42        2024_12_04_25       5     0.6195927 Classical
+43       2024_12_18_11U       1     0.6208775 Classical
+44         2024_12_12_4       5     0.6221300 Classical
+45         2024_06_12_2       5     0.6281003 Classical
+46         2024_06_12_4       3     0.6331617 Classical
+47        2024_12_04_24       5     0.6440681 Classical
+48         2025_03_12_9       1     0.6462288 Classical
+49         2025_01_29_8       1     0.6469573 Classical
+50        2024_10_24_29       5     0.6487278 Classical
+51        2024_10_31_18       5     0.6503376 Classical
+52        2025_02_14_12       3     0.6503419 Classical
+53         2024_12_12_3       5     0.6515532 Classical
+54         2024_12_12_1       1     0.6532964 Classical
+55         2024_12_12_9       1     0.6534830 Classical
+56         2025_03_19_2       1     0.6557269 Classical
+57        2024_10_24_16       1     0.6639692 Classical
+58         2025_05_28_3       5     0.6675707 Classical
+59        2024_10_24_19       2     0.6679144 Classical
+60         2024_10_24_2       5     0.6728200 Classical
+61         2024_12_04_4       5     0.6767436 Classical
+62        2024_10_31_27       5     0.6776748 Classical
+63        2025_04_02_13       3     0.6779885 Classical
+64        2025_09_17_14       5     0.6803656 Classical
+65        2024_12_18_10       5     0.6814013 Classical
+66        2025_01_15_24       3     0.6829401 Classical
+67         2025_03_26_8       5     0.6863696 Classical
+68         2025_06_04_1       3     0.6881237 Classical
+69        2024_10_31_21       5     0.6917402 Classical
+70         2024_06_12_5       3     0.6935875 Classical
+71     2024_10_24_6_Top       5     0.6951308 Classical
+72  2024_10_24_6_Bottom       5     0.6961085 Classical
+73         2025_01_29_2       5     0.6972598 Classical
+74         2024_12_04_8       5     0.6977510 Classical
+75        2025_01_29_25       1     0.7003917 Classical
+76         2025_09_17_8       3     0.7034460 Classical
+77         2024_12_12_6       1     0.7069063 Classical
+78        2024_12_04_13       5     0.7081259 Classical
+79         2025_04_02_5       5     0.7132541 Classical
+80         2025_03_12_8       5     0.7224561 Classical
+81         2025_09_11_3       3     0.7252274 Classical
+82        2025_01_29_19       5     0.7272718 Classical
+83         2024_06_12_1       3     0.7308776 Classical
+84        2025_02_26_24       1     0.7370428 Classical
+85        2025_02_19_19       5     0.7379763 Classical
+86        2025_03_12_12       1     0.7420794 Classical
+87        2025_01_22_17       3     0.7433259 Classical
+88        2025_02_26_13       1     0.7473085 Classical
+89         2025_06_04_2       3     0.7476474 Classical
+90        2025_03_26_12       5     0.7516791 Classical
+91         2025_01_22_6       1     0.7529140 Classical
+92         2025_02_26_6       5     0.7535929 Classical
+93         2025_09_17_9       5     0.7616180 Classical
+94         2025_03_26_7       3     0.7630853 Classical
+95        2025_01_22_18       5     0.7631652 Classical
+96        2025_06_04_16       1     0.7632836 Classical
+97        2025_06_04_17       5     0.7653414 Classical
+98        2025_02_26_17       3     0.7673379 Classical
+99        2025_04_02_19       5     0.7691616 Classical
+100        2025_03_05_4       1     0.7712747 Classical
+101        2025_02_19_3       5     0.7753235 Classical
+102        2025_11_19_5       1     0.7778012 Classical
+103        2025_02_19_7       5     0.7786803 Classical
+104        2025_08_13_5       5     0.7816845 Classical
+105      2025_02_19_13L       1     0.7855997 Classical
+106        2025_05_28_9       1     0.7860168 Classical
+107       2025_01_22_12       5     0.7920101 Classical
+108        2025_03_12_4       1     0.7933382 Classical
+109      2025_01_15_16L       3     0.7936832 Classical
+110       2025_09_17_19       2     0.7937326 Classical
+111       2024_12_04_22       1     0.7948487 Classical
+112       2025_03_19_15       3     0.7956763 Classical
+113        2024_06_12_8       5     0.7957047 Classical
+114        2024_12_18_9       5     0.7968124 Classical
+115       2024_10_31_17       5     0.7969853 Classical
+116       2025_06_04_18       5     0.7971728 Classical
+117        2025_01_29_1       5     0.7996745 Classical
+
+ ====================================================================== 
+SUMMARY
+====================================================================== 
+
+OPTION A: CONCOMITANT MEMBERSHIP MODEL
+
+  How it works:
+    - FlexMix clusters cells by trajectory shape (dHz ~ Dose)
+    - A multinomial logit uses Was_Firing (binary: did the cell
+      fire at Control?) to predict cluster membership probability
+    - Clusters are defined by dose-response shape, NOT by
+      starting state — but starting state helps sort cells
+
+  Why this is recommended for publication:
+    - Clean separation of concerns: trajectory shape defines
+      clusters, starting state informs assignment
+    - Most interpretable: 'cells that were silent at baseline
+      are more likely to belong to cluster X'
+    - Avoids circularity: FlexMix receives NO population labels
+    - Was_Firing is the most stable transform (binary avoids
+      numerical issues with many exact zeros)
+
+  Validation approach:
+    - Compare FlexMix clusters against biological labels
+    - Purity: what fraction of a cluster is truly DA?
+    - Recall: what fraction of all DA cells are captured?
+    - 100% purity + 100% recall = perfect unsupervised recovery
+
+OUTPUT FILES:
+  outputs_FlexMix_OptionA/FlexMix_OptionA_output.txt
+  outputs_FlexMix_OptionA/FlexMix_OptionA_BIC.png
+  outputs_FlexMix_OptionA/FlexMix_OptionA_3panel.png
+  outputs_FlexMix_OptionA/FlexMix_OptionA_k2_sensitivity.png
+
+Done.
