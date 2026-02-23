@@ -6,7 +6,10 @@ Analysis of sinoatrial node (SAN) cell firing-rate trajectories under carbachol 
 
 - 435 SAN cells from 30 rabbits
 - Doses: Control, 0.1 uM, 1 uM, 10 uM carbachol, Washout
-- After exclusions (No_Control, Permanently_Dormant): **402 cells, 962 observations**
+- Exclusions (29 cells):
+  - No_Control: 22 cells (no baseline measurement)
+  - Permanently_Dormant: 7 cells (silent at baseline, never activate)
+- After exclusions: **406 eligible cells** (389 Classical + 17 DA), **962 observations in the final dHz dataset**
 
 ## Two Complementary Analyses
 
