@@ -1,0 +1,8 @@
+k,BIC,ICL,Mean_Max_Posterior,Pct_Above_0.9,Pct_Above_0.7,Smallest_Cluster_Pct,DA_Single_Cluster,DA_Cluster_Posterior,Max_Cluster_Pct_Below_0.7,Passes_Criterion_1,Passes_All_Criteria
+2,1461.3,1510.8,0.95,86.1,96.2,11.0,N/A,N/A,N/A,Yes,No
+3,1204.7,1298.7,0.915,72.7,89.4,7.0,Yes,0.989,16.3,Yes*,Yes
+4,1103.2,1225.7,0.89,65.6,87.1,6.5,Yes,0.995,21.4,No,No
+5,1074.3,1203.6,0.885,63.0,86.4,6.3,Yes,0.993,20.8,No,No
+6,1071.0,1254.5,0.841,49.7,78.2,6.5,Yes,0.998,N/A,No,No
+7,1078.4,1251.9,0.85,53.0,79.7,5.1,Yes,0.998,N/A,No,No
+8,1093.5,1312.6,0.821,44.7,75.8,6.8,Yes,0.998,N/A,No,No

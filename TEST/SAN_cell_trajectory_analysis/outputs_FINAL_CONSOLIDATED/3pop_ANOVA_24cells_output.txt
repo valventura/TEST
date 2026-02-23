@@ -1,0 +1,16 @@
+======================================================================
+3-POPULATION MIXED ANOVA — EXPANDED DA DEFINITION (n=24 DA cells)
+======================================================================
+
+Includes 7 Functionally DA cells identified by FlexMix (>97% posterior):
+  - 2025_09_17_1
+  - 2025_06_04_13
+  - 2025_12_03_1
+  - 2024_10_24_1
+  - 2024_12_12_19
+  - 2025_05_28_4
+  - 2024_10_24_7
+
+Total DA cells: 24
+  DA_Sustained: 7 (2 functionally DA)
+  DA_Transient: 17 (5 functionally DA)

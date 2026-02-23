@@ -1,0 +1,108 @@
+================================================================================
+MIXED ANOVA STATISTICAL SUMMARY - 24 DA Cells (17 True + 7 Functional)
+================================================================================
+
+Model: delta_freq ~ Dose * Population + (1|Rabbit)
+Reference: Classical (n=382)
+
+================================================================================
+MAIN EFFECTS: Population Differences (averaged across doses)
+================================================================================
+
+Comparison                          Difference    z-value    p-value    Sig?
+--------------------------------------------------------------------------------
+DA Sustained vs Classical           +0.97 Hz      6.06       <0.001     ***
+DA Transient vs Classical           +1.87 Hz      18.28      <0.001     ***
+
+================================================================================
+DOSE × POPULATION INTERACTION
+================================================================================
+
+Comparison                          Difference    z-value    p-value    Sig?
+--------------------------------------------------------------------------------
+Sustained × 1uM                     +0.76 Hz      3.44       0.001      **
+Sustained × 10uM                    +0.92 Hz      2.78       0.005      **
+Transient × 1uM                     -0.11 Hz      -0.74      0.457      ns
+Transient × 10uM                    -0.15 Hz      -1.00      0.317      ns
+
+Interpretation:
+- Sustained cells show INCREASING divergence from Classical at higher doses
+- Transient cells maintain PARALLEL decline to Classical (no interaction)
+
+================================================================================
+PAIRWISE CONTRASTS AT EACH DOSE
+================================================================================
+
+Dose      Comparison                      Difference    p-value    Sig?
+--------------------------------------------------------------------------------
+0.1 uM    DA Sustained vs Classical       +1.03 Hz      <0.001     ***
+0.1 uM    DA Transient vs Classical       +1.83 Hz      <0.001     ***
+0.1 uM    Sustained vs Transient          +0.80 Hz      0.012      *
+
+1 uM      DA Sustained vs Classical       +1.79 Hz      <0.001     ***
+1 uM      DA Transient vs Classical       +1.73 Hz      <0.001     ***
+1 uM      Sustained vs Transient          -0.07 Hz      0.684      ns
+
+10 uM     DA Sustained vs Classical       +2.02 Hz      <0.001     ***
+10 uM     DA Transient vs Classical       +1.69 Hz      <0.001     ***
+10 uM     Sustained vs Transient          -0.33 Hz      0.238      ns
+
+================================================================================
+DA SUBTYPE COMPARISON (Sustained vs Transient within DA cells only)
+================================================================================
+
+Effect                              Coefficient   z-value    p-value    Sig?
+--------------------------------------------------------------------------------
+Transient vs Sustained (main)       +0.73 Hz      3.20       0.001      **
+Transient × 1uM interaction         -0.86 Hz      -3.06      0.002      **
+Transient × 10uM interaction        -1.24 Hz      -2.96      0.003      **
+
+Interpretation:
+- Transient cells activate MORE at 0.1uM (+0.73 Hz higher than Sustained)
+- But Transient cells DECLINE faster at higher doses (significant interaction)
+
+================================================================================
+PERMUTATION TESTS (10,000 within-rabbit label shuffles)
+================================================================================
+
+Dose      Observed F    Permutation p    Sig?
+--------------------------------------------------------------------------------
+0.1 uM    149.1         <0.0001          ***
+1 uM      166.4         <0.0001          ***
+10 uM     98.2          <0.0001          ***
+
+================================================================================
+SUMMARY TABLE: What's Significant?
+================================================================================
+
+Question                                              Answer          p-value
+--------------------------------------------------------------------------------
+Are DA cells different from Classical?                YES             <0.001
+  - At 0.1 uM?                                        YES             <0.001
+  - At 1 uM?                                          YES             <0.001
+  - At 10 uM?                                         YES             <0.001
+
+Do DA subtypes differ from each other?                YES             0.001
+  - At 0.1 uM?                                        YES             0.012
+  - At 1 uM?                                          NO              0.684
+  - At 10 uM?                                         NO              0.238
+
+Do DA subtypes have different trajectories?           YES             0.002-0.003
+  (Dose × Subtype interaction)
+
+================================================================================
+KEY NUMBERS
+================================================================================
+
+                        Classical       DA Sustained    DA Transient
+--------------------------------------------------------------------------------
+N cells                 382             7               17
+Mean Control (Hz)       1.78            0.20            0.13
+Mean 0.1uM (Hz)         1.11            0.56            1.29
+Mean 1uM (Hz)           0.44            0.63            0.51
+Mean 10uM (Hz)          0.20            0.39            0.14
+% retained at 10uM      18%             70%             10%
+
+================================================================================
+Significance codes: *** p<0.001, ** p<0.01, * p<0.05, ns = not significant
+================================================================================

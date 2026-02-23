@@ -1,0 +1,259 @@
+======================================================================
+3-POPULATION MIXED ANOVA — EXPANDED DA DEFINITION
+Classical vs DA_Sustained vs DA_Transient
+Includes 7 Functionally DA cells (FlexMix posterior >97%)
+======================================================================
+
+=== POPULATION COUNTS (EXPANDED DA DEFINITION) ===
+  Classical                          : 382 cells (87.8%)
+  Dormant_Activated_Sustained        : 7 cells (1.6%)
+  Dormant_Activated_Transient        : 17 cells (3.9%)
+  Permanently_Dormant                : 7 cells (1.6%)
+  No_Control                         : 22 cells (5.1%)
+
+Total: 435 cells
+
+=== FUNCTIONALLY DA CELLS INCLUDED ===
+  2024_10_24_1         Control: 0.4875 Hz -> Dormant_Activated_Transient
+  2024_10_24_7         Control: 0.9991 Hz -> Dormant_Activated_Sustained
+  2024_12_12_19        Control: 0.1287 Hz -> Dormant_Activated_Transient
+  2025_05_28_4         Control: 0.7739 Hz -> Dormant_Activated_Transient
+  2025_06_04_13        Control: 0.4329 Hz -> Dormant_Activated_Sustained
+  2025_09_17_1         Control: 0.4552 Hz -> Dormant_Activated_Transient
+  2025_12_03_1         Control: 0.4369 Hz -> Dormant_Activated_Transient
+
+=== ALL DA CELL CLASSIFICATIONS (n=24) ===
+Cell                 Type         Population                           Control    0.1uM      1uM     10uM
+--------------------------------------------------------------------------------------------------------------
+2024_10_24_1         Func-DA      Dormant_Activated_Transient            0.487     1.153     0.441       NaN
+2024_10_24_5         True-DA      Dormant_Activated_Transient            0.000     0.619     0.000       NaN
+2024_10_24_7         Func-DA      Dormant_Activated_Sustained            0.999     1.069     1.035       NaN
+2024_11_13_4         True-DA      Dormant_Activated_Sustained            0.000     0.000     0.557       NaN
+2024_12_12_17_R      True-DA      Dormant_Activated_Sustained            0.000     0.686     0.529       NaN
+2024_12_12_19        Func-DA      Dormant_Activated_Transient            0.129     0.145     0.000     0.000
+2025_01_15_20        True-DA      Dormant_Activated_Transient            0.000     1.609     0.000     0.000
+2025_02_19_1         True-DA      Dormant_Activated_Transient            0.000     1.619     0.341     0.142
+2025_02_19_21        True-DA      Dormant_Activated_Transient            0.000     1.325       NaN     0.000
+2025_02_26_18        True-DA      Dormant_Activated_Transient            0.000     1.192     0.830     0.540
+2025_02_26_3         True-DA      Dormant_Activated_Transient            0.000     1.480     1.156     0.398
+2025_02_26_4         True-DA      Dormant_Activated_Transient            0.000     0.000     0.407     0.000
+2025_03_12_13        True-DA      Dormant_Activated_Sustained            0.000     0.000     0.673     0.375
+2025_03_12_7         True-DA      Dormant_Activated_Sustained            0.000     0.000     0.536     0.406
+2025_03_19_12        True-DA      Dormant_Activated_Transient            0.000     2.224     1.274     0.677
+2025_05_28_4         Func-DA      Dormant_Activated_Transient            0.774     1.447     0.287       NaN
+2025_06_04_13        Func-DA      Dormant_Activated_Sustained            0.433     1.456     0.739       NaN
+2025_09_11_5         True-DA      Dormant_Activated_Transient            0.000     1.907     0.943     0.000
+2025_09_17_1         Func-DA      Dormant_Activated_Transient            0.455     1.700     0.480     0.000
+2025_09_17_6         True-DA      Dormant_Activated_Transient            0.000     0.000     0.364     0.000
+2025_12_03_1         Func-DA      Dormant_Activated_Transient            0.437     1.308     0.000     0.000
+2025_12_19_1         True-DA      Dormant_Activated_Transient            0.000     1.529     1.016     0.000
+2025_12_19_3         True-DA      Dormant_Activated_Transient            0.000     2.633     0.554       NaN
+2025_12_19_7         True-DA      Dormant_Activated_Sustained            0.000     0.680     0.371       NaN
+
+=== DATA FOR ANALYSIS ===
+  Cells:              402
+  Rabbits:            30
+  Observations:       962
+  Classical                          : 378 cells
+  Dormant_Activated_Sustained        : 7 cells
+  Dormant_Activated_Transient        : 17 cells
+
+======================================================================
+DESCRIPTIVE STATISTICS
+======================================================================
+
+--- Absolute Change (dHz from Control) ---
+Population                          Dose          n   Mean dHz       SD      SEM
+--------------------------------------------------------------------------------
+  Classical                         0.1 uM      353    -0.6811   0.4319   0.0230
+  Classical                         1 uM        330    -1.3646   0.4417   0.0243
+  Classical                         10 uM       217    -1.6338   0.4723   0.0321
+  Dormant_Activated_Sustained       0.1 uM        7    +0.3514   0.4323   0.1634
+  Dormant_Activated_Sustained       1 uM          7    +0.4296   0.2121   0.0802
+  Dormant_Activated_Sustained       10 uM         2    +0.3906   0.0221   0.0156
+  Dormant_Activated_Transient       0.1 uM       17    +1.1534   0.7667   0.1860
+  Dormant_Activated_Transient       1 uM         16    +0.3632   0.5555   0.1389
+  Dormant_Activated_Transient       10 uM        13    +0.0566   0.3292   0.0913
+
+--- Raw Firing Rates (Hz) ---
+Population                          Dose          n    Mean Hz       SD      SEM
+--------------------------------------------------------------------------------
+  Classical                         0.1 uM      353     1.1085   0.4780   0.0254
+  Classical                         1 uM        330     0.4413   0.2696   0.0148
+  Classical                         10 uM       217     0.2026   0.2354   0.0160
+  Classical                         Control     382     1.7832   0.4794   0.0245
+  Dormant_Activated_Sustained       0.1 uM        7     0.5560   0.5823   0.2201
+  Dormant_Activated_Sustained       1 uM          7     0.6342   0.2118   0.0801
+  Dormant_Activated_Sustained       10 uM         2     0.3906   0.0221   0.0156
+  Dormant_Activated_Sustained       Control       7     0.2046   0.3857   0.1458
+  Dormant_Activated_Transient       0.1 uM       17     1.2877   0.7364   0.1786
+  Dormant_Activated_Transient       1 uM         16     0.5058   0.4247   0.1062
+  Dormant_Activated_Transient       10 uM        13     0.1351   0.2398   0.0665
+  Dormant_Activated_Transient       Control      17     0.1342   0.2430   0.0589
+
+======================================================================
+MAIN MODEL: dFreq ~ Dose * Population + (1|Rabbit)
+3 Populations: Classical (ref), DA_Sustained, DA_Transient
+======================================================================
+                                                   Mixed Linear Model Regression Results
+===========================================================================================================================================
+Model:                                         MixedLM                            Dependent Variable:                            delta_freq
+No. Observations:                              962                                Method:                                        REML      
+No. Groups:                                    30                                 Scale:                                         0.1652    
+Min. group size:                               2                                  Log-Likelihood:                                -537.9172 
+Max. group size:                               66                                 Converged:                                     Yes       
+Mean group size:                               32.1                                                                                        
+-------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                Coef.  Std.Err.    z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                                       -0.694    0.045 -15.336 0.000 -0.783 -0.606
+C(Dose)[T.1 uM]                                                                                 -0.677    0.031 -21.571 0.000 -0.739 -0.616
+C(Dose)[T.10 uM]                                                                                -0.946    0.036 -26.539 0.000 -1.016 -0.876
+C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Sustained]                   0.965    0.159   6.061 0.000  0.653  1.276
+C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Transient]                   1.872    0.102  18.279 0.000  1.671  2.073
+C(Dose)[T.1 uM]:C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Sustained]   0.755    0.220   3.440 0.001  0.325  1.186
+C(Dose)[T.10 uM]:C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Sustained]  0.924    0.332   2.783 0.005  0.273  1.575
+C(Dose)[T.1 uM]:C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Transient]  -0.108    0.145  -0.743 0.457 -0.392  0.177
+C(Dose)[T.10 uM]:C(Population, Treatment(reference="Classical"))[T.Dormant_Activated_Transient] -0.154    0.154  -1.001 0.317 -0.456  0.148
+Group Var                                                                                        0.042    0.034                            
+===========================================================================================================================================
+
+
+======================================================================
+SIMPLE EFFECTS: Pairwise contrasts at each dose
+======================================================================
+
+--- 0.1 uM ---
+  Classical                            -0.6811 Hz
+  Dormant_Activated_Sustained          +0.3514 Hz
+  Difference:                          +1.0326 Hz  p = 1.15e-10 *** (LMM)
+
+  Classical                            -0.6811 Hz
+  Dormant_Activated_Transient          +1.1534 Hz
+  Difference:                          +1.8345 Hz  p = 1.70e-63 *** (LMM)
+
+  Dormant_Activated_Sustained          +0.3514 Hz
+  Dormant_Activated_Transient          +1.1534 Hz
+  Difference:                          +0.8020 Hz  p = 1.22e-02 * (LMM)
+
+
+--- 1 uM ---
+  Classical                            -1.3646 Hz
+  Dormant_Activated_Sustained          +0.4296 Hz
+  Difference:                          +1.7942 Hz  p = 1.16e-28 *** (LMM)
+
+  Classical                            -1.3646 Hz
+  Dormant_Activated_Transient          +0.3632 Hz
+  Difference:                          +1.7278 Hz  p = 2.20e-67 *** (LMM)
+
+  Dormant_Activated_Sustained          +0.4296 Hz
+  Dormant_Activated_Transient          +0.3632 Hz
+  Difference:                          -0.0664 Hz  p = 6.84e-01 ns (LMM)
+
+
+--- 10 uM ---
+  Classical                            -1.6338 Hz
+  Dormant_Activated_Sustained          +0.3906 Hz
+  Difference:                          +2.0243 Hz  p = 2.12e-10 *** (LMM)
+
+  Classical                            -1.6338 Hz
+  Dormant_Activated_Transient          +0.0566 Hz
+  Difference:                          +1.6903 Hz  p = 2.53e-50 *** (LMM)
+
+  Dormant_Activated_Sustained          +0.3906 Hz
+  Dormant_Activated_Transient          +0.0566 Hz
+  Difference:                          -0.3340 Hz  p = 2.38e-01 ns (LMM)
+
+
+======================================================================
+KEY QUESTION: Do DA_Sustained cells differ from DA_Transient?
+======================================================================
+                                 Mixed Linear Model Regression Results
+========================================================================================================
+Model:                            MixedLM                 Dependent Variable:                 delta_freq
+No. Observations:                 62                      Method:                             REML      
+No. Groups:                       14                      Scale:                              0.1941    
+Min. group size:                  2                       Log-Likelihood:                     -47.6776  
+Max. group size:                  9                       Converged:                          Yes       
+Mean group size:                  4.4                                                                   
+--------------------------------------------------------------------------------------------------------
+                                                              Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+--------------------------------------------------------------------------------------------------------
+Intercept                                                      0.405    0.208  1.945 0.052 -0.003  0.813
+C(Dose)[T.1 uM]                                                0.078    0.235  0.332 0.740 -0.383  0.540
+C(Dose)[T.10 uM]                                               0.087    0.385  0.226 0.821 -0.667  0.841
+C(Population)[T.Dormant_Activated_Transient]                   0.733    0.229  3.200 0.001  0.284  1.181
+C(Dose)[T.1 uM]:C(Population)[T.Dormant_Activated_Transient]  -0.862    0.281 -3.063 0.002 -1.413 -0.310
+C(Dose)[T.10 uM]:C(Population)[T.Dormant_Activated_Transient] -1.242    0.419 -2.964 0.003 -2.063 -0.420
+Group Var                                                      0.121    0.184                           
+========================================================================================================
+
+
+======================================================================
+DOSE-RESPONSE PATTERNS
+======================================================================
+
+  Classical:
+    0.1uM: 1.1085 Hz
+    1uM:   0.4413 Hz
+    10uM:  0.2026 Hz
+    Pattern: declining (18% of 0.1uM rate retained at 10uM)
+
+  Dormant_Activated_Sustained:
+    0.1uM: 0.5560 Hz
+    1uM:   0.6342 Hz
+    10uM:  0.3906 Hz
+    Pattern: declining (70% of 0.1uM rate retained at 10uM)
+
+  Dormant_Activated_Transient:
+    0.1uM: 1.2877 Hz
+    1uM:   0.5058 Hz
+    10uM:  0.1351 Hz
+    Pattern: declining (10% of 0.1uM rate retained at 10uM)
+
+======================================================================
+PERMUTATION TEST: 10,000 within-rabbit label shuffles
+======================================================================
+
+  0.1 uM:
+    Observed F = 149.127
+    Permutation p = 0.0000 ***
+
+  1 uM:
+    Observed F = 166.440
+    Permutation p = 0.0000 ***
+
+  10 uM:
+    Observed F = 98.170
+    Permutation p = 0.0000 ***
+
+======================================================================
+GENERATING FIGURES
+======================================================================
+Saved: 3pop_ANOVA_24cells_8panel.png
+Saved: 3pop_sustained_vs_transient_24cells.png
+
+======================================================================
+SUMMARY
+======================================================================
+
+EXPANDED DA DEFINITION (threshold: sustained = 50% of peak at highest dose):
+  Classical:              382 cells
+  DA_Sustained:           7 cells (2 functionally DA)
+  DA_Transient:           17 cells (5 functionally DA)
+  Permanently_Dormant:    7 cells
+  No_Control:             22 cells
+
+  TOTAL DA CELLS:         24 (17 true DA + 7 functionally DA)
+
+KEY FINDINGS WITH EXPANDED DA POPULATION:
+  1. Including the 7 functionally DA cells increases the DA population from 17 to 24
+  2. The additional cells were identified by FlexMix with >97% posterior probability
+  3. Statistical power is improved with the larger sample size
+
+OUTPUT FILES:
+  C:\Users\venturasubirav2\claude\TEST\SAN_cell_trajectory_analysis\outputs_3pop_ANOVA_24cells/3pop_ANOVA_24cells_8panel.png
+  C:\Users\venturasubirav2\claude\TEST\SAN_cell_trajectory_analysis\outputs_3pop_ANOVA_24cells/3pop_sustained_vs_transient_24cells.png
+
+
+Done.
