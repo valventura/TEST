@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mixed ANOVA Analysis: Summary of Main Findings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+            font-size: 11pt;
+        }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #bdc3c7; padding-bottom: 5px; margin-top: 30px; }
+        h3 { color: #34495e; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) { background-color: #ecf0f1; }
+        tr:hover { background-color: #d5dbdb; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: Consolas, monospace;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 10pt;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+        }
+        strong { color: #c0392b; }
+        hr { border: none; border-top: 2px solid #bdc3c7; margin: 30px 0; }
+        @media print {
+            body { margin: 0; padding: 15px; }
+            h1, h2 { page-break-after: avoid; }
+            table { page-break-inside: avoid; }
+            pre { white-space: pre-wrap; }
+        }
+    </style>
+</head>
+<body>
+<h1>Mixed ANOVA Analysis: Summary of Main Findings</h1>
+<p><strong>Date:</strong> 2024-02-24
+<strong>Analysis:</strong> ART Mixed ANOVA on SAN cell carbachol dose-response data</p>
+<hr />
+<h2>Dataset Overview</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total cells analyzed</td>
+<td>402</td>
+</tr>
+<tr>
+<td>DA (Dormant-to-Active)</td>
+<td>28 cells</td>
+</tr>
+<tr>
+<td>Classical_1</td>
+<td>139 cells</td>
+</tr>
+<tr>
+<td>Classical_2</td>
+<td>235 cells</td>
+</tr>
+<tr>
+<td>Treatment doses</td>
+<td>0.1 µM, 1 µM, 10 µM carbachol</td>
+</tr>
+<tr>
+<td>Response variable</td>
+<td>Delta_Freq (Hz change from control)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Classification Methods: FlexMix and GMM</h2>
+<h3>FlexMix: Identifying the 3 Populations</h3>
+<p><strong>What it is:</strong> FlexMix is a model-based clustering method (finite mixture of regressions) implemented in R. Unlike k-means which clusters on static values, FlexMix clusters cells based on their <em>trajectory patterns</em> across doses.</p>
+<p><strong>What it did:</strong>
+- Input: Each cell's firing frequency at Control, 0.1 µM, 1 µM, and 10 µM
+- Method: Fitted mixture of linear regression models (k=3 components)
+- Output: Assigned each cell to one of 3 populations based on trajectory similarity</p>
+<p><strong>Why k=3?</strong> Model selection (BIC) indicated 3 populations best fit the data.</p>
+<p><strong>Result:</strong>
+| Population | n | Characteristic Trajectory |
+|------------|---|---------------------------|
+| DA | 28 | Starts near 0 Hz, increases with CCh |
+| Classical_1 | 139 | Higher baseline (~2.1 Hz), steep decline |
+| Classical_2 | 235 | Moderate baseline (~1.6 Hz), gradual decline |</p>
+<p><strong>Key output:</strong> <code>FlexMix_k3_Cell_Assignments_UPDATED.csv</code></p>
+<hr />
+<h3>GMM: Subtyping DA Cells</h3>
+<p><strong>What it is:</strong> Gaussian Mixture Model - a probabilistic clustering method that assumes data comes from a mixture of Gaussian distributions.</p>
+<p><strong>What it did:</strong>
+- Input: Only the 24 DA cells (subset with complete dose data)
+- Features: Retention ratio (activity at 10 µM / peak activity) and trajectory shape
+- Output: Classified DA cells into 2 subtypes</p>
+<p><strong>Result:</strong>
+| GMM Subtype | n | Behavior |
+|-------------|---|----------|
+| Maintains_Activity | 14 | Stays active at high CCh doses |
+| Returns_to_Dormant | 10 | Activity declines back toward baseline at high doses |</p>
+<p><strong>Key output:</strong> <code>DA_cells_GMM_labeled.xlsx</code></p>
+<hr />
+<h3>Relationship Between Methods</h3>
+<pre><code>Raw Data (437 cells)
+       │
+       ▼
+   FlexMix (k=3)
+       │
+       ├──► DA (28 cells) ──► GMM ──► Maintains_Activity (14)
+       │                          └──► Returns_to_Dormant (10)
+       │
+       ├──► Classical_1 (139 cells)
+       │
+       └──► Classical_2 (235 cells)
+</code></pre>
+<hr />
+<h2>1. Primary Analysis: 3-Population Comparison</h2>
+<h3>ART Mixed ANOVA Results</h3>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Key Finding</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Population</strong></td>
+<td>Strong main effect</td>
+<td>p &lt; 10⁻⁵⁷</td>
+</tr>
+<tr>
+<td><strong>Dose</strong></td>
+<td>Strong main effect</td>
+<td>p &lt; 10⁻¹⁶⁸</td>
+</tr>
+<tr>
+<td><strong>Dose × Population</strong></td>
+<td>Significant interaction</td>
+<td>p &lt; 10⁻¹⁵</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation:</strong> The three populations respond differently to carbachol, and this difference varies by dose (significant interaction).</p>
+<h3>Post-Hoc Pairwise Comparisons (Bonferroni-corrected)</h3>
+<table>
+<thead>
+<tr>
+<th>Dose</th>
+<th>Comparison</th>
+<th>Mean Diff (Hz)</th>
+<th>Cohen's d</th>
+<th>p_adj</th>
+<th>Sig</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0.1 µM</strong></td>
+<td>DA vs Classical_1</td>
+<td>+1.83</td>
+<td>2.81</td>
+<td>&lt;10⁻¹⁵</td>
+<td>***</td>
+</tr>
+<tr>
+<td></td>
+<td>DA vs Classical_2</td>
+<td>+1.23</td>
+<td>2.05</td>
+<td>&lt;10⁻¹⁴</td>
+<td>***</td>
+</tr>
+<tr>
+<td></td>
+<td>Classical_1 vs Classical_2</td>
+<td>-0.59</td>
+<td>-1.72</td>
+<td>&lt;10⁻³⁶</td>
+<td>***</td>
+</tr>
+<tr>
+<td><strong>1 µM</strong></td>
+<td>DA vs Classical_1</td>
+<td>+2.06</td>
+<td>4.76</td>
+<td>&lt;10⁻¹⁴</td>
+<td>***</td>
+</tr>
+<tr>
+<td></td>
+<td>DA vs Classical_2</td>
+<td>+1.39</td>
+<td>3.28</td>
+<td>&lt;10⁻¹⁵</td>
+<td>***</td>
+</tr>
+<tr>
+<td></td>
+<td>Classical_1 vs Classical_2</td>
+<td>-0.67</td>
+<td>-2.31</td>
+<td>&lt;10⁻⁴²</td>
+<td>***</td>
+</tr>
+<tr>
+<td><strong>10 µM</strong></td>
+<td>DA vs Classical_1</td>
+<td>+2.05</td>
+<td>5.59</td>
+<td>&lt;10⁻¹⁰</td>
+<td>***</td>
+</tr>
+<tr>
+<td></td>
+<td>DA vs Classical_2</td>
+<td>+1.37</td>
+<td>3.94</td>
+<td>&lt;10⁻¹¹</td>
+<td>***</td>
+</tr>
+<tr>
+<td></td>
+<td>Classical_1 vs Classical_2</td>
+<td>-0.68</td>
+<td>-2.20</td>
+<td>&lt;10⁻²⁶</td>
+<td>***</td>
+</tr>
+</tbody>
+</table>
+<h3>Key Finding #1: DA Cells Show Opposite Response Pattern</h3>
+<ul>
+<li><strong>Classical cells:</strong> Decrease firing with carbachol (negative Delta_Freq)</li>
+<li><strong>DA cells:</strong> Increase firing with carbachol (positive Delta_Freq)</li>
+<li>Effect sizes are <strong>very large</strong> (Cohen's d &gt; 2.0 for all comparisons)</li>
+</ul>
+<hr />
+<h2>2. DA Subtype Analysis (n=24 cells)</h2>
+<h3>GMM-Identified Subtypes</h3>
+<ul>
+<li><strong>Maintains_Activity:</strong> 14 cells</li>
+<li><strong>Returns_to_Dormant:</strong> 10 cells</li>
+</ul>
+<h3>ART Mixed ANOVA Results</h3>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>p-value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GMM_Subtype</td>
+<td>p = 0.036</td>
+<td>Significant main effect</td>
+</tr>
+<tr>
+<td>Dose</td>
+<td>p &lt; 10⁻⁵</td>
+<td>Strong dose effect</td>
+</tr>
+<tr>
+<td>Dose × GMM_Subtype</td>
+<td>p = 0.018</td>
+<td>Significant interaction</td>
+</tr>
+</tbody>
+</table>
+<h3>Post-Hoc: Maintains_Activity vs Returns_to_Dormant</h3>
+<table>
+<thead>
+<tr>
+<th>Dose</th>
+<th>Mean Diff (Hz)</th>
+<th>Cohen's d</th>
+<th>p_adj</th>
+<th>Sig</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1 µM</td>
+<td>+0.01</td>
+<td>0.02</td>
+<td>1.0</td>
+<td>ns</td>
+</tr>
+<tr>
+<td>1 µM</td>
+<td>+0.23</td>
+<td>0.49</td>
+<td>0.66</td>
+<td>ns</td>
+</tr>
+<tr>
+<td><strong>10 µM</strong></td>
+<td><strong>+0.54</strong></td>
+<td><strong>2.88</strong></td>
+<td><strong>0.004</strong></td>
+<td>**</td>
+</tr>
+</tbody>
+</table>
+<h3>Key Finding #2: DA Subtypes Diverge at High Dose</h3>
+<ul>
+<li>At low doses (0.1, 1 µM): No significant difference between subtypes</li>
+<li>At 10 µM: <strong>Maintains_Activity cells retain significantly more activity</strong> than Returns_to_Dormant cells</li>
+<li>This validates the GMM classification based on retention behavior</li>
+</ul>
+<hr />
+<h2>3. Percent Change Analysis (Classical Cells Only)</h2>
+<h3>Purpose</h3>
+<p>Determine if Classical_1 and Classical_2 differ in drug <strong>sensitivity</strong> (% change) or just baseline firing rate magnitude.</p>
+<p><strong>The Question:</strong> Did FlexMix split Classical cells based on:
+- (A) Different baseline magnitudes but SAME drug sensitivity? → Treat as ONE population
+- (B) Genuinely DIFFERENT drug sensitivities? → Treat as TWO populations</p>
+<h3>Why DA Cells Were Excluded</h3>
+<ul>
+<li>60.7% of DA cells have Control &lt; 0.1 Hz (essentially dormant)</li>
+<li>Many have Control = 0 Hz exactly</li>
+<li><strong>% change = (Treatment - Control) / Control</strong></li>
+<li>Division by zero or near-zero creates undefined or extremely inflated values</li>
+<li>Example: 0.01 Hz → 0.5 Hz = 4900% change (meaningless)</li>
+</ul>
+<h3>ART ANOVA on % Change (Classical Cells Only)</h3>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>p-value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Population</td>
+<td>p &lt; 10⁻³⁶</td>
+<td><strong>Significant difference</strong></td>
+</tr>
+<tr>
+<td>Dose</td>
+<td>p &lt; 10⁻¹⁷⁶</td>
+<td>Strong dose effect</td>
+</tr>
+<tr>
+<td>Dose × Population</td>
+<td>p &lt; 10⁻⁴</td>
+<td><strong>Significant interaction</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Post-Hoc: Classical_1 vs Classical_2 (% Change from Control)</h3>
+<table>
+<thead>
+<tr>
+<th>Dose</th>
+<th>Classical_1 Mean %</th>
+<th>Classical_2 Mean %</th>
+<th>Difference</th>
+<th>Cohen's d</th>
+<th>p_adj</th>
+<th>Sig</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1 µM</td>
+<td>-49.3%</td>
+<td>-28.1%</td>
+<td><strong>-21.2%</strong></td>
+<td>-1.04</td>
+<td>&lt;10⁻¹⁷</td>
+<td>***</td>
+</tr>
+<tr>
+<td>1 µM</td>
+<td>-83.2%</td>
+<td>-72.4%</td>
+<td><strong>-10.9%</strong></td>
+<td>-0.85</td>
+<td>&lt;10⁻¹¹</td>
+<td>***</td>
+</tr>
+<tr>
+<td>10 µM</td>
+<td>-96.4%</td>
+<td>-90.3%</td>
+<td><strong>-6.1%</strong></td>
+<td>-0.58</td>
+<td>&lt;0.001</td>
+<td>***</td>
+</tr>
+</tbody>
+</table>
+<h3>Key Finding #3: Classical Populations Have DIFFERENT Drug Sensitivities</h3>
+<p><strong>Result: SCENARIO B confirmed</strong></p>
+<ul>
+<li>Classical_1 ≠ Classical_2 in <strong>BOTH</strong> absolute change AND percent change</li>
+<li>Classical_1 shows <strong>21% greater suppression</strong> than Classical_2 at 0.1 µM</li>
+<li>This is <strong>NOT</strong> just a baseline magnitude difference</li>
+<li>FlexMix captured <strong>real biological heterogeneity</strong> in drug sensitivity</li>
+</ul>
+<h3>Interpretation Guide</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Absolute Δ</th>
+<th>% Change</th>
+<th>Meaning</th>
+<th>Modeling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Different</td>
+<td><strong>Same</strong></td>
+<td>Same sensitivity, different baselines</td>
+<td>ONE population</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td><strong>Different</strong></td>
+<td><strong>Different</strong></td>
+<td><strong>Different sensitivities</strong></td>
+<td><strong>TWO populations</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Same</td>
+<td>Same</td>
+<td>No real difference</td>
+<td>Reconsider k=3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Our Result: Scenario B</strong> → Classical_1 and Classical_2 are genuinely different populations</p>
+<hr />
+<h2>Summary Table: Population Characteristics</h2>
+<table>
+<thead>
+<tr>
+<th>Population</th>
+<th>n</th>
+<th>Control Freq</th>
+<th>Response to CCh</th>
+<th>Drug Sensitivity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DA</strong></td>
+<td>28</td>
+<td>~0 Hz (dormant)</td>
+<td>Activated (+)</td>
+<td>N/A (no baseline)</td>
+</tr>
+<tr>
+<td><strong>Classical_1</strong></td>
+<td>139</td>
+<td>2.15 Hz</td>
+<td>Suppressed (-)</td>
+<td><strong>HIGH</strong> sensitivity</td>
+</tr>
+<tr>
+<td><strong>Classical_2</strong></td>
+<td>235</td>
+<td>1.58 Hz</td>
+<td>Suppressed (-)</td>
+<td><strong>MODERATE</strong> sensitivity</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Conclusions</h2>
+<h3>Statistical Validation of Classification Methods</h3>
+<ol>
+<li><strong>FlexMix 3-population classification is validated:</strong></li>
+<li>All pairwise comparisons significant (p &lt; 10⁻¹⁰)</li>
+<li>Very large effect sizes (Cohen's d = 1.7 to 5.6)</li>
+<li>
+<p>The populations are not just statistically different but <em>qualitatively</em> different</p>
+</li>
+<li>
+<p><strong>GMM DA subtype classification is validated:</strong></p>
+</li>
+<li>Significant Dose × GMM_Subtype interaction (p = 0.018)</li>
+<li>At 10 µM: Maintains_Activity vs Returns_to_Dormant (p = 0.004, d = 2.88)</li>
+<li>
+<p>The subtypes behave identically at low doses but diverge at high dose</p>
+</li>
+<li>
+<p><strong>FlexMix did NOT just split by baseline magnitude:</strong></p>
+</li>
+<li>Classical_1 vs Classical_2 differ in % change (p &lt; 10⁻¹⁷)</li>
+<li>This proves they have genuinely different drug sensitivities</li>
+<li>FlexMix captured real biological heterogeneity</li>
+</ol>
+<h3>Biological Conclusions</h3>
+<ol>
+<li>
+<p><strong>DA cells are fundamentally different:</strong> Activated by carbachol while Classical cells are suppressed</p>
+</li>
+<li>
+<p><strong>DA subtypes represent different regulatory mechanisms:</strong></p>
+</li>
+<li>Maintains_Activity: sustained muscarinic response</li>
+<li>
+<p>Returns_to_Dormant: transient response with desensitization</p>
+</li>
+<li>
+<p><strong>Classical subtypes represent different sensitivity levels:</strong></p>
+</li>
+<li>Classical_1: high CCh sensitivity (21% more suppression)</li>
+<li>Classical_2: moderate CCh sensitivity</li>
+</ol>
+<h3>Modeling Recommendation</h3>
+<p>Use <strong>3 populations</strong> with distinct parameters:
+- <strong>DA:</strong> activation mechanism (If current or similar)
+- <strong>Classical_1:</strong> high muscarinic sensitivity (stronger IKACh)
+- <strong>Classical_2:</strong> moderate muscarinic sensitivity (weaker IKACh)</p>
+<hr />
+<h2>Code and File Locations</h2>
+<h3>1. FlexMix Analysis (R)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td><code>FlexMix_Updated_Analysis.R</code> (in <code>2.24.26/</code>)</td>
+</tr>
+<tr>
+<td>Input</td>
+<td><code>UPDATED_calcium_analysis_long_format_CORRECTED (1).xlsx</code></td>
+</tr>
+<tr>
+<td>Output</td>
+<td><code>../outputs_FINAL_CONSOLIDATED/FlexMix_k3_Cell_Assignments_UPDATED.csv</code></td>
+</tr>
+</tbody>
+</table>
+<h3>2. GMM DA Subtype Analysis (Python)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td><code>DA_Bimodality_Analysis.ipynb</code> (in <code>2.24.26/</code>)</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>DA cells from FlexMix output</td>
+</tr>
+<tr>
+<td>Output</td>
+<td><code>../outputs_FINAL_CONSOLIDATED/DA_cells_GMM_labeled.xlsx</code></td>
+</tr>
+</tbody>
+</table>
+<h3>3. ART Mixed ANOVA Analysis (Python)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td><code>Full_ANOVA_From_Scratch.ipynb</code> (in <code>2.24.26/</code>)</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Raw data + FlexMix labels + GMM labels</td>
+</tr>
+<tr>
+<td>Output</td>
+<td><code>outputs_anova/</code> (this folder)</td>
+</tr>
+</tbody>
+</table>
+<h3>Output Files in <code>outputs_anova/</code></h3>
+<p><strong>CSV Results:</strong>
+| File | Description |
+|------|-------------|
+| <code>ART_ANOVA_3pop_results.csv</code> | Main ANOVA coefficients and p-values |
+| <code>ART_ANOVA_DA_subtypes_results.csv</code> | DA subtype ANOVA results |
+| <code>simple_effects_3pop.csv</code> | Pairwise comparisons (9 tests) |
+| <code>simple_effects_DA_subtypes.csv</code> | DA subtype comparisons |
+| <code>Pct_Change_ANOVA_results.csv</code> | % change ANOVA (Classical only) |
+| <code>simple_effects_pct_change.csv</code> | Classical_1 vs Classical_2 % change |
+| <code>descriptive_statistics.csv</code> | N, Mean, SD, SEM, Median |</p>
+<p><strong>Figures:</strong>
+| File | Description |
+|------|-------------|
+| <code>interaction_plot_3pop.png</code> | Mean ± SEM trajectories, 3 populations |
+| <code>interaction_plot_DA_subtypes.png</code> | Mean ± SEM, DA subtypes |
+| <code>boxplot_by_dose_population.png</code> | Boxplots with individual points |
+| <code>simple_effects_heatmap.png</code> | Cohen's d effect sizes |
+| <code>pct_change_trajectories.png</code> | % change Classical_1 vs Classical_2 |</p>
+<hr />
+<h2>Complete Analysis Pipeline</h2>
+<pre><code>Step 1: FlexMix (R)
+├── Input:  UPDATED_calcium_analysis_long_format_CORRECTED (1).xlsx
+├── Code:   FlexMix_Updated_Analysis.R
+└── Output: FlexMix_k3_Cell_Assignments_UPDATED.csv
+                    │
+                    ▼
+Step 2: GMM (Python)
+├── Input:  DA cells from FlexMix
+├── Code:   DA_Bimodality_Analysis.ipynb
+└── Output: DA_cells_GMM_labeled.xlsx
+                    │
+                    ▼
+Step 3: ANOVA (Python)
+├── Input:  Raw data + FlexMix + GMM labels
+├── Code:   Full_ANOVA_From_Scratch.ipynb
+└── Output: outputs_anova/ (all results &amp; figures)
+</code></pre>
+</body>
+</html>
