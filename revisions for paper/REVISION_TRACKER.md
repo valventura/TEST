@@ -98,9 +98,9 @@
 
 ## FILES PRODUCED
 
-1. `dSTORM paper v31_revised.docx` — Clean revised manuscript
-2. `dSTORM paper v31_TRACKED_CHANGES.docx` — Tracked changes version showing all edits vs v30
-3. `reviewer_response_full.docx` — Point-by-point response (already existed)
+1. `Working edits/dSTORM paper v31_revised.docx` — Clean revised manuscript (with exact p-values and parameter values)
+2. `Working edits/dSTORM paper v31_TRACKED_CHANGES.docx` — Tracked changes version showing all edits vs v30
+3. `Working edits/reviewer_response_full.docx` — Point-by-point response
 4. `apply_phase2.py` — Helper script (can be deleted)
 5. `P_VALUES_SUMMARY.md` — All 9 p-values compiled for R2.4
 6. `S_Tables_and_Figures.docx` — Supplementary materials containing:
@@ -117,3 +117,4 @@
 |---|---|---|
 | 2026-02-26 | v31 | Applied Phase 1 fixes, Hopkins→NND replacement, Phase 2 literature additions, Fig 5 legend correction |
 | 2026-03-02 | — | Compiled p-values summary (R2.4); verified R2.7, R2.8, R3.3, R3.4 completed; created S_Tables_and_Figures.docx with parameter table (R1.4), p-values (R2.4), and DBSCAN sensitivity analysis (R3.3) |
+| 2026-03-05 | — | Added exact p-values (0.04262, 0.00799) to Results paragraph 27 in both manuscripts; Added parameter values (Pup, gCaL, gKr, If) to Methods paragraph 157/166 in both manuscripts |
