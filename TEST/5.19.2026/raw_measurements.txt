@@ -1,0 +1,39 @@
+================================================================
+RAW MEASUREMENTS - NEW MECHANISMS TEST
+Date: 19-May-2026 13:13:11
+================================================================
+
+FIRING RATES
+------------
+Baseline            :  191.60 bpm  ( +0.00%)
+SK Block            :  183.65 bpm  ( -4.15%)
+IP3 10uM            :  217.24 bpm  (+13.39%)
+SOCE (SERCA 30%)    :  155.30 bpm  (-18.94%)
+Stretch 15%         :  202.16 bpm  ( +5.51%)
+
+MAXIMUM DIASTOLIC POTENTIAL (MDP)
+---------------------------------
+Baseline            :  -61.46 mV
+SK Block            :  -62.66 mV
+IP3 10uM            :  -62.12 mV
+SOCE (SERCA 30%)    :  -58.48 mV
+Stretch 15%         :  -57.72 mV
+
+CYCLE LENGTHS
+-------------
+Baseline            :  313.16 ms
+SK Block            :  326.71 ms
+IP3 10uM            :  276.19 ms
+SOCE (SERCA 30%)    :  386.35 ms
+Stretch 15%         :  296.80 ms
+
+PARAMETERS USED
+---------------
+SK block:    gSK = 0 (baseline: 0.0080)
+IP3 stim:    IP3 = 0.01 mM (10 uM)
+SOCE test:   Pup = 0.0036 (30% of baseline 0.0120)
+Stretch:     stretch = 1.15 (15% above resting)
+
+================================================================
+END OF REPORT
+================================================================

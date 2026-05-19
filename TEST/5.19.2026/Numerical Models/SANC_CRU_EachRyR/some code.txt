@@ -1,0 +1,226 @@
+procedure Set_JSRs2;
+var
+xi, yi: integer; // indexes in x and y
+i, j: integer; // indexes in x and y
+RandomRotation:integer;
+CRUi: integer; // cru index in var CRU size option
+SizeMax :integer; // increasing cluster to accomodate all RyRs
+NRyRi,  // RyR down-counter
+voxeli, // voxel index
+Nvox: integer; // number of voxel in a CRU
+RyRcount: integer; // RyR counter
+
+x_JSR, y_JSR:integer;  // coordinates of JSR left upper corner in cell grid
+
+// boolean grid to track vacant locations for new JSR positions to exlude overlap
+Vacant_locations: array of array of boolean;
+CountRyRsBoo: boolean;
+
+
+// this subroutine checks for overlap
+function  No_overlap2(CRUi:integer): boolean; // subroutine
+var
+No_overlap_test:boolean;
+i:integer;
+x1, y1:integer;
+xx, yy: integer;
+xxi, yyi: integer;
+
+begin
+             No_overlap_test:=true;
+             for i:=0  to ArCRU[CRUi].NVoxels -1  do
+             begin
+               x1:=  ArCRU[CRUi].Voxels[i].xv;
+               y1:=  ArCRU[CRUi].Voxels[i].yv;
+               for xxi := -1 to 1 do
+               for yyi := -1 to 1 do
+               begin
+                 xx:= x1+xxi;
+                 yy:= y1+yyi;
+                 IndexCircling(xGridLen,xx);
+                 IndexCircling(yGridLen,yy);
+                No_overlap_test:= No_overlap_test and Vacant_locations[yy, xx];
+               end;
+            end;
+            result:= No_overlap_test;
+end; // subroutine
+
+
+// this subroutine marks locations occupied with JSR
+procedure MarkLocations2(CRUi:integer); // subroutine
+var
+i:integer;
+x1, y1:integer;
+begin
+            for i:=0  to ArCRU[CRUi].NVoxels -1  do
+             begin
+               x1:=  ArCRU[CRUi].Voxels[i].xv;
+               y1:=  ArCRU[CRUi].Voxels[i].yv;
+               Vacant_locations[y1, x1]:=false;
+            end;
+end;// subroutine
+
+
+
+procedure ProcessOneVoxel;
+var
+xtest, ytest: integer;
+begin
+if NRyRi>0 then
+  begin
+    inc(voxeli);
+    xtest:=x_JSR+i;
+    ytest:=y_JSR+j;
+
+    IndexCircling(xGridLen,xtest);
+    IndexCircling(yGridLen,ytest);
+
+    ArCRU[CRUi].voxels[voxeli].xv:=xtest;
+    ArCRU[CRUi].voxels[voxeli].yv:=ytest;
+
+    // partial occupancy of this voxel by RyRs
+    if NRyRi<16 then
+    begin
+       ArCRU[CRUi].voxels[voxeli].nRyRv:=NRyRi;
+       NRyRi:=0; // done;
+    end
+        else
+    // this voxel is full of RyRs
+    begin
+       NRyRi:= NRyRi - 16;
+       ArCRU[CRUi].voxels[voxeli].nRyRv:=16
+     end;
+  end; // if NRyR>0;
+end;
+
+
+
+// Main procedure starts here
+  begin
+   // read interface
+     MaxNRyRsInCRU:= StrToInt(Form1.Edit12.Text); // maximal # of RyRs in CRU
+     MinNRyRsInCRU:= StrToInt(Form1.Edit24.Text); // maximal # of RyRs in CRU
+     nCRUs:=StrToInt(Form1.Edit13.Text); // total # of CRUs
+     TotalNRyRs:=StrToInt(Form1.Edit5.Text); // total # of RyRs
+     CountRyRsBoo:= Form1.Radiogroup1.ItemIndex = 1;
+
+     MaxVoxelsN:= 0;
+     MinVoxelsN:= maxint;
+
+if CountRyRsBoo then nCRUs:= maxint else TotalNRyRs:=maxint;
+
+  // make xy array to mark JSR locations on the grid
+          SetLength(Vacant_locations, yGridLen, xGridLen);
+          for xi:=0 to xGridLen-1 do
+          for yi:=1 to yGridLen -1 do
+          Vacant_locations[yi,xi]:= true;
+
+        Randomize;
+     NvoxelsInAllCRUs:=0;
+     CRUi:=-1;
+     RyRcount:= 0;
+
+
+    repeat
+    inc(CRUi);
+    Setlength(ArCRU,CRUi+1);
+    with ArCRU[CRUi] do
+        begin // for each CRUi
+            repeat
+          // assign starting (seeding) coordinates for this CRU
+                          x_JSR:= RandomRange(0, xGridLen);
+                          y_JSR:= RandomRange(0, yGridLen);
+          // set Ca sensor at the xy seed
+               x:=  x_JSR;
+               y:=  y_JSR;
+
+          //  assign a number for RyRs in this CRU
+              if MinNRyRsInCRU = MaxNRyRsInCRU then NRyR := MaxNRyRsInCRU else
+              NRyR:=RandomRange(MinNRyRsInCRU, MaxNRyRsInCRU+1);
+
+
+
+          // completing with exact # of RyR given in interface
+//              if CountRyRsBoo and (TotalNRyRs-RyRcount<=MaxNRyRsInCRU) then
+//              NRyR:= TotalNRyRs-RyRcount;
+
+             // find # of voxels for this CRU to accomadate all RyRs
+             // maximum 16 RyRs of 30x30 nm in each voxel 120x120 nm
+             if NRyR <=16 then Nvox:=1
+             else
+             begin
+              Nvox:= NRyR div 16;
+              if NRyR mod 16 > 0 then inc(Nvox);
+             end;
+             voxels:=nil;
+             SetLength(voxels,Nvox);
+
+             SizeMax:= trunc(sqrt(Nvox));
+             if frac(sqrt(Nvox))>0 then inc(SizeMax);
+
+             voxeli:=-1;
+             NRyRi:= NRyR;
+             // generates a random number among 1,2,3,4 (not 5)
+             RandomRotation:=RandomRange(1, 5);
+
+             case RandomRotation of
+              1: begin
+                   for i := 0 to SizeMax-1 do
+                   for j := 0 to SizeMax-1 do
+                   ProcessOneVoxel;
+                 end;
+
+              2: begin
+                   for i := SizeMax-1 downto 0 do
+                   for j := 0 to SizeMax-1 do
+                   ProcessOneVoxel;
+                 end;
+
+              3: begin
+                   for i := 0 to SizeMax-1 do
+                   for j := SizeMax-1 downto 0 do
+                   ProcessOneVoxel;
+                 end;
+
+              4: begin
+                   for i := SizeMax-1 downto 0 do
+                   for j := SizeMax-1 downto 0 do
+                   ProcessOneVoxel;
+                 end;
+
+             end;
+              NVoxels:=voxeli+1;
+              until No_overlap2(CRUi); // this CRU must fit vacant voxels
+
+         // we have just created a CRUs, now let's record its properties
+          MarkLocations2(CRUi); // mark occupied voxels
+          RyRcount:= RyRcount + NRyR;
+          Dyadic_volume_liter:=NVoxels*VoxelSub.V1_liters*V_cyt_part;
+          JSR1_volume_mkm3:= NVoxels * GridSz_mkm * GridSz_mkm* jSR_depth_mkm;
+          JSR1_volume_liter:= JSR1_volume_mkm3*1e-15;
+          Ispark_at_1mM_CaJSR1:= NRyR* Iryr_at_1mM_CaJSR; // pA
+          NvoxelsInAllCRUs:= NvoxelsInAllCRUs+ NVoxels;
+
+
+          if NVoxels > MaxVoxelsN then  MaxVoxelsN:=NVoxels;
+          if NVoxels < MinVoxelsN then MinVoxelsN:= NVoxels;
+        end; // for CRUi
+        until (CRUi>= nCRUs) or (RyRcount>= TotalNRyRs);
+
+
+   // all CRUs have been created
+      nCRUs:=CRUi+1;
+      TotalNRyRs:= RyRcount;
+      // Total junctional SR volume
+
+      Form1.Edit13.Text:=  IntToStr(nCRUs);
+      Form1.Edit5.Text:=  IntToStr(TotalNRyRs);
+
+      V_JSR_total_mkm3 := NvoxelsInAllCRUs*GridSz_mkm * GridSz_mkm*Sub_depth_mkm;
+      // V_cell_mkm3* V_jSR_part; - ???   V_jSR_part can be calculated by integrating all CRU sizes
+      //it is good to output V_jSR_part to compare with Kurata etc.
+
+      // set Ispark
+      Ispark_activation_tau_in_timeticks:=  Ispark_activation_tau_ms/TimeTick;
+      Vacant_locations:=nil; // free memory
+  end;// proc

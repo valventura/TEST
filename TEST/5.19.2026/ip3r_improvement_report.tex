@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Does the IP3R Extension Improve the Maltsev--Lakatta SANC Model?}
+\author{Clean model folder: \texttt{5.19.2026}}
+\date{May 19, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Question}
+
+The practical question is whether the IP3 receptor (IP3R) addition produces a
+visible, physiologically meaningful effect in the extended Maltsev--Lakatta 2009
+SANC model.
+
+More specifically:
+
+\begin{quote}
+Does IP3R implementation alone produce the expected rate acceleration, or is the
+effect only visible when IP3R is linked to Ca-stimulated adenylyl cyclase,
+cAMP, and PKA signaling?
+\end{quote}
+
+\section{Short answer}
+
+Yes, the effect is now visible, but mainly because the model includes the
+IP3R $\rightarrow$ AC1/AC8 $\rightarrow$ cAMP $\rightarrow$ PKA amplification
+pathway.
+
+With IP3R-mediated Ca release alone, the effect is very small:
+
+\[
+\Delta Rate_{\mathrm{IP3R\ direct}} = +0.41\%.
+\]
+
+With IP3R linked to AC/cAMP/PKA signaling, the effect becomes large and visible:
+
+\[
+\Delta Rate_{\mathrm{IP3R+PKA}} = +13.39\%.
+\]
+
+Thus, the biochemical amplification pathway increases the IP3 response by:
+
+\[
+24.86\ \mathrm{bpm}
+\]
+
+or
+
+\[
+12.98\ \mathrm{percentage\ points}
+\]
+
+relative to direct IP3R release alone.
+
+\section{Files used}
+
+The comparison was run from the clean folder:
+
+\begin{verbatim}
+C:\Users\venturasubirav2\claude\TEST\5.19.2026
+\end{verbatim}
+
+Core files:
+
+\begin{itemize}
+  \item \texttt{Maltsev2009ODE.m}
+  \item \texttt{runMaltsev.m}
+  \item \texttt{calculate\_firing\_rate.m}
+  \item \texttt{compare\_ip3\_direct\_vs\_signaling.m}
+\end{itemize}
+
+Generated outputs:
+
+\begin{itemize}
+  \item \texttt{ip3\_direct\_vs\_signaling\_results.txt}
+  \item \texttt{ip3\_direct\_vs\_signaling\_comparison.png}
+\end{itemize}
+
+\section{Test design}
+
+Three conditions were compared.
+
+\subsection{Baseline}
+
+The extended model was run with default parameters:
+
+\[
+IP3 = 0.
+\]
+
+This establishes the spontaneous firing rate without IP3 stimulation.
+
+\subsection{IP3R direct release only}
+
+The model was run with:
+
+\[
+IP3 = 0.01\ \mathrm{mM} = 10\ \mu\mathrm{M}.
+\]
+
+The direct IP3R Ca-release flux remained active:
+
+\[
+J_{IP3rel}
+=
+k_{IP3} A_{IP3} A_{Ca,IP3} I_{Ca,IP3}(CajSR-Casub).
+\]
+
+However, downstream biochemical amplification was disabled:
+
+\[
+k_{AC} = 0,
+\]
+
+\[
+k_{PKA,on} = 0.
+\]
+
+This isolates the direct IP3R Ca-release effect.
+
+\subsection{IP3R plus AC/cAMP/PKA signaling}
+
+The model was run again with:
+
+\[
+IP3 = 0.01\ \mathrm{mM} = 10\ \mu\mathrm{M},
+\]
+
+but the full IP3R-linked signaling pathway was left enabled:
+
+\[
+IP3R/Ca \rightarrow CaM \rightarrow AC1/AC8 \rightarrow cAMP \rightarrow PKA.
+\]
+
+PKA then modulates key coupled-clock targets:
+
+\begin{align}
+Pup_{\mathrm{enhanced}} &= Pup \cdot F_{PLB}, \\
+k_{s,\mathrm{enhanced}} &= k_s \cdot F_{RyR}, \\
+g_{CaL,\mathrm{enhanced}} &= g_{CaL} \cdot F_{CaL}, \\
+g_{If,\mathrm{enhanced}} &= g_{If} \cdot F_{If}.
+\end{align}
+
+\section{Numerical results}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Rate (bpm) & Change (\%) & MDP (mV) & PKA \\
+\midrule
+Baseline & 191.60 & 0.00 & -61.46 & 0.0000 \\
+IP3R direct only, no AC/PKA & 192.38 & +0.41 & -61.43 & 0.0000 \\
+IP3R + AC/cAMP/PKA & 217.24 & +13.39 & -62.12 & 0.6775 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The corresponding cAMP values were:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Condition & cAMP \\
+\midrule
+Baseline & 0.0000 \\
+IP3R direct only, no AC/PKA & 0.0000 \\
+IP3R + AC/cAMP/PKA & 0.9988 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Interpretation}
+
+The direct IP3R Ca-release term is functional, but by itself it has only a very
+small chronotropic effect:
+
+\[
+191.60\ \mathrm{bpm} \rightarrow 192.38\ \mathrm{bpm}.
+\]
+
+That is a visible numerical change, but it is not a physiologically convincing
+effect size if the goal is to reproduce literature reports that IP3R stimulation
+accelerates SAN automaticity by a much larger amount.
+
+When IP3R is coupled to Ca-stimulated AC1/AC8, cAMP production, and PKA target
+phosphorylation, the model response becomes:
+
+\[
+191.60\ \mathrm{bpm} \rightarrow 217.24\ \mathrm{bpm}.
+\]
+
+This is a clearly visible positive chronotropic response:
+
+\[
++13.39\%.
+\]
+
+Therefore, the extended approach improves the model specifically for IP3R
+stimulation because it converts an almost negligible direct Ca-release effect
+into a literature-scale rate acceleration.
+
+\section{Why the amplification matters}
+
+The Maltsev--Lakatta common-pool model is strongly governed by coupled-clock
+feedback. Adding a small extra SR Ca-release flux can be partly buffered by the
+existing Ca handling system and may not strongly accelerate the membrane clock.
+
+The AC/cAMP/PKA layer creates amplification through multiple targets:
+
+\begin{itemize}
+  \item PLB/SERCA phosphorylation increases SR Ca uptake and supports stronger
+        rhythmic Ca cycling.
+  \item RyR phosphorylation increases release sensitivity.
+  \item ICaL phosphorylation increases Ca entry.
+  \item If modulation shifts and strengthens the membrane-clock contribution.
+\end{itemize}
+
+The model therefore no longer treats IP3R only as an isolated leak/release
+pathway. Instead, IP3R becomes an upstream trigger for a broader coupled-clock
+acceleration mechanism.
+
+\section{How this fits with the emails}
+
+Victor's first request asked for four new players not included in the original
+simple model:
+
+\begin{enumerate}
+  \item store-operated channels,
+  \item IP3 receptors,
+  \item Ca-activated K channels,
+  \item mechano-sensitive channels, especially PIEZO.
+\end{enumerate}
+
+The Jan. 9 model implements those four mechanisms.
+
+Your reply to Victor then stated that the initial IP3R implementation gave the
+correct direction only after parameter tuning, but the effect magnitude was too
+small unless IP3R was connected to AC1/AC8, cAMP, and PKA signaling.
+
+Victor's follow-up explicitly recognized this direction:
+
+\begin{quote}
+If you implement AC pathway, then we perhaps need to update RyR pathway same
+way.
+\end{quote}
+
+The present extended model follows that logic. It keeps the four-player
+implementation but adds a simplified IP3R-linked AC/cAMP/PKA pathway and applies
+PKA modulation to RyR and other coupled-clock targets.
+
+\section{Conclusion}
+
+The IP3R extension improved the model in the narrow but important sense that
+IP3 stimulation now produces a clear, positive chronotropic response.
+
+\[
+\boxed{
+\text{IP3R direct only: } +0.41\%
+\quad
+\text{vs.}
+\quad
+\text{IP3R + AC/cAMP/PKA: } +13.39\%
+}
+\]
+
+This means the effect is now visible and much more physiologically plausible.
+However, the AC/cAMP/PKA module should still be described as an exploratory,
+simplified biochemical amplification layer rather than a fully validated Yaniv
+biochemical signaling model.
+
+\end{document}
