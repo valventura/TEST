@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{array}
+
+\title{Audit Map for the Extended Maltsev--Lakatta 2009 SANC Model}
+\author{Prepared from the cleaned 5.19.2026 model folder}
+\date{May 19, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Purpose}
+
+This document explains the cleaned MATLAB model files copied into the
+\texttt{5.19.2026} folder. The goal is to separate the original Maltsev--Lakatta
+2009 model from the January 2026 extension requested in Victor's email.
+
+The clean folder contains:
+
+\begin{itemize}
+  \item \texttt{original\_Maltsev2009ODE\_2009.m}: original 29-state ODE file.
+  \item \texttt{original\_runMaltsev\_2009.m}: original parameter/run file.
+  \item \texttt{Maltsev2009ODE.m}: extended ODE file from the Jan. 9, 2026 implementation.
+  \item \texttt{runMaltsev.m}: extended parameter/run file from the Jan. 9, 2026 implementation.
+  \item \texttt{test\_new\_mechanisms.m}: test script for the four new mechanisms.
+  \item \texttt{calculate\_firing\_rate.m}: helper for estimating spontaneous rate from voltage peaks.
+  \item \texttt{victor\_original\_request\_2026-01-09.txt}: copied text of the request being answered.
+\end{itemize}
+
+\section{How this fits with the emails}
+
+\subsection{Original code provenance}
+
+The email chain in the older \texttt{1.1.2026} folder indicates that Victor
+created the original Maltsev model in Delphi and that a MATLAB implementation
+was circulated later. The original MATLAB files in this project are:
+
+\begin{itemize}
+  \item \texttt{1.1.2026/Maltsev2009ODE.m}
+  \item \texttt{1.1.2026/runMaltsev.m}
+\end{itemize}
+
+Those files implement the basal firing model from Maltsev and Lakatta 2009.
+They contain 29 ODE state variables.
+
+\subsection{Victor's first January 2026 request}
+
+Victor asked to explore four ``new players'' absent from the simple common-pool
+Maltsev--Lakatta 2009 model:
+
+\begin{enumerate}
+  \item store-operated channels,
+  \item IP3 receptors,
+  \item Ca-activated K channels,
+  \item mechano-sensitive channels, especially fast PIEZO channels.
+\end{enumerate}
+
+The Jan. 9 implementation in this folder directly addresses that request. It
+adds one current or flux for each requested player.
+
+\subsection{Your Jan. 9 reply and Victor's follow-up}
+
+Your reply to Victor said that all four players had been implemented, but that
+the direct IP3R implementation alone gave too small an effect unless IP3R was
+linked to Ca-stimulated adenylyl cyclase, cAMP, and PKA signaling.
+
+Victor's follow-up then said that, if the AC pathway is implemented, the RyR
+pathway may also need to be updated similarly, and he pointed toward Yaniv-style
+biochemical signaling and the 2013 JMCC analyses.
+
+Therefore, the Jan. 9 extended model has two layers:
+
+\begin{itemize}
+  \item the requested four-player layer: SOCE, IP3R, SK, and PIEZO;
+  \item an exploratory biochemical amplification layer: IP3R/CaM to AC1/AC8,
+        cAMP, PKA, and phosphorylation effects on PLB/SERCA, RyR, ICaL, and If.
+\end{itemize}
+
+The second layer goes beyond the original four-player request, but it is not
+unmotivated. It is the follow-up needed to make the IP3R effect match the
+direction and magnitude discussed in the emails.
+
+\section{State-vector map}
+
+\subsection{Original model}
+
+The original model has 29 ODE states:
+
+\[
+\mathbf{y}_{\mathrm{orig}} =
+\left[
+\begin{array}{cccccccc}
+Cai & Casub & CajSR & CanSR & fTC & fTMC & fTMM & fCMi \\
+fCMs & fCQ & R & O & I & RI & V_m & d_L \\
+f_L & f_{Ca} & pa_F & pa_S & pi & n & y & d_T \\
+f_T & q & r & qa & qi
+\end{array}
+\right]^T .
+\]
+
+These states are retained unchanged in the extended model.
+
+\subsection{Extended model}
+
+The extended Jan. 9 model has 31 ODE states:
+
+\[
+\mathbf{y}_{\mathrm{ext}} =
+\left[
+\mathbf{y}_{\mathrm{orig}},
+cAMP_{IP3},
+PKA_{IP3}
+\right]^T .
+\]
+
+The four requested mechanisms themselves are algebraic additions to currents or
+fluxes. The only new dynamic states are the two signaling variables:
+
+\begin{align}
+y_{30} &= cAMP_{IP3}, \\
+y_{31} &= PKA_{IP3}.
+\end{align}
+
+\section{Added mechanisms}
+
+\subsection{Store-operated Ca entry}
+
+Store-operated Ca entry is implemented as a nonselective cation current activated
+by network SR depletion:
+
+\begin{align}
+A_{SOCE} &=
+\frac{K_{d,SOCE}^{n_{SOCE}}}{CanSR^{n_{SOCE}} + K_{d,SOCE}^{n_{SOCE}}}, \\
+I_{SOCE} &= C_m g_{SOCE} A_{SOCE}(V_m - E_{SOCE}).
+\end{align}
+
+This makes SOCE small when the SR is normally loaded and larger when \texttt{CanSR}
+falls. In the test script, SOCE is evaluated by reducing SERCA to 30 percent and
+then comparing active SOCE against \texttt{gSOCE = 0}.
+
+\subsection{IP3 receptor Ca release}
+
+IP3R release is implemented as a second SR Ca-release flux parallel to RyR release:
+
+\begin{align}
+A_{IP3} &=
+\frac{IP3^{n_{IP3}}}{IP3^{n_{IP3}} + K_{d,IP3}^{n_{IP3}}}, \\
+A_{Ca,IP3} &=
+\frac{Casub^2}{Casub^2 + K_{m,IP3Ca}^2}, \\
+I_{Ca,IP3} &=
+\frac{k_{i,IP3Ca}^2}{Casub^2 + k_{i,IP3Ca}^2}, \\
+J_{IP3rel} &=
+k_{IP3} A_{IP3} A_{Ca,IP3} I_{Ca,IP3} (CajSR - Casub).
+\end{align}
+
+The Ca activation threshold was raised in the Jan. 9 work to avoid continuous
+diastolic SR leak. That change is important because the first direct IP3R
+implementation could slow the model by draining SR Ca.
+
+\subsection{Ca-activated K current}
+
+The Ca-activated K channel is implemented as an SK-type current:
+
+\begin{align}
+A_{SK} &=
+\frac{Casub^{n_{SK}}}{Casub^{n_{SK}} + K_{m,SK}^{n_{SK}}}, \\
+I_{SK} &= C_m g_{SK} A_{SK}(V_m - E_K).
+\end{align}
+
+This is the implementation of Victor's ``Ca-activated K channels'' request.
+It is not a full panel of SK, IK, and BK channel subtypes. It is a first-pass
+Ca-activated K current in the common-pool model.
+
+\subsection{PIEZO-like mechanosensitive current}
+
+The mechanosensitive channel is implemented as a PIEZO-like nonselective cation
+current:
+
+\begin{align}
+A_{PIEZO} &=
+\begin{cases}
+\dfrac{(stretch - 1)^{n_{stretch}}}
+{(stretch - 1)^{n_{stretch}} + (K_{stretch} - 1)^{n_{stretch}}},
+& stretch > 1, \\
+0, & stretch \le 1,
+\end{cases} \\
+I_{PIEZO} &= C_m g_{PIEZO} A_{PIEZO}(V_m - E_{PIEZO}).
+\end{align}
+
+This addresses Victor's emphasis on fast beat-to-beat mechanosensitive channels,
+especially PIEZO. Other mechanosensitive families mentioned in the email, such
+as TREK/TRAAK, BK, TRP, VRAC, and SWELL1, are not separately implemented in this
+clean Jan. 9 model.
+
+\section{Biochemical amplification layer}
+
+The direct IP3R flux alone was not enough to reproduce the literature-scale
+positive chronotropic effect. The model therefore includes a simplified
+IP3/CaM/AC/cAMP/PKA pathway:
+
+\begin{align}
+A_{CaM} &=
+\frac{Casub^{n_{CaM}}}{Casub^{n_{CaM}} + K_{m,CaM}^{n_{CaM}}}, \\
+AC_{IP3} &=
+k_{AC} A_{IP3}
+\frac{A_{CaM}^{n_{AC}}}{A_{CaM}^{n_{AC}} + K_{m,AC}^{n_{AC}}}, \\
+\frac{d cAMP_{IP3}}{dt} &=
+AC_{IP3} -
+\frac{k_{PDE} cAMP_{IP3}}{cAMP_{IP3} + K_{m,PDE}}, \\
+PKA_{\infty} &=
+\frac{cAMP_{IP3}^{n_{PKA}}}
+{cAMP_{IP3}^{n_{PKA}} + K_{m,PKA}^{n_{PKA}}}, \\
+\frac{d PKA_{IP3}}{dt} &=
+k_{PKA,on}(PKA_{\infty} - PKA_{IP3}).
+\end{align}
+
+PKA then changes target strengths through simple fold-change factors:
+
+\begin{align}
+F_{PLB} &= 1 + (PLB_{\max} - 1)PKA_{IP3}, \\
+F_{RyR} &= 1 + (RyR_{\max} - 1)PKA_{IP3}, \\
+F_{CaL} &= 1 + (ICaL_{\max} - 1)PKA_{IP3}, \\
+F_{If}  &= 1 + (If_{\max} - 1)PKA_{IP3}.
+\end{align}
+
+These factors are applied as:
+
+\begin{align}
+Pup_{\mathrm{enhanced}} &= Pup \cdot F_{PLB}, \\
+k_{s,\mathrm{enhanced}} &= k_s \cdot F_{RyR}, \\
+g_{CaL,\mathrm{enhanced}} &= g_{CaL} \cdot F_{CaL}, \\
+g_{If,\mathrm{enhanced}} &= g_{If} \cdot F_{If}.
+\end{align}
+
+The If activation midpoint is also shifted:
+
+\[
+V_{If,1/2}^{\mathrm{shifted}} = V_{If,1/2} + 5\,cAMP_{IP3}.
+\]
+
+\section{Where the new terms enter the original model}
+
+\subsection{Subspace Ca}
+
+The original subspace Ca equation receives RyR release and membrane Ca currents.
+The extended model adds IP3R release and assumes a fractional Ca contribution
+from SOCE and PIEZO:
+
+\[
+\frac{d Casub}{dt}
+=
+(J_{SRCarel} + J_{IP3rel})\frac{V_{jSR}}{V_{sub}}
+-
+\frac{
+I_{CaL}+I_{CaT}+I_{bCa}-2I_{NCX}-0.4I_{SOCE}-0.4I_{PIEZO}
+}{2FV_{sub}}
+-
+\left(J_{Ca,diff}+CM_{tot}\frac{dfCMs}{dt}\right).
+\]
+
+\subsection{Junctional SR Ca}
+
+IP3R release depletes junctional SR Ca in parallel with RyR release:
+
+\[
+\frac{d CajSR}{dt}
+=
+J_{tr} - (J_{SRCarel}+J_{IP3rel}) - CQ_{tot}\frac{dfCQ}{dt}.
+\]
+
+\subsection{Membrane voltage}
+
+The three new membrane currents are added directly to the voltage equation:
+
+\[
+\frac{dV_m}{dt}
+=
+\frac{-1}{C_m}
+\left(
+I_{CaL}+I_{CaT}+I_f+I_{st}+I_{Kr}+I_{Ks}+I_{to}+I_{sus}
++I_{NaK}+I_{NCX}+I_{bCa}+I_{bNa}
++I_{SOCE}+I_{SK}+I_{PIEZO}
+\right).
+\]
+
+\section{Test script logic}
+
+\texttt{test\_new\_mechanisms.m} runs five main conditions:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth}
+                >{\raggedright\arraybackslash}p{0.34\linewidth}
+                >{\raggedright\arraybackslash}p{0.30\linewidth}}
+\toprule
+Condition & Parameter change & Intended interpretation \\
+\midrule
+Baseline & Default extended parameters & Reference spontaneous rate. \\
+SK block & \texttt{gSK = 0} & Apamin-like Ca-activated K block. \\
+IP3 stimulation & \texttt{IP3 = 0.01 mM} & Tests IP3R plus AC/cAMP/PKA amplification. \\
+SOCE stress & \texttt{Pup = 0.3*Pup} & Tests SOCE under SR depletion. \\
+Stretch & \texttt{stretch = 1.15} & Tests PIEZO-like mechanosensitive activation. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script writes:
+
+\begin{itemize}
+  \item \texttt{raw\_measurements.txt}
+  \item \texttt{test\_new\_mechanisms.png}
+  \item \texttt{bar\_graph\_comparison.png}
+\end{itemize}
+
+\section{Interpretation boundaries}
+
+The clean Jan. 9 model can be described as:
+
+\begin{quote}
+``A first-pass extension of the Maltsev--Lakatta 2009 common-pool SANC model
+that adds the four requested emerging players: SOCE, IP3R-mediated SR Ca release,
+a Ca-activated K current, and a PIEZO-like stretch-activated current. To reproduce
+the expected IP3R acceleration magnitude, the model also adds an exploratory
+two-state cAMP/PKA signaling module downstream of IP3R/CaM/AC.''
+\end{quote}
+
+It should not yet be described as:
+
+\begin{itemize}
+  \item a complete Yaniv biochemical signaling model,
+  \item a complete autonomic regulation model,
+  \item a full mechanosensitive channel panel,
+  \item a publication-final parameterized model.
+\end{itemize}
+
+\section{Validation still needed}
+
+Before using the model for final claims, the following should be rerun and
+documented from a clean MATLAB session:
+
+\begin{enumerate}
+  \item Fresh execution of \texttt{test\_new\_mechanisms.m}.
+  \item SOCE active versus SOCE blocked under identical SERCA depletion.
+  \item IP3 dose-response with and without AC/PKA coupling.
+  \item SK conductance sweep and apamin comparison.
+  \item PIEZO stretch-response with and without \texttt{gPIEZO}.
+  \item Sensitivity of the IP3/cAMP/PKA parameters, especially cAMP magnitude.
+\end{enumerate}
+
+\section{Bottom line}
+
+The Jan. 9 implementation answers Victor's first request and also begins the
+AC/cAMP/PKA extension that became relevant in your Jan. 9 email reply and
+Victor's follow-up. The clean \texttt{5.19.2026} folder should be treated as the
+canonical minimal handoff for that stage of the project.
+
+\end{document}

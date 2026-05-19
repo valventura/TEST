@@ -1,0 +1,121 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue}
+
+\title{SK-only Sensitivity Analysis in the Extended Rabbit SANC Model}
+\author{Generated from the 5.19.2026 model folder}
+\date{May 19, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Purpose}
+This report isolates the newly implemented Ca-activated K current from the other new players in the extended Maltsev--Lakatta rabbit sinoatrial node cell (SANC) model. Store-operated Ca entry, PIEZO/stretch current, IP3 receptor release, and IP3--AC/cAMP/PKA amplification were disabled so that the only new mechanism varied was SK-like Ca-activated K current.
+
+\section{Implementation Tested}
+The SK current is represented as an apamin-sensitive SK1--3-like current:
+\begin{equation}
+I_{SK} = C_m g_{SK} A_{SK}(V_m - E_K),
+\end{equation}
+with Ca-dependent activation
+\begin{equation}
+A_{SK} = \frac{[Ca_{sub}]^{n_{SK}}}{[Ca_{sub}]^{n_{SK}} + K_{m,SK}^{n_{SK}}}.
+\end{equation}
+Thus, SK is not voltage-gated. Its gate depends on subspace Ca, but current amplitude is voltage dependent through the potassium driving force \((V_m-E_K)\).
+
+The isolated simulation used:
+\begin{align*}
+g_{SOCE} &= 0, & g_{PIEZO} &= 0, & IP3 &= 0, & k_{IP3} &= 0, & k_{AC} &= 0.
+\end{align*}
+
+\section{Software and Model Dependencies Added}
+No new external numerical solver dependency was required for the MATLAB model. The simulation used MATLAB's built-in \texttt{ode15s}. The SK-only analysis script uses a local peak detector rather than relying on \texttt{findpeaks}, so the sensitivity analysis itself does not require the Signal Processing Toolbox.
+
+For the Delphi spatial SANC\_CRU\_EachRyR implementation, the SK dependency chain is:
+\begin{itemize}
+  \item \texttt{parameters.pas}: adds \texttt{SK\_current\_apply}, \texttt{gSK}, \texttt{KmSK}, \texttt{nSK}, and \texttt{ISK}.
+  \item \texttt{uParams.pas}/\texttt{uParams.dfm}: adds user-interface controls for enabling SK and setting \texttt{gSK}, \texttt{KmSK}, and \texttt{nSK}.
+  \item \texttt{uSANCmodel.pas}: reads UI values, computes mean subspace Ca, evaluates \texttt{find\_ISK}, and adds \texttt{ISK} to the total membrane current.
+  \item \texttt{uCheck.pas}: writes SK settings to the model parameter log.
+\end{itemize}
+
+\section{Literature Logic}
+The literature-supported validation logic is pharmacological: apamin-sensitive SK current should alter rabbit SAN/SANC pacemaking. The model follows this by letting SK block be represented by \(g_{SK}=0\), and by testing whether increasing \(g_{SK}\) produces a coherent change in rate and AP morphology. Apamin is treated as the primary SK1--3 validation anchor. SK4/KCa3.1 pharmacology, such as TRAM-34 or clotrimazole, should not be used to fit this SK1--3-like \(g_{SK}\) unless a separate SK4 current is added.
+
+\section{Rate Results}
+\begin{table}[H]
+\centering
+\caption{SK-only rate sensitivity. Percent change is relative to \(g_{SK}=0\).}
+\begin{tabular}{rrrrrr}
+\toprule
+\(g_{SK}\) & Rate & Change & Cycle length & MDP & Peak \(V_m\) \\
+(nS/pF) & (bpm) & (\%) & (ms) & (mV) & (mV) \\
+\midrule
+0.0000 & 180.402 & +0.000 & 332.590 & -62.818 & 13.062 \\
+0.0040 & 184.164 & +2.085 & 325.796 & -62.294 & 11.395 \\
+0.0080 & 187.323 & +3.837 & 320.302 & -61.662 & 9.679 \\
+0.0120 & 189.625 & +5.112 & 316.414 & -60.904 & 7.854 \\
+0.0160 & 190.960 & +5.853 & 314.201 & -59.998 & 5.842 \\
+0.0200 & 190.910 & +5.825 & 314.283 & -58.918 & 3.532 \\
+0.0240 & 188.874 & +4.696 & 317.672 & -57.535 & 0.515 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phase-specific Changes}
+The main rate acceleration occurs during the cycle-timing and repolarization/reset phases rather than by increasing AP amplitude. As \(g_{SK}\) increases, the cycle length shortens up to approximately \(g_{SK}=0.016\)--0.020 nS/pF. At the same time, peak \(V_m\), AP amplitude, peak subspace Ca, and Ca amplitude decline. Therefore, moderate SK can accelerate the next beat by improving repolarization/reset timing, but excessive SK begins to degrade the AP and Ca waveform.
+
+\begin{table}[H]
+\centering
+\caption{Phase metrics from the final analyzed cycle.}
+\begin{tabular}{rrrrrr}
+\toprule
+\(g_{SK}\) & AP amp. & DD slope & DD to -40 mV & Peak \(Ca_{sub}\) & Ca amp. \\
+(nS/pF) & (mV) & (mV/ms) & (ms) & (mM) & (mM) \\
+\midrule
+0.0000 & 75.870 & 0.1734 & 137.341 & 0.000455 & 0.000309 \\
+0.0040 & 73.687 & 0.1739 & 134.690 & 0.000443 & 0.000301 \\
+0.0080 & 71.327 & 0.1705 & 132.667 & 0.000432 & 0.000292 \\
+0.0120 & 68.735 & 0.1692 & 131.931 & 0.000421 & 0.000284 \\
+0.0160 & 65.793 & 0.1642 & 126.117 & 0.000410 & 0.000275 \\
+0.0200 & 62.413 & 0.1596 & 133.018 & 0.000397 & 0.000264 \\
+0.0240 & 58.025 & 0.1478 & 122.306 & 0.000381 & 0.000249 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Figures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{sk_only_sensitivity_summary.png}
+\caption{Summary of SK-only firing rate, cycle length, voltage traces, and MDP.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{sk_only_phase_metrics.png}
+\caption{Phase-specific metrics showing rate, cycle length, late diastolic slope, voltage extrema, AP amplitude, and subspace Ca changes.}
+\end{figure}
+
+\section{Interpretation}
+The isolated SK result is directionally reasonable for rabbit SANC validation: blocking SK by setting \(g_{SK}=0\) slows the model relative to moderate SK expression. Although SK is an outward K current, the pacemaker interpretation is not simply ``more outward current equals slower rate.'' In this model, moderate SK helps repolarization/reset, shortens the cycle, and increases rate. At higher conductance, AP peak and Ca amplitude are suppressed, so the effect rolls over.
+
+The clearest exploratory range is \(g_{SK}=0.004\)--0.012 nS/pF. The default \(g_{SK}=0.008\) nS/pF remains a reasonable starting value because it produces a visible but not catastrophic rate change and preserves AP morphology better than the highest conductance values.
+
+\section{References}
+\begin{enumerate}
+  \item Chen W-T et al. Apamin modulates electrophysiological characteristics of the pulmonary vein and the Sinoatrial Node. \textit{European Journal of Clinical Investigation}. 2013;43:957--963. doi: 10.1111/eci.12125.
+  \item Bitay G et al. The inhibition of the small-conductance Ca2+-activated potassium channels decreases the sinus node pacemaking during beta-adrenergic activation. \textit{Pharmaceuticals}. 2022. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8948633/}
+  \item Yu C-C, Ai T, Weiss JN, Chen P-S. Apamin does not inhibit human cardiac Na+ current, L-type Ca2+ current or other major K+ currents. \textit{PLOS ONE}. 2014. doi: 10.1371/journal.pone.0096691.
+  \item Haron-Khun S et al. SK4 K+ channels are therapeutic targets for the treatment of cardiac arrhythmias. \textit{EMBO Molecular Medicine}. 2017. doi: 10.15252/emmm.201606937.
+\end{enumerate}
+
+\end{document}
