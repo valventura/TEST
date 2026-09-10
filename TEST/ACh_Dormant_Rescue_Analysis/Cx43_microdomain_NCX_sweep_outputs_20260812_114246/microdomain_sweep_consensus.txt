@@ -1,0 +1,29 @@
+Cx43 stochastic microdomain-NCX gain/cap sweep consensus
+Generated 12-Aug-2026 12:17:19
+
+Full phenotype arm only: Cm scale 0.8152, active release-site scale 0.820, whole-cell kNCX unchanged.
+Microdomain scales tested: 1.431, 2, 3
+Local NCX kick clips tested: 12 pA
+Event-payload scales tested: 1.5
+Release-flux scales tested: 1.15, 1.3
+Seeds per condition: 10
+Target event frequency: 17.35 events/s proxy.
+Target LCR signal mass ratio: 1.496 (12671 / 8469).
+Target LCR period: 276.5 ms; this proxy tracks mean APFI as the cycle constraint.
+
+Baseline: mean APFI 308.61 +/- 0.34 ms, SD(APFI) 16.49 +/- 1.89 ms, events/s 17.91 +/- 0.81, peak release 0.3322 +/- 0.0002.
+
+Highest APFI variability condition: Full microNCX 3, clip 12 pA, payload 1.5, release 1.3, SD ratio 1.245, release ratio 1.491, event-frequency ratio 0.983, mean-APFI ratio 0.928, local-NCX-kick ratio 1.462.
+Best constraint score condition: Full microNCX 3, clip 12 pA, payload 1.5, release 1.3, passed 4/4 constraints, SD ratio 1.245, release ratio 1.491, event-frequency ratio 0.983, mean-APFI ratio 0.928.
+
+Condition-by-condition phenotype calls:
+- Full microNCX 1.431, clip 12 pA, payload 1.5, release 1.15: SD ratio 1.053 (fails), release ratio 1.319 (passes), event frequency ratio 0.983 (passes), mean APFI ratio 0.928 (passes), peak local-NCX-kick -11.74 pA.
+- Full microNCX 1.431, clip 12 pA, payload 1.5, release 1.3: SD ratio 1.083 (fails), release ratio 1.491 (passes), event frequency ratio 0.983 (passes), mean APFI ratio 0.928 (passes), peak local-NCX-kick -11.74 pA.
+- Full microNCX 2, clip 12 pA, payload 1.5, release 1.15: SD ratio 1.127 (passes), release ratio 1.319 (passes), event frequency ratio 0.983 (passes), mean APFI ratio 0.928 (passes), peak local-NCX-kick -12.00 pA.
+- Full microNCX 2, clip 12 pA, payload 1.5, release 1.3: SD ratio 1.154 (passes), release ratio 1.491 (passes), event frequency ratio 0.983 (passes), mean APFI ratio 0.928 (passes), peak local-NCX-kick -12.00 pA.
+- Full microNCX 3, clip 12 pA, payload 1.5, release 1.15: SD ratio 1.223 (passes), release ratio 1.319 (passes), event frequency ratio 0.983 (passes), mean APFI ratio 0.928 (passes), peak local-NCX-kick -12.00 pA.
+- Full microNCX 3, clip 12 pA, payload 1.5, release 1.3: SD ratio 1.245 (passes), release ratio 1.491 (passes), event frequency ratio 0.983 (passes), mean APFI ratio 0.928 (passes), peak local-NCX-kick -12.00 pA.
+
+Consensus on stronger microdomain coupling:
+At least one stronger local-coupling condition satisfies the full proxy phenotype. The lowest-scale passing condition was Full microNCX 2, clip 12 pA, payload 1.5, release 1.15: SD ratio 1.127, release ratio 1.319, event-frequency ratio 0.983, mean-APFI ratio 0.928.
+Interpretation: the model supports the microdomain theory only if local RyR-to-NCX coupling is stronger or less clipped than the measured-density scaling alone.

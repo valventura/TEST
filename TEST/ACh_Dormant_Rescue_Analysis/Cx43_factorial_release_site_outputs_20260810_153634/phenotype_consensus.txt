@@ -1,0 +1,26 @@
+Cx43 stochastic factorial release-site consensus
+Generated 10-Aug-2026 16:14:44
+
+Assumed active release-site scale for RyR-site factor: 0.820
+Reason: Figure 2F absolute values were not available locally; prior context bounds r between 0.699 and 1.0 and uses r=0.80-0.85 scenarios.
+Seeds per condition: 10
+Target event frequency: 17.35 events/s proxy.
+Target LCR signal mass ratio: 1.496 (12671 / 8469).
+Target LCR period: 276.5 ms, but this proxy model does not directly simulate LCR period; mean APFI is tracked as the cycle constraint.
+
+Baseline: mean APFI 308.47 +/- 0.41 ms, SD(APFI) 17.01 +/- 2.11 ms, events/s 17.11 +/- 1.31, peak release 0.3321 +/- 0.0003.
+
+Highest APFI variability condition: Baseline, SD ratio 1.000, peak-release ratio 1.000, event-frequency ratio 1.000, mean-APFI ratio 1.000.
+
+Condition-by-condition phenotype calls:
+- Baseline: SD ratio 1.000 (fails), release ratio 1.000 (fails), event frequency ratio 1.000 (passes), mean APFI ratio 1.000 (passes).
+- Cm only: SD ratio 0.909 (fails), release ratio 1.147 (fails), event frequency ratio 0.971 (passes), mean APFI ratio 0.929 (passes).
+- NCX only: SD ratio 0.782 (fails), release ratio 1.297 (fails), event frequency ratio 1.003 (passes), mean APFI ratio 1.001 (passes).
+- RyR-site only: SD ratio 0.986 (fails), release ratio 1.000 (fails), event frequency ratio 0.996 (passes), mean APFI ratio 1.000 (passes).
+- Cm + NCX: SD ratio 0.671 (fails), release ratio 1.459 (passes), event frequency ratio 0.990 (passes), mean APFI ratio 0.934 (passes).
+- Cm + RyR-site: SD ratio 0.889 (fails), release ratio 1.147 (fails), event frequency ratio 1.021 (passes), mean APFI ratio 0.929 (passes).
+- NCX + RyR-site: SD ratio 0.752 (fails), release ratio 1.297 (fails), event frequency ratio 0.994 (passes), mean APFI ratio 1.001 (passes).
+- Cm + NCX + RyR-site: SD ratio 0.628 (fails), release ratio 1.459 (passes), event frequency ratio 0.980 (passes), mean APFI ratio 0.934 (passes).
+
+Consensus on current phenotype:
+The full Cm + NCX + RyR-site condition still does not satisfy all constraints simultaneously. Current model consensus: this proxy layer is not sufficient to prove the paper mechanism without further spatial/recruitment or SR-load mechanisms.

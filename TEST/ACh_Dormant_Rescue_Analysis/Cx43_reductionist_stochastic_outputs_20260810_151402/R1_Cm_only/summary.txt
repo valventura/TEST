@@ -1,0 +1,28 @@
+Cm only (R1_Cm_only)
+Cm = 20.40349164 pF
+CmVoltageScale = 0.81523685
+Voltage denominator Cm = 16.63367836 pF
+kNCX = 187.50000000
+Mean APFI = 286.00018027 ms
+SD APFI = 12.84784023 ms
+CV APFI = 4.49224900 %
+Rate = 209.79007756 bpm
+APFIs analyzed = 48
+Mean Casub = 512.49510430 nM
+Peak Casub = 3367.18968140 nM
+Mean jSRCarel proxy = 0.0299217104175 mM/ms
+Peak jSRCarel proxy = 0.380947786798 mM/ms
+Mean INCX = -8.84547485797 pA
+Peak inward INCX = -77.5502730787 pA
+Mean common-pool INCX = -8.86162764764 pA
+Mean extra stochastic INCX = 0.016152789668 pA
+Peak extra inward stochastic INCX = -10.2091360757 pA
+Stochastic CRU enabled = 1
+Stochastic CRU events analyzed = 371
+Stochastic CRU events/s = 26.50000000
+Mean stochastic active payload = 14.24625054 RyR-weighted units
+Mean stochastic release multiplier = 1.02213288
+SD stochastic release multiplier = 0.70959520
+CRUs = 5221
+RyRs = 80071
+Note: Grouped stochastic CRU layer: release and local NCX are event-driven deviations around the common-pool mean.

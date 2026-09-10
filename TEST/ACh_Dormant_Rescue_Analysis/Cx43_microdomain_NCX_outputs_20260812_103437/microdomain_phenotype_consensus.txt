@@ -1,0 +1,28 @@
+Cx43 stochastic microdomain-NCX consensus
+Generated 12-Aug-2026 11:18:48
+
+Active release-site scale for RyR-site factor: 0.820
+Microdomain NCX local-kick scale: 1.431
+Whole-cell kNCX is unchanged except in the explicit global-NCX comparison arm.
+Seeds per condition: 10
+Target event frequency: 17.35 events/s proxy.
+Target LCR signal mass ratio: 1.496 (12671 / 8469).
+Target LCR period: 276.5 ms, but this proxy model does not directly simulate LCR period; mean APFI is tracked as the cycle constraint.
+
+Baseline: mean APFI 308.51 +/- 0.45 ms, SD(APFI) 16.21 +/- 2.09 ms, events/s 17.11 +/- 1.31, peak release 0.3321 +/- 0.0003.
+
+Highest APFI variability condition: MicroNCX only, SD ratio 1.052, peak-release ratio 1.000, event-frequency ratio 1.000, mean-APFI ratio 1.000, local-NCX-kick ratio 1.315.
+
+Condition-by-condition phenotype calls:
+- Baseline: SD ratio 1.000 (fails), release ratio 1.000 (fails), event frequency ratio 1.000 (passes), mean APFI ratio 1.000 (passes), local-NCX-kick ratio 1.000.
+- Cm only: SD ratio 0.917 (fails), release ratio 1.147 (fails), event frequency ratio 0.971 (passes), mean APFI ratio 0.929 (passes), local-NCX-kick ratio 1.046.
+- RyR-site only: SD ratio 0.993 (fails), release ratio 1.000 (fails), event frequency ratio 0.996 (passes), mean APFI ratio 1.000 (passes), local-NCX-kick ratio 0.995.
+- MicroNCX only: SD ratio 1.052 (fails), release ratio 1.000 (fails), event frequency ratio 1.000 (passes), mean APFI ratio 1.000 (passes), local-NCX-kick ratio 1.315.
+- Cm + RyR-site: SD ratio 0.900 (fails), release ratio 1.147 (fails), event frequency ratio 1.021 (passes), mean APFI ratio 0.929 (passes), local-NCX-kick ratio 0.947.
+- Cm + MicroNCX: SD ratio 0.973 (fails), release ratio 1.147 (fails), event frequency ratio 0.971 (passes), mean APFI ratio 0.929 (passes), local-NCX-kick ratio 1.370.
+- RyR-site + MicroNCX: SD ratio 1.052 (fails), release ratio 1.000 (fails), event frequency ratio 0.996 (passes), mean APFI ratio 1.000 (passes), local-NCX-kick ratio 1.378.
+- Cm + RyR-site + MicroNCX: SD ratio 0.953 (fails), release ratio 1.147 (fails), event frequency ratio 1.021 (passes), mean APFI ratio 0.929 (passes), local-NCX-kick ratio 1.288.
+- Cm + global NCX + RyR-site: SD ratio 0.627 (fails), release ratio 1.459 (passes), event frequency ratio 0.980 (passes), mean APFI ratio 0.934 (passes), local-NCX-kick ratio 1.336.
+
+Consensus on microdomain phenotype:
+The Cm + RyR-site + microdomain-NCX condition still does not satisfy all constraints simultaneously. Current model consensus: this microdomain proxy is not sufficient at the tested coupling gain.

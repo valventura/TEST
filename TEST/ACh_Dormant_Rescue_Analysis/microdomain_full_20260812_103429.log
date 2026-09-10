@@ -1,0 +1,112 @@
+Loading baseline parameters from runMaltsev_extended.m...
+
+[R0_baseline] Drive: CmScale=1.0000 globalNCX=1.0000 activeSiteScale=1.0000 microNCX=1.0000
+[R0_baseline] seed 1/10: APFI SD 15.149 ms, events/s 15.86, peak extra NCX -6.40 pA
+[R0_baseline] seed 2/10: APFI SD 16.870 ms, events/s 17.43, peak extra NCX -8.83 pA
+[R0_baseline] seed 3/10: APFI SD 19.074 ms, events/s 15.50, peak extra NCX -6.58 pA
+[R0_baseline] seed 4/10: APFI SD 15.749 ms, events/s 16.57, peak extra NCX -5.35 pA
+[R0_baseline] seed 5/10: APFI SD 14.390 ms, events/s 17.79, peak extra NCX -5.74 pA
+[R0_baseline] seed 6/10: APFI SD 15.984 ms, events/s 18.21, peak extra NCX -10.02 pA
+[R0_baseline] seed 7/10: APFI SD 13.171 ms, events/s 17.79, peak extra NCX -8.52 pA
+[R0_baseline] seed 8/10: APFI SD 14.264 ms, events/s 15.93, peak extra NCX -4.36 pA
+[R0_baseline] seed 9/10: APFI SD 18.718 ms, events/s 16.36, peak extra NCX -11.87 pA
+[R0_baseline] seed 10/10: APFI SD 18.762 ms, events/s 19.71, peak extra NCX -8.90 pA
+
+[R1_Cm_only] Drive: CmScale=0.8152 globalNCX=1.0000 activeSiteScale=1.0000 microNCX=1.0000
+[R1_Cm_only] seed 1/10: APFI SD 17.619 ms, events/s 16.00, peak extra NCX -11.38 pA
+[R1_Cm_only] seed 2/10: APFI SD 17.859 ms, events/s 16.50, peak extra NCX -5.60 pA
+[R1_Cm_only] seed 3/10: APFI SD 10.985 ms, events/s 15.14, peak extra NCX -10.34 pA
+[R1_Cm_only] seed 4/10: APFI SD 14.992 ms, events/s 15.64, peak extra NCX -9.34 pA
+[R1_Cm_only] seed 5/10: APFI SD 12.832 ms, events/s 16.71, peak extra NCX -4.94 pA
+[R1_Cm_only] seed 6/10: APFI SD 14.149 ms, events/s 18.14, peak extra NCX -8.97 pA
+[R1_Cm_only] seed 7/10: APFI SD 17.329 ms, events/s 16.36, peak extra NCX -7.24 pA
+[R1_Cm_only] seed 8/10: APFI SD 16.397 ms, events/s 17.36, peak extra NCX -7.41 pA
+[R1_Cm_only] seed 9/10: APFI SD 12.080 ms, events/s 16.93, peak extra NCX -6.19 pA
+[R1_Cm_only] seed 10/10: APFI SD 14.395 ms, events/s 17.43, peak extra NCX -8.66 pA
+
+[R2_RyRsite_only] Drive: CmScale=1.0000 globalNCX=1.0000 activeSiteScale=0.8200 microNCX=1.0000
+[R2_RyRsite_only] seed 1/10: APFI SD 16.703 ms, events/s 17.00, peak extra NCX -7.90 pA
+[R2_RyRsite_only] seed 2/10: APFI SD 18.119 ms, events/s 17.07, peak extra NCX -8.87 pA
+[R2_RyRsite_only] seed 3/10: APFI SD 18.723 ms, events/s 15.07, peak extra NCX -6.28 pA
+[R2_RyRsite_only] seed 4/10: APFI SD 14.704 ms, events/s 17.57, peak extra NCX -6.83 pA
+[R2_RyRsite_only] seed 5/10: APFI SD 11.751 ms, events/s 18.14, peak extra NCX -8.99 pA
+[R2_RyRsite_only] seed 6/10: APFI SD 15.779 ms, events/s 18.93, peak extra NCX -9.02 pA
+[R2_RyRsite_only] seed 7/10: APFI SD 15.777 ms, events/s 15.43, peak extra NCX -6.04 pA
+[R2_RyRsite_only] seed 8/10: APFI SD 18.316 ms, events/s 16.79, peak extra NCX -6.61 pA
+[R2_RyRsite_only] seed 9/10: APFI SD 11.742 ms, events/s 15.79, peak extra NCX -6.49 pA
+[R2_RyRsite_only] seed 10/10: APFI SD 19.400 ms, events/s 18.71, peak extra NCX -9.14 pA
+
+[R3_microNCX_only] Drive: CmScale=1.0000 globalNCX=1.0000 activeSiteScale=1.0000 microNCX=1.4314
+[R3_microNCX_only] seed 1/10: APFI SD 15.851 ms, events/s 15.86, peak extra NCX -9.16 pA
+[R3_microNCX_only] seed 2/10: APFI SD 17.654 ms, events/s 17.43, peak extra NCX -12.00 pA
+[R3_microNCX_only] seed 3/10: APFI SD 20.388 ms, events/s 15.50, peak extra NCX -9.42 pA
+[R3_microNCX_only] seed 4/10: APFI SD 16.879 ms, events/s 16.57, peak extra NCX -7.65 pA
+[R3_microNCX_only] seed 5/10: APFI SD 14.931 ms, events/s 17.79, peak extra NCX -8.22 pA
+[R3_microNCX_only] seed 6/10: APFI SD 16.679 ms, events/s 18.21, peak extra NCX -12.00 pA
+[R3_microNCX_only] seed 7/10: APFI SD 13.969 ms, events/s 17.79, peak extra NCX -12.00 pA
+[R3_microNCX_only] seed 8/10: APFI SD 14.813 ms, events/s 15.93, peak extra NCX -6.24 pA
+[R3_microNCX_only] seed 9/10: APFI SD 19.629 ms, events/s 16.36, peak extra NCX -12.00 pA
+[R3_microNCX_only] seed 10/10: APFI SD 19.769 ms, events/s 19.71, peak extra NCX -12.00 pA
+
+[R4_Cm_RyRsite] Drive: CmScale=0.8152 globalNCX=1.0000 activeSiteScale=0.8200 microNCX=1.0000
+[R4_Cm_RyRsite] seed 1/10: APFI SD 16.693 ms, events/s 17.86, peak extra NCX -8.69 pA
+[R4_Cm_RyRsite] seed 2/10: APFI SD 17.342 ms, events/s 18.29, peak extra NCX -7.04 pA
+[R4_Cm_RyRsite] seed 3/10: APFI SD 17.076 ms, events/s 15.71, peak extra NCX -9.23 pA
+[R4_Cm_RyRsite] seed 4/10: APFI SD 10.664 ms, events/s 15.14, peak extra NCX -5.09 pA
+[R4_Cm_RyRsite] seed 5/10: APFI SD 11.876 ms, events/s 18.79, peak extra NCX -5.99 pA
+[R4_Cm_RyRsite] seed 6/10: APFI SD 14.955 ms, events/s 18.86, peak extra NCX -6.24 pA
+[R4_Cm_RyRsite] seed 7/10: APFI SD 11.813 ms, events/s 16.50, peak extra NCX -4.97 pA
+[R4_Cm_RyRsite] seed 8/10: APFI SD 14.622 ms, events/s 17.36, peak extra NCX -9.20 pA
+[R4_Cm_RyRsite] seed 9/10: APFI SD 14.415 ms, events/s 17.79, peak extra NCX -6.01 pA
+[R4_Cm_RyRsite] seed 10/10: APFI SD 16.401 ms, events/s 18.50, peak extra NCX -10.07 pA
+
+[R5_Cm_microNCX] Drive: CmScale=0.8152 globalNCX=1.0000 activeSiteScale=1.0000 microNCX=1.4314
+[R5_Cm_microNCX] seed 1/10: APFI SD 18.998 ms, events/s 16.00, peak extra NCX -12.00 pA
+[R5_Cm_microNCX] seed 2/10: APFI SD 18.623 ms, events/s 16.50, peak extra NCX -8.01 pA
+[R5_Cm_microNCX] seed 3/10: APFI SD 12.338 ms, events/s 15.14, peak extra NCX -12.00 pA
+[R5_Cm_microNCX] seed 4/10: APFI SD 15.719 ms, events/s 15.64, peak extra NCX -12.00 pA
+[R5_Cm_microNCX] seed 5/10: APFI SD 13.975 ms, events/s 16.71, peak extra NCX -7.07 pA
+[R5_Cm_microNCX] seed 6/10: APFI SD 14.764 ms, events/s 18.14, peak extra NCX -12.00 pA
+[R5_Cm_microNCX] seed 7/10: APFI SD 18.135 ms, events/s 16.36, peak extra NCX -10.36 pA
+[R5_Cm_microNCX] seed 8/10: APFI SD 17.010 ms, events/s 17.36, peak extra NCX -10.60 pA
+[R5_Cm_microNCX] seed 9/10: APFI SD 12.495 ms, events/s 16.93, peak extra NCX -8.87 pA
+[R5_Cm_microNCX] seed 10/10: APFI SD 15.620 ms, events/s 17.43, peak extra NCX -12.00 pA
+
+[R6_RyRsite_microNCX] Drive: CmScale=1.0000 globalNCX=1.0000 activeSiteScale=0.8200 microNCX=1.4314
+[R6_RyRsite_microNCX] seed 1/10: APFI SD 17.527 ms, events/s 17.00, peak extra NCX -11.30 pA
+[R6_RyRsite_microNCX] seed 2/10: APFI SD 19.198 ms, events/s 17.07, peak extra NCX -12.00 pA
+[R6_RyRsite_microNCX] seed 3/10: APFI SD 19.663 ms, events/s 15.07, peak extra NCX -8.99 pA
+[R6_RyRsite_microNCX] seed 4/10: APFI SD 15.932 ms, events/s 17.57, peak extra NCX -9.78 pA
+[R6_RyRsite_microNCX] seed 5/10: APFI SD 12.728 ms, events/s 18.14, peak extra NCX -12.00 pA
+[R6_RyRsite_microNCX] seed 6/10: APFI SD 16.553 ms, events/s 18.93, peak extra NCX -12.00 pA
+[R6_RyRsite_microNCX] seed 7/10: APFI SD 16.662 ms, events/s 15.43, peak extra NCX -8.65 pA
+[R6_RyRsite_microNCX] seed 8/10: APFI SD 19.498 ms, events/s 16.79, peak extra NCX -9.46 pA
+[R6_RyRsite_microNCX] seed 9/10: APFI SD 12.444 ms, events/s 15.79, peak extra NCX -9.29 pA
+[R6_RyRsite_microNCX] seed 10/10: APFI SD 20.357 ms, events/s 18.71, peak extra NCX -12.00 pA
+
+[R7_Cm_RyRsite_microNCX] Drive: CmScale=0.8152 globalNCX=1.0000 activeSiteScale=0.8200 microNCX=1.4314
+[R7_Cm_RyRsite_microNCX] seed 1/10: APFI SD 18.150 ms, events/s 17.86, peak extra NCX -12.00 pA
+[R7_Cm_RyRsite_microNCX] seed 2/10: APFI SD 18.435 ms, events/s 18.29, peak extra NCX -10.07 pA
+[R7_Cm_RyRsite_microNCX] seed 3/10: APFI SD 17.907 ms, events/s 15.71, peak extra NCX -12.00 pA
+[R7_Cm_RyRsite_microNCX] seed 4/10: APFI SD 11.011 ms, events/s 15.14, peak extra NCX -7.28 pA
+[R7_Cm_RyRsite_microNCX] seed 5/10: APFI SD 12.491 ms, events/s 18.79, peak extra NCX -8.58 pA
+[R7_Cm_RyRsite_microNCX] seed 6/10: APFI SD 15.800 ms, events/s 18.86, peak extra NCX -8.93 pA
+[R7_Cm_RyRsite_microNCX] seed 7/10: APFI SD 13.003 ms, events/s 16.50, peak extra NCX -7.12 pA
+[R7_Cm_RyRsite_microNCX] seed 8/10: APFI SD 15.503 ms, events/s 17.36, peak extra NCX -12.00 pA
+[R7_Cm_RyRsite_microNCX] seed 9/10: APFI SD 15.065 ms, events/s 17.79, peak extra NCX -8.60 pA
+[R7_Cm_RyRsite_microNCX] seed 10/10: APFI SD 17.214 ms, events/s 18.50, peak extra NCX -12.00 pA
+
+[R8_Cm_globalNCX_RyRsite] Drive: CmScale=0.8152 globalNCX=1.4314 activeSiteScale=0.8200 microNCX=1.0000
+[R8_Cm_globalNCX_RyRsite] seed 1/10: APFI SD 13.061 ms, events/s 15.57, peak extra NCX -8.80 pA
+[R8_Cm_globalNCX_RyRsite] seed 2/10: APFI SD 7.077 ms, events/s 16.14, peak extra NCX -8.70 pA
+[R8_Cm_globalNCX_RyRsite] seed 3/10: APFI SD 9.328 ms, events/s 16.36, peak extra NCX -12.00 pA
+[R8_Cm_globalNCX_RyRsite] seed 4/10: APFI SD 7.304 ms, events/s 15.36, peak extra NCX -7.07 pA
+[R8_Cm_globalNCX_RyRsite] seed 5/10: APFI SD 12.468 ms, events/s 16.93, peak extra NCX -12.00 pA
+[R8_Cm_globalNCX_RyRsite] seed 6/10: APFI SD 10.207 ms, events/s 17.21, peak extra NCX -7.81 pA
+[R8_Cm_globalNCX_RyRsite] seed 7/10: APFI SD 8.562 ms, events/s 16.00, peak extra NCX -9.91 pA
+[R8_Cm_globalNCX_RyRsite] seed 8/10: APFI SD 7.207 ms, events/s 18.14, peak extra NCX -12.00 pA
+[R8_Cm_globalNCX_RyRsite] seed 9/10: APFI SD 9.341 ms, events/s 17.29, peak extra NCX -12.00 pA
+[R8_Cm_globalNCX_RyRsite] seed 10/10: APFI SD 17.152 ms, events/s 18.79, peak extra NCX -12.00 pA
+
+Done. Output root:
+C:\Users\venturasubirav2\claude\TEST\ACh_Dormant_Rescue_Analysis\Cx43_microdomain_NCX_outputs_20260812_103437

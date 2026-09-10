@@ -1,0 +1,100 @@
+Loading baseline parameters from runMaltsev_extended.m...
+
+[R0_baseline] Deterministic drive: CmScale=1.0000 NCXScale=1.0000 activeSiteScale=1.0000
+[R0_baseline] seed 1/10: APFI SD 16.208 ms, events/s 15.86
+[R0_baseline] seed 2/10: APFI SD 17.757 ms, events/s 17.43
+[R0_baseline] seed 3/10: APFI SD 19.809 ms, events/s 15.50
+[R0_baseline] seed 4/10: APFI SD 16.230 ms, events/s 16.57
+[R0_baseline] seed 5/10: APFI SD 14.976 ms, events/s 17.79
+[R0_baseline] seed 6/10: APFI SD 16.516 ms, events/s 18.21
+[R0_baseline] seed 7/10: APFI SD 13.876 ms, events/s 17.79
+[R0_baseline] seed 8/10: APFI SD 15.511 ms, events/s 15.93
+[R0_baseline] seed 9/10: APFI SD 19.297 ms, events/s 16.36
+[R0_baseline] seed 10/10: APFI SD 19.966 ms, events/s 19.71
+
+[R1_Cm_only] Deterministic drive: CmScale=0.8152 NCXScale=1.0000 activeSiteScale=1.0000
+[R1_Cm_only] seed 1/10: APFI SD 18.039 ms, events/s 16.00
+[R1_Cm_only] seed 2/10: APFI SD 18.651 ms, events/s 16.50
+[R1_Cm_only] seed 3/10: APFI SD 11.570 ms, events/s 15.14
+[R1_Cm_only] seed 4/10: APFI SD 15.654 ms, events/s 15.64
+[R1_Cm_only] seed 5/10: APFI SD 13.297 ms, events/s 16.71
+[R1_Cm_only] seed 6/10: APFI SD 14.723 ms, events/s 18.14
+[R1_Cm_only] seed 7/10: APFI SD 18.161 ms, events/s 16.36
+[R1_Cm_only] seed 8/10: APFI SD 17.158 ms, events/s 17.36
+[R1_Cm_only] seed 9/10: APFI SD 12.546 ms, events/s 16.93
+[R1_Cm_only] seed 10/10: APFI SD 14.926 ms, events/s 17.43
+
+[R2_NCX_only] Deterministic drive: CmScale=1.0000 NCXScale=1.4314 activeSiteScale=1.0000
+[R2_NCX_only] seed 1/10: APFI SD 8.117 ms, events/s 16.71
+[R2_NCX_only] seed 2/10: APFI SD 16.058 ms, events/s 16.79
+[R2_NCX_only] seed 3/10: APFI SD 7.514 ms, events/s 15.43
+[R2_NCX_only] seed 4/10: APFI SD 12.427 ms, events/s 16.79
+[R2_NCX_only] seed 5/10: APFI SD 14.813 ms, events/s 18.21
+[R2_NCX_only] seed 6/10: APFI SD 12.052 ms, events/s 17.64
+[R2_NCX_only] seed 7/10: APFI SD 13.316 ms, events/s 17.43
+[R2_NCX_only] seed 8/10: APFI SD 16.814 ms, events/s 16.93
+[R2_NCX_only] seed 9/10: APFI SD 14.823 ms, events/s 16.93
+[R2_NCX_only] seed 10/10: APFI SD 17.196 ms, events/s 18.71
+
+[R3_RyRsite_only] Deterministic drive: CmScale=1.0000 NCXScale=1.0000 activeSiteScale=0.8200
+[R3_RyRsite_only] seed 1/10: APFI SD 17.586 ms, events/s 17.00
+[R3_RyRsite_only] seed 2/10: APFI SD 18.839 ms, events/s 17.07
+[R3_RyRsite_only] seed 3/10: APFI SD 19.625 ms, events/s 15.07
+[R3_RyRsite_only] seed 4/10: APFI SD 15.102 ms, events/s 17.57
+[R3_RyRsite_only] seed 5/10: APFI SD 12.380 ms, events/s 18.14
+[R3_RyRsite_only] seed 6/10: APFI SD 16.189 ms, events/s 18.93
+[R3_RyRsite_only] seed 7/10: APFI SD 16.680 ms, events/s 15.43
+[R3_RyRsite_only] seed 8/10: APFI SD 18.909 ms, events/s 16.79
+[R3_RyRsite_only] seed 9/10: APFI SD 12.458 ms, events/s 15.79
+[R3_RyRsite_only] seed 10/10: APFI SD 20.065 ms, events/s 18.71
+
+[R4_Cm_NCX] Deterministic drive: CmScale=0.8152 NCXScale=1.4314 activeSiteScale=1.0000
+[R4_Cm_NCX] seed 1/10: APFI SD 7.983 ms, events/s 14.86
+[R4_Cm_NCX] seed 2/10: APFI SD 10.875 ms, events/s 14.86
+[R4_Cm_NCX] seed 3/10: APFI SD 10.097 ms, events/s 15.71
+[R4_Cm_NCX] seed 4/10: APFI SD 10.430 ms, events/s 17.64
+[R4_Cm_NCX] seed 5/10: APFI SD 10.209 ms, events/s 18.57
+[R4_Cm_NCX] seed 6/10: APFI SD 16.357 ms, events/s 16.71
+[R4_Cm_NCX] seed 7/10: APFI SD 12.685 ms, events/s 17.00
+[R4_Cm_NCX] seed 8/10: APFI SD 10.660 ms, events/s 16.64
+[R4_Cm_NCX] seed 9/10: APFI SD 12.545 ms, events/s 17.93
+[R4_Cm_NCX] seed 10/10: APFI SD 12.270 ms, events/s 19.50
+
+[R5_Cm_RyRsite] Deterministic drive: CmScale=0.8152 NCXScale=1.0000 activeSiteScale=0.8200
+[R5_Cm_RyRsite] seed 1/10: APFI SD 17.250 ms, events/s 17.86
+[R5_Cm_RyRsite] seed 2/10: APFI SD 17.861 ms, events/s 18.29
+[R5_Cm_RyRsite] seed 3/10: APFI SD 17.551 ms, events/s 15.71
+[R5_Cm_RyRsite] seed 4/10: APFI SD 11.025 ms, events/s 15.14
+[R5_Cm_RyRsite] seed 5/10: APFI SD 12.432 ms, events/s 18.79
+[R5_Cm_RyRsite] seed 6/10: APFI SD 15.611 ms, events/s 18.86
+[R5_Cm_RyRsite] seed 7/10: APFI SD 12.499 ms, events/s 16.50
+[R5_Cm_RyRsite] seed 8/10: APFI SD 15.200 ms, events/s 17.36
+[R5_Cm_RyRsite] seed 9/10: APFI SD 14.951 ms, events/s 17.79
+[R5_Cm_RyRsite] seed 10/10: APFI SD 16.889 ms, events/s 18.50
+
+[R6_NCX_RyRsite] Deterministic drive: CmScale=1.0000 NCXScale=1.4314 activeSiteScale=0.8200
+[R6_NCX_RyRsite] seed 1/10: APFI SD 10.645 ms, events/s 17.50
+[R6_NCX_RyRsite] seed 2/10: APFI SD 14.631 ms, events/s 16.50
+[R6_NCX_RyRsite] seed 3/10: APFI SD 13.089 ms, events/s 15.00
+[R6_NCX_RyRsite] seed 4/10: APFI SD 9.464 ms, events/s 16.79
+[R6_NCX_RyRsite] seed 5/10: APFI SD 11.285 ms, events/s 18.14
+[R6_NCX_RyRsite] seed 6/10: APFI SD 10.493 ms, events/s 19.00
+[R6_NCX_RyRsite] seed 7/10: APFI SD 11.597 ms, events/s 15.64
+[R6_NCX_RyRsite] seed 8/10: APFI SD 15.483 ms, events/s 16.71
+[R6_NCX_RyRsite] seed 9/10: APFI SD 16.755 ms, events/s 16.64
+[R6_NCX_RyRsite] seed 10/10: APFI SD 14.591 ms, events/s 18.14
+
+[R7_Cm_NCX_RyRsite] Deterministic drive: CmScale=0.8152 NCXScale=1.4314 activeSiteScale=0.8200
+[R7_Cm_NCX_RyRsite] seed 1/10: APFI SD 13.395 ms, events/s 15.57
+[R7_Cm_NCX_RyRsite] seed 2/10: APFI SD 7.647 ms, events/s 16.14
+[R7_Cm_NCX_RyRsite] seed 3/10: APFI SD 9.866 ms, events/s 16.36
+[R7_Cm_NCX_RyRsite] seed 4/10: APFI SD 7.763 ms, events/s 15.36
+[R7_Cm_NCX_RyRsite] seed 5/10: APFI SD 13.058 ms, events/s 16.93
+[R7_Cm_NCX_RyRsite] seed 6/10: APFI SD 10.609 ms, events/s 17.21
+[R7_Cm_NCX_RyRsite] seed 7/10: APFI SD 9.153 ms, events/s 16.00
+[R7_Cm_NCX_RyRsite] seed 8/10: APFI SD 7.791 ms, events/s 18.14
+[R7_Cm_NCX_RyRsite] seed 9/10: APFI SD 9.871 ms, events/s 17.29
+[R7_Cm_NCX_RyRsite] seed 10/10: APFI SD 17.692 ms, events/s 18.79
+
+Done. Output root:
+C:\Users\venturasubirav2\claude\TEST\ACh_Dormant_Rescue_Analysis\Cx43_factorial_release_site_outputs_20260810_153634
