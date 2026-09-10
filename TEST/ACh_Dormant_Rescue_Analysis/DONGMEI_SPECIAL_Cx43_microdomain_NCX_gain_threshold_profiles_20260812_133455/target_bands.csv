@@ -1,0 +1,5 @@
+name,center,half_width,low,high,note
+mean_APFI,1,0.0452256444593819,0.954774355540618,1.04522564445938,"Mean APFI preserved; band centered at 1.0 using Fig. 5B propagated SE."
+sd_APFI,1.754458656098,0.38821900461568,1.36623965148232,2.14267766071368,"Basal SD(APFI) ratio from Supplementary Table S4, mean +/- propagated SE."
+release_signal_mass,1.49623909218652,0.15381385207133,1.34242524011519,1.65005294425785,"Individual LCR signal-mass ratio from Supplementary Table S1, mean +/- propagated SE."
+event_frequency,1,0.100677396392732,0.899322603607268,1.10067739639273,"LCR occurrence preserved; band centered at 1.0 using Table S1 propagated SE."

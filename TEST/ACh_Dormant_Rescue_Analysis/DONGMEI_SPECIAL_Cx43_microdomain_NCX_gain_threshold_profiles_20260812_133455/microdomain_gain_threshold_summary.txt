@@ -1,0 +1,32 @@
+Cx43 microdomain NCX gain threshold sweep summary
+Generated: 12-Aug-2026 16:00:40
+
+Design: 10 seeds per condition, 20000 ms runs, analysis after 6000 ms.
+Microdomain gain axis: 1, 1.15, 1.3, 1.431, 1.6, 1.8, 2, 2.5, 3
+Vertical reference: measured NCX/RyR2 ratio = 1.4314.
+Whole-cell kNCX was not scaled in the sweep. Only local microdomain coupling gain was swept.
+Local NCX kick clip: 12.00 pA.
+
+Profiles tested:
+- mild site/payload clustering: release-site scale 0.850, event-payload scale 1.250, release-flux scale 1.150.
+- mass-matched clustering: release-site scale 0.820, event-payload scale 1.500, release-flux scale 1.300.
+- stronger clustering: release-site scale 0.800, event-payload scale 1.750, release-flux scale 1.300.
+
+Experimental target bands used in the figure:
+- Mean APFI ratio: 0.955 to 1.045. Source: Fig. 5B / context: 337.6 +/- 12.0 ms vs 323.3 +/- 8.0 ms.
+- SD(APFI) ratio: 1.366 to 2.143. Source: Table S4: SD(APFI) 19.478 +/- 10.260 SD, n=6 vs 11.102 +/- 1.920 SD, n=11.
+- Release/signal-mass ratio: 1.342 to 1.650. Source: Table S1: individual LCR signal mass 12671.2 +/- 1011.8 SE vs 8468.7 +/- 548.3 SE.
+- Event-frequency ratio: 0.899 to 1.101. Source: Table S1: LCR frequency 17.366 +/- 1.223 vs 17.317 +/- 1.239 Hz/100um.
+
+Baseline model reference: mean APFI 308.59 +/- 0.51 ms, SD(APFI) 16.86 +/- 3.13 ms, events/s 17.35 +/- 1.16, peak release 0.3321 +/- 0.0003.
+
+Highest SD(APFI) ratio: mass-matched clustering, gain 3x -> SD ratio 1.162, mean APFI ratio 0.929, release ratio 1.491, event-frequency ratio 1.023.
+
+Crossing points:
+- mild site/payload clustering: SD > baseline at 1.265x; SD enters target band at > max tested; strict all-target pass at > max tested. At measured 1.4314x: mean APFI 0.928, SD 1.017, release 1.319, frequency 0.996.
+- mass-matched clustering: SD > baseline at 1.312x; SD enters target band at > max tested; strict all-target pass at > max tested. At measured 1.4314x: mean APFI 0.929, SD 1.015, release 1.491, frequency 1.023.
+- stronger clustering: SD > baseline at 1.966x; SD enters target band at > max tested; strict all-target pass at > max tested. At measured 1.4314x: mean APFI 0.929, SD 0.944, release 1.491, frequency 0.970.
+
+Consensus:
+No tested condition satisfied all four strict experimental target bands simultaneously.
+The key quantitative readout is profile_crossings.csv: it states whether the measured 1.4314x point sits before or after the SD(APFI) threshold crossings.

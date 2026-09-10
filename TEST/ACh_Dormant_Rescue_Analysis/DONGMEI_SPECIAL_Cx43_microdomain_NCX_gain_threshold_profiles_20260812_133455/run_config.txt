@@ -1,0 +1,23 @@
+Cx43 microdomain NCX gain threshold sweep
+Generated: 12-Aug-2026 13:35:03
+Analysis root: C:\Users\venturasubirav2\claude\TEST\ACh_Dormant_Rescue_Analysis
+Whole-cell kNCX: unchanged in all sweep conditions.
+Cm scale in Cx43-minus profiles: 0.815237
+Microdomain gains: 1, 1.15, 1.3, 1.431, 1.6, 1.8, 2, 2.5, 3
+Local NCX kick clip: 12.000 pA
+Duration: 20000 ms
+Analyze after: 6000 ms
+Seeds per condition: 10
+Base stochastic seed: 83043
+Target events per second in stochastic generator: 17.350
+
+Profiles:
+- mild site/payload clustering: release_site_scale 0.850, event_payload_scale 1.250, release_flux_scale 1.150
+- mass-matched clustering: release_site_scale 0.820, event_payload_scale 1.500, release_flux_scale 1.300
+- stronger clustering: release_site_scale 0.800, event_payload_scale 1.750, release_flux_scale 1.300
+
+Target bands:
+- Mean APFI ratio: 0.955 to 1.045. Mean APFI preserved; band centered at 1.0 using Fig. 5B propagated SE.
+- SD(APFI) ratio: 1.366 to 2.143. Basal SD(APFI) ratio from Supplementary Table S4, mean +/- propagated SE.
+- Release/signal-mass ratio: 1.342 to 1.650. Individual LCR signal-mass ratio from Supplementary Table S1, mean +/- propagated SE.
+- Event-frequency ratio: 0.899 to 1.101. LCR occurrence preserved; band centered at 1.0 using Table S1 propagated SE.

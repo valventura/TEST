@@ -1,0 +1,4 @@
+profile_id,profile_label,release_site_scale,microdomain_event_payload_scale,microdomain_release_flux_scale,sd_crosses_baseline_at_gain,sd_enters_target_band_at_gain,release_enters_target_band_at_gain,event_frequency_enters_target_band_at_gain,mean_APFI_enters_target_band_at_gain,strict_all_targets_first_gain,measured_gain_sd_ratio,measured_gain_release_ratio,measured_gain_event_frequency_ratio,measured_gain_mean_APFI_ratio
+P1_mild_cluster,mild site/payload clustering,0.85,1.25,1.15,1.26474137393913,NaN,NaN,1,NaN,NaN,1.01711253632326,1.31890395826116,0.99629477151091,0.928472880322253
+P2_mass_matched,mass-matched clustering,0.82,1.5,1.3,1.31182556190366,NaN,1,1,NaN,NaN,1.01519810961244,1.49097929506331,1.02264306298888,0.928553656081272
+P3_strong_cluster,stronger clustering,0.8,1.75,1.3,1.96634604386521,NaN,1,1,NaN,NaN,0.943954953917225,1.49081140755956,0.970358172087279,0.929066544097937

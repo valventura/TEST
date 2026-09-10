@@ -1,0 +1,5 @@
+PID=32900
+OUTPUT=DONGMEI_SPECIAL_Cx43_microdomain_NCX_gain_threshold_profiles_20260812_133455
+LOG=C:\Users\venturasubirav2\claude\Dongmei\DONGMEI_SPECIAL_Cx43_microdomain_NCX_gain_threshold_profiles_20260812_133455.log
+ERR=C:\Users\venturasubirav2\claude\Dongmei\DONGMEI_SPECIAL_Cx43_microdomain_NCX_gain_threshold_profiles_20260812_133455.err.log
+ARGS=-batch "cd('C:\Users\venturasubirav2\claude\Dongmei'); runCx43MicrodomainGainThresholdSweep"

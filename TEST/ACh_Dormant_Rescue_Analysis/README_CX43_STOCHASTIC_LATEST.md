@@ -15,19 +15,25 @@ This folder contains the latest MATLAB version of the stochastic CRU/RyR and Cx4
 - `runCx43ReductionistBatch.m`: early Cx43 capacitance/NCX stochastic batch.
 - `runCx43StochasticFactorialReleaseSiteBatch.m`: factorial test of capacitance, NCX, and active RyR-site scaling.
 - `runCx43MicrodomainNCXBatch.m`: microdomain NCX coupling batch.
-- `runCx43MicrodomainNCXSweep.m`: latest microdomain-NCX gain/release sweep.
+- `runCx43MicrodomainNCXSweep.m`: earlier microdomain-NCX gain/release sweep.
+- `runCx43MicrodomainGainThresholdSweep.m`: Dongmei-focused threshold follow-up. It keeps whole-cell kNCX unchanged and sweeps only local RyR-to-NCX coupling gain.
 
 The CRU histogram dependency is included at `experimental_data/Distributions.xlsx`. The runner now prefers that local copy and only falls back to `C:\Users\venturasubirav2\Downloads\Distributions.xlsx` if the local file is absent.
 
-## Original Paper
+## Original Papers
 
-The source paper/preprint for the RyR abundance, superclustering, and stochastic release-site hypothesis is included here:
+The original Cx43 manuscript from the Dongmei project folder is included here:
+
+- `papers/Dongmei_Cx43_original_paper.pdf`
+
+The related RyR abundance/superclustering preprint that motivated the stochastic release-site layer is also included:
 
 - `papers/2025_VenturaSubirachs_RyR_Abundance_Superclustering_Preprint.pdf`
 
 ## Latest Results To Read First
 
-- `Cx43_microdomain_NCX_sweep_outputs_20260812_114246`: latest and most important Cx43/stochastic result set.
+- `DONGMEI_SPECIAL_Cx43_microdomain_NCX_gain_threshold_profiles_20260812_133455`: latest Dongmei-specific threshold follow-up.
+- `Cx43_microdomain_NCX_sweep_outputs_20260812_114246`: preceding Cx43/stochastic gain/release sweep.
 - `Cx43_microdomain_NCX_outputs_20260812_103437`: preceding microdomain NCX batch.
 - `Cx43_factorial_release_site_outputs_20260810_153634`: factorial capacitance/NCX/RyR-site test.
 - `Cx43_reductionist_stochastic_outputs_20260810_151402`: reductionist stochastic Cx43 run.
@@ -36,9 +42,9 @@ For GitHub, the pushed result files prioritize summary tables, consensus text, f
 
 ## Latest Cx43 Conclusion
 
-The latest microdomain-NCX sweep concluded that the full proxy phenotype can be satisfied if local RyR-to-NCX coupling is stronger than the measured-density scaling alone.
+The earlier microdomain-NCX sweep showed that the full proxy phenotype could be approached if local RyR-to-NCX coupling was stronger than the measured-density scaling alone.
 
-Best constraint score condition:
+Earlier best constraint score condition:
 
 - Full microNCX scale: `3`
 - NCX kick clip: `12 pA`
@@ -63,6 +69,16 @@ Lowest-scale passing condition:
 
 Interpretation: the model supports the microdomain theory only if local RyR-to-NCX coupling is stronger or less clipped than the measured-density scaling alone.
 
+The later Dongmei-focused threshold sweep was stricter. It kept whole-cell kNCX unchanged and swept only the local microdomain coupling gain. Under those rules, no tested condition satisfied all four strict experimental target bands simultaneously.
+
+Dongmei threshold readout:
+
+- Output folder: `DONGMEI_SPECIAL_Cx43_microdomain_NCX_gain_threshold_profiles_20260812_133455`
+- Measured NCX/RyR2 reference gain: `1.4314x`
+- At measured gain, mass-matched clustering gave mean-APFI ratio `0.929`, SD(APFI) ratio `1.015`, release/signal-mass ratio `1.491`, and event-frequency ratio `1.023`.
+- Highest SD(APFI) condition was mass-matched clustering at `3x` gain: SD(APFI) ratio `1.162`, mean-APFI ratio `0.929`, release/signal-mass ratio `1.491`, and event-frequency ratio `1.023`.
+- The experimental SD(APFI) target band was `1.366` to `2.143`, so SD variability was still below the literature target even at the maximum tested gain.
+
 ## Why The Stochastic CRU Layer Was Needed
 
 The deterministic/common-pool ODE gives a smooth average SR Ca release term. That is useful for average firing-rate pathway tests, but it cannot represent discrete local Ca release events, RyR cluster-size effects, event timing variability, or local NCX kicks.
@@ -75,6 +91,7 @@ From MATLAB:
 
 ```matlab
 cd('C:\Users\venturasubirav2\claude\TEST\ACh_Dormant_Rescue_Analysis')
+runCx43MicrodomainGainThresholdSweep
 runCx43MicrodomainNCXSweep
 ```
 
@@ -100,4 +117,4 @@ Then in MATLAB, change into:
 cd('TEST/ACh_Dormant_Rescue_Analysis')
 ```
 
-Everything needed for the current Cx43/stochastic rerun is intended to be in this folder: MATLAB scripts, the local `experimental_data/Distributions.xlsx` CRU histogram, result summaries, figures, reports, and the source paper/preprint. Large raw `results.mat` workspaces from repeated exploratory runs were not pushed because they are not needed to rerun or understand the latest analysis.
+Everything needed for the current Cx43/stochastic rerun is intended to be in this folder: MATLAB scripts, the local `experimental_data/Distributions.xlsx` CRU histogram, result summaries, figures, reports, the Dongmei Cx43 manuscript PDF, and the supporting RyR preprint. Large raw `results.mat` workspaces from repeated exploratory runs were not pushed because they are not needed to rerun or understand the latest analysis.

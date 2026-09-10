@@ -1,0 +1,31 @@
+Microdomain NCX implementation verification report
+Generated: 12-Aug-2026 16:00:41
+
+Question 1: Is the microdomain kick additive, or does it replace bulk NCX?
+Answer: additive. The ODE first computes the usual common-pool INCX from p.kNCX. The stochastic layer then supplies extraINCX_stochastic from StochasticCRU.extraINCX_pA. dCasubdt and dVmdt both use INCX + extraINCX_stochastic. Therefore the microdomain kick is an extra local current on top of bulk NCX, not a replacement formulation.
+Interpretation consequence: the sweep tests whether unchanged whole-cell NCX plus extra event-local coupling can transmit LCR stochasticity into APFI variability. It does not test a fully redistributed exchanger model where all NCX is event-weighted.
+
+Question 2: Is event payload drawn independently from event timing?
+Answer: no. The payload per event is deterministic for each CRU size bin: payloadPerEvent = ryrBin^sizeAmplitudeExponent * microdomainEventPayloadScale. Randomness enters through the binomial event-count draw in each CRU-size bin. Therefore event timing and event payload are partly coupled by construction: when more or larger-bin events fire at a time step, both active payload and local NCX kick increase.
+Interpretation consequence: this is a deliberate grouped-CRU proxy for "larger local events make larger NCX kicks." It can increase SD(APFI), so the result should not be read as proof that an independently sampled payload distribution would behave identically. A stronger follow-up would decorrelate timing and amplitude, then rerun the same gain threshold figure.
+
+Question 3: What decay kinetics does the local kick use?
+Answer: rectangular event persistence, not an exponential or diffusion-based decay. releaseDuration_ms is converted to pulseSteps, and active event payload is held in a circular activeQueue for that many time steps. With the sweep defaults, dt_ms = 5 and releaseDuration_ms = 35, so the local kick persists for about 35 ms after an event. There is no separate NCX nanodomain Ca decay constant and no long biochemical tail beyond the activeQueue duration.
+Interpretation consequence: the kick is fast and event-locked compared with the AP cycle, but it is still a simplified pulse train. It is not a full local Ca diffusion microdomain and should not be described as resolving nanodomain kinetics.
+
+Additional implementation notes:
+- Whole-cell kNCX is unchanged in the threshold sweep conditions; only microdomainNCXScale is swept.
+- The stochastic release flux uses the same activePayload/expectedPayload process through releaseMultiplier, so release signal mass and local NCX kick are mechanistically linked in this proxy.
+- The local kick is rectified in the default settings, so positive payload deviations add inward NCX current, while below-expected payload deviations do not create equal outward kicks.
+- The local kick is clipped at the configured ncxKickClip_pA value, which is 12 pA in the default threshold sweep.
+- Event frequency is calibrated to the targetEventsPerSecond setting, so preservation of frequency is a calibration constraint rather than an emergent consequence of fewer sites.
+
+Sweep readout at completion:
+- Highest SD(APFI) condition: mass-matched clustering, gain 3x, SD ratio 1.162, mean APFI ratio 0.929, release ratio 1.491, event-frequency ratio 1.023.
+- Experimental SD(APFI) target band used for the plot: 1.366 to 2.143, centered at 1.754.
+- Experimental release/signal-mass target band used for the plot: 1.342 to 1.650, centered at 1.496.
+
+Profile crossing table:
+- mild site/payload clustering: SD > baseline at 1.265x; SD enters experimental target band at > max tested; all strict target bands first pass at > max tested. At measured 1.4314x gain: SD 1.017, mean APFI 0.928, release 1.319, frequency 0.996.
+- mass-matched clustering: SD > baseline at 1.312x; SD enters experimental target band at > max tested; all strict target bands first pass at > max tested. At measured 1.4314x gain: SD 1.015, mean APFI 0.929, release 1.491, frequency 1.023.
+- stronger clustering: SD > baseline at 1.966x; SD enters experimental target band at > max tested; all strict target bands first pass at > max tested. At measured 1.4314x gain: SD 0.944, mean APFI 0.929, release 1.491, frequency 0.970.
