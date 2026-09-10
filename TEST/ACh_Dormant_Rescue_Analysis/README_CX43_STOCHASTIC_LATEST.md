@@ -19,6 +19,12 @@ This folder contains the latest MATLAB version of the stochastic CRU/RyR and Cx4
 
 The CRU histogram dependency is included at `experimental_data/Distributions.xlsx`. The runner now prefers that local copy and only falls back to `C:\Users\venturasubirav2\Downloads\Distributions.xlsx` if the local file is absent.
 
+## Original Paper
+
+The source paper/preprint for the RyR abundance, superclustering, and stochastic release-site hypothesis is included here:
+
+- `papers/2025_VenturaSubirachs_RyR_Abundance_Superclustering_Preprint.pdf`
+
 ## Latest Results To Read First
 
 - `Cx43_microdomain_NCX_sweep_outputs_20260812_114246`: latest and most important Cx43/stochastic result set.
@@ -79,3 +85,19 @@ runCx43MicrodomainNCXBatch
 runCx43StochasticFactorialReleaseSiteBatch
 runCx43ReductionistBatch
 ```
+
+## Working From Another Desktop
+
+Clone the pushed branch:
+
+```bash
+git clone -b codex/cx43-stochastic-latest git@github.com:valventura/TEST.git
+```
+
+Then in MATLAB, change into:
+
+```matlab
+cd('TEST/ACh_Dormant_Rescue_Analysis')
+```
+
+Everything needed for the current Cx43/stochastic rerun is intended to be in this folder: MATLAB scripts, the local `experimental_data/Distributions.xlsx` CRU histogram, result summaries, figures, reports, and the source paper/preprint. Large raw `results.mat` workspaces from repeated exploratory runs were not pushed because they are not needed to rerun or understand the latest analysis.
